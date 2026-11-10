@@ -85,7 +85,7 @@ def flow(t, steps, below, notes):
 PAPER = ("Iranmanesh, Ayub, Sharifi Sani, Khanmohammadi, Raad, 'Analytical Study on Raw CSI for Posture-Based "
          "Wi-Fi Sensing', IEEE Access, vol. 14, 2026.")
 PAPER_SRC = ("\n\nSource: " + PAPER + " Paper details here are taken from the summary of this paper recorded in "
-             "the speaker notes of P167_10.28.pptx (slide 31, 'Related work for Method D'); check figures and "
+             "the speaker notes of P167_10.28.pptx (slide 31); check figures and "
              "numbers against the PDF before presenting.")
 OWN = "\n\nSource: our own results, P167_10.28.pptx "
 
@@ -124,7 +124,7 @@ cards2("Recap: where we left off", "Last week: Method C, the edit model.",
        "Short recap of last week. We stopped at the introduction of Method C (the edit model). Left: the idea. "
        "Right: why it is not enough, which is what sent us looking for a paper. 8 cm = the error of always guessing "
        "the average height."
-       + OWN + "slides 7 (Method C), 8 and 10 (C results, why it leaks) and 14 (what we've learned).")
+       + OWN + "slides 7 (Method C), 8 and 10 (C results, why it leaks).")
 
 # ================= 2. The paper =================
 section("The paper", "Iranmanesh et al., 'Analytical Study on Raw CSI for Posture-Based Wi-Fi Sensing', "
@@ -174,28 +174,27 @@ cards3("What the paper found", "How you split the data decides what you measure.
             "Per-subcarrier normalisation removes the mean differences entirely (Theorem 1).",
             "Points to a stronger version of static removal."])],
        "Headline findings. The 98% with random splits is inflated by position shortcuts; holding out a whole "
-       "position is the fair test. This is the same lesson as our cross-recording finding (10/28 deck, slide 21: "
-       "same recording 2.5 cm, new recording 5.8 cm)." + PAPER_SRC, h=2.9)
+       "position is the fair test. For us: A, B and C were trained and tested on the same recording, so an "
+       "attacker could be recognising the recording rather than the body." + PAPER_SRC, h=2.9)
 text(prs.slides[-1], 0.5, 4.7, 9.0, 0.5,
-     [("Same lesson as ours: on a recording the attacker has never seen, our height leak shrinks a lot.", True)],
-     size=13)
+     [("For us: A, B and C were tested on the same recording they trained on, so they may have the same "
+       "shortcut.", True)], size=13)
 
 cards3("What we take from the paper", "Its signal model becomes the base of Method D.",
        [("Keep as is", [
            "Split each window into static (each subcarrier's average) and movement (the rest).",
            "Test on held-out recordings, not random splits."]),
         ("Change for our problem", [
-            "Blur the static shape over bands of k subcarriers instead of only deleting it.",
-            "Add the movement back untouched.",
+            "Goal is privacy: hide height, keep the movement.",
+            "[Our change to the static part]",
             "Score privacy with freshly trained attackers."]),
         ("Limitations", [
             "One subject, two postures, an anechoic chamber.",
             "Not a privacy paper: no height, no identity, no attacker."])],
-       "Bridge from the paper to Method D. The split and the mean subtraction come from the paper. Our changes: "
-       "the goal is privacy, so we blur the static shape across subcarriers (where body size shows up) and keep "
-       "the movement exactly, then check with attackers trained from scratch. Per-subcarrier normalisation "
-       "(Theorem 1) is a candidate stronger variant." + PAPER_SRC
-       + " Our adaptation (blur over k subcarriers, controls): P167_10.28.pptx slide 15.")
+       "Bridge from the paper to Method D. The static/movement split and the mean subtraction come from the paper. "
+       "Our goal is different (privacy), so the release has to hide height while keeping the movement, and it is "
+       "checked with attackers trained from scratch. Per-subcarrier normalisation (Theorem 1) is a candidate "
+       "stronger variant. TO FILL: the exact change Method D makes to the static part." + PAPER_SRC)
 
 # ================= 4. Changing the training =================
 cards2("Changing up the training", "From here on, the paper's method adapted to our problem is Method D.",
@@ -204,15 +203,14 @@ cards2("Changing up the training", "From here on, the paper's method adapted to 
            "Train and test on the same recording (first 60% / last 20%).",
            "Result: fools its own adversary, never a new attacker."]),
        ("New training (Method D)", [
-           "No network to train: one fixed rule for every window (split, blur static, add movement back).",
-           "Cross-recording split: attackers train on 2 room setups, test on the 3rd (3 folds).",
+           "No network to train: one fixed rule from the paper's split, applied to every window.",
+           "Held-out split: attackers train on 2 room setups, test on the 3rd (3 folds).",
            "Same 5 people, but a recording the attacker has never seen."]),
        "Two changes. (1) Method D drops the adversarial training of A/B/C: there is nothing to train, the same "
-       "release rule is applied to every window, including the test room. (2) The data split: the same-recording "
-       "split let attackers recognise the recording itself, so the main test becomes train on 2 room setups, test "
-       "on the 3rd. Attackers are trained fresh on released CSI from the training rooms."
-       + OWN + "slides 3 (A/B training), 15 (Method D rule), 21 and 26 (cross-recording split). The held-out "
-       "split also follows the paper's held-out-position test: " + PAPER)
+       "release rule is applied to every window, including the test room. (2) The data split: following the "
+       "paper's held-out-position test, attackers no longer train and test on the same recording; they train on "
+       "2 room setups and test on the 3rd. Attackers are trained fresh on released CSI from the training rooms."
+       + OWN + "slide 3 (A/B training) and slides 7-8 (Method C). Held-out split motivated by: " + PAPER)
 
 # ================= 5. Testing and results =================
 two_col("How we test Method D",
