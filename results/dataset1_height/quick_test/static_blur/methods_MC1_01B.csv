@@ -1,0 +1,6 @@
+config,method,distortion,dynamic_r2
+MC1_01B,raw,0.0,1.0
+MC1_01B,blur_30,0.282729834318161,1.0
+MC1_01B,blur_241,0.9557686448097229,1.0
+MC1_01B,remove_static,0.9724496006965637,1.0
+MC1_01B,static_only,0.032975513488054276,0.0

@@ -1,0 +1,13 @@
+# Dataset files are too big for GitHub (846 MB; cache files up to 188 MB). Share them separately.
+data/mat_files/
+data/cache/
+
+# Old deck backups
+docs/deck_backups/
+
+# Python / Jupyter / Office clutter
+__pycache__/
+.ipynb_checkpoints/
+~$*
+.DS_Store
+Thumbs.db

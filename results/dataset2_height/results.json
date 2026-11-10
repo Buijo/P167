@@ -1,0 +1,167 @@
+{
+  "baseline_seen_cm": 7.142857142857142,
+  "baseline_unseen_cm": 8.333333333333325,
+  "results": [
+    {
+      "method": "none",
+      "distortion_mse": 0.0,
+      "presence_bal_acc": 0.8529164962186768,
+      "empty_recall": 0.755331088664422,
+      "occupied_recall": 0.9505019037729318,
+      "occupied_recall_by_activity": {
+        "walk": 0.9645833333333333,
+        "jump": 0.986870897155361,
+        "stand": 0.9377593360995851,
+        "lie down": 0.8677685950413223,
+        "sit/stand up": 1.0,
+        "seated": 0.9488188976377953
+      },
+      "height_seen_cnn_cm": 2.409093640744686,
+      "height_seen_ridge_cm": 4.579818248748779,
+      "height_seen_best_cm": 2.409093640744686,
+      "height_unseen_cnn_cm": 7.606001581464494,
+      "height_unseen_ridge_cm": 7.799623012542724,
+      "height_unseen_best_cm": 7.606001581464494,
+      "height_unseen_corr": 0.09148006403069449,
+      "seconds": 429.4
+    },
+    {
+      "method": "noise:1.0",
+      "distortion_mse": 1.0000613927841187,
+      "presence_bal_acc": 0.8651992405886487,
+      "empty_recall": 0.8709315375982043,
+      "occupied_recall": 0.8594669435790931,
+      "occupied_recall_by_activity": {
+        "walk": 0.9291666666666667,
+        "jump": 0.8949671772428884,
+        "stand": 0.8817427385892116,
+        "lie down": 0.7272727272727273,
+        "sit/stand up": 0.9121338912133892,
+        "seated": 0.8169291338582677
+      },
+      "height_seen_cnn_cm": 2.47018001973629,
+      "height_seen_ridge_cm": 5.655062198638916,
+      "height_seen_best_cm": 2.47018001973629,
+      "height_unseen_cnn_cm": 7.94182436806815,
+      "height_unseen_ridge_cm": 7.607011454445975,
+      "height_unseen_best_cm": 7.607011454445975,
+      "height_unseen_corr": -0.8428546088868751,
+      "seconds": 498.3
+    },
+    {
+      "method": "freq_pool:15",
+      "distortion_mse": 0.4431200921535492,
+      "presence_bal_acc": 0.8675120886958894,
+      "empty_recall": 0.8540965207631874,
+      "occupied_recall": 0.8809276566285912,
+      "occupied_recall_by_activity": {
+        "walk": 0.9979166666666667,
+        "jump": 1.0,
+        "stand": 0.7800829875518672,
+        "lie down": 0.8822314049586777,
+        "sit/stand up": 0.997907949790795,
+        "seated": 0.6476377952755905
+      },
+      "height_seen_cnn_cm": 4.4773392379283905,
+      "height_seen_ridge_cm": 6.940921396017075,
+      "height_seen_best_cm": 4.4773392379283905,
+      "height_unseen_cnn_cm": 8.429438046046664,
+      "height_unseen_ridge_cm": 8.250725678035192,
+      "height_unseen_best_cm": 8.250725678035192,
+      "height_unseen_corr": -0.9791658759303375,
+      "seconds": 516.9
+    },
+    {
+      "method": "static_removal",
+      "distortion_mse": 1.9135009050369263,
+      "presence_bal_acc": 0.9325025960539979,
+      "empty_recall": 0.9259259259259259,
+      "occupied_recall": 0.9390792661820699,
+      "occupied_recall_by_activity": {
+        "walk": 0.99375,
+        "jump": 0.9890590809628009,
+        "stand": 0.950207468879668,
+        "lie down": 0.9731404958677686,
+        "sit/stand up": 1.0,
+        "seated": 0.7421259842519685
+      },
+      "height_seen_cnn_cm": 5.514897778630257,
+      "height_seen_ridge_cm": 6.007063388824463,
+      "height_seen_best_cm": 5.514897778630257,
+      "height_unseen_cnn_cm": 8.006559508187431,
+      "height_unseen_ridge_cm": 7.860775062016079,
+      "height_unseen_best_cm": 7.860775062016079,
+      "height_unseen_corr": -0.8748874429465854,
+      "seconds": 211.6
+    },
+    {
+      "method": "static_coarse:60",
+      "distortion_mse": 0.9149171113967896,
+      "presence_bal_acc": 0.9314064843659859,
+      "empty_recall": 0.9382716049382716,
+      "occupied_recall": 0.9245413637937002,
+      "occupied_recall_by_activity": {
+        "walk": 1.0,
+        "jump": 0.9978118161925602,
+        "stand": 0.921161825726141,
+        "lie down": 0.9710743801652892,
+        "sit/stand up": 1.0,
+        "seated": 0.6751968503937008
+      },
+      "height_seen_cnn_cm": 5.581792816519737,
+      "height_seen_ridge_cm": 6.481010466814041,
+      "height_seen_best_cm": 5.581792816519737,
+      "height_unseen_cnn_cm": 8.117883954729352,
+      "height_unseen_ridge_cm": 8.035491602761406,
+      "height_unseen_best_cm": 8.035491602761406,
+      "height_unseen_corr": -0.9253879941125085,
+      "seconds": 413.2
+    },
+    {
+      "method": "adversarial:1.0",
+      "distortion_mse": 2.9533028602600098,
+      "presence_bal_acc": 0.960109925842013,
+      "empty_recall": 0.9607182940516273,
+      "occupied_recall": 0.9595015576323987,
+      "occupied_recall_by_activity": {
+        "walk": 1.0,
+        "jump": 1.0,
+        "stand": 0.9273858921161826,
+        "lie down": 0.9235537190082644,
+        "sit/stand up": 1.0,
+        "seated": 0.9114173228346457
+      },
+      "height_seen_cnn_cm": 2.429470047354698,
+      "height_seen_ridge_cm": 4.765352234244347,
+      "height_seen_best_cm": 2.429470047354698,
+      "height_unseen_cnn_cm": 7.525577885763986,
+      "height_unseen_ridge_cm": 8.117354937962123,
+      "height_unseen_best_cm": 7.525577885763986,
+      "height_unseen_corr": 0.07413432059451203,
+      "seconds": 854.6
+    },
+    {
+      "method": "adversarial:3.0",
+      "distortion_mse": 4.449486255645752,
+      "presence_bal_acc": 0.967546702749195,
+      "empty_recall": 0.9652076318742986,
+      "occupied_recall": 0.9698857736240913,
+      "occupied_recall_by_activity": {
+        "walk": 0.9979166666666667,
+        "jump": 1.0,
+        "stand": 0.9439834024896265,
+        "lie down": 0.9318181818181818,
+        "sit/stand up": 1.0,
+        "seated": 0.9488188976377953
+      },
+      "height_seen_cnn_cm": 1.6901101917028427,
+      "height_seen_ridge_cm": 4.350358992815018,
+      "height_seen_best_cm": 1.6901101917028427,
+      "height_unseen_cnn_cm": 8.002077851976667,
+      "height_unseen_ridge_cm": 7.488481657845633,
+      "height_unseen_best_cm": 7.488481657845633,
+      "height_unseen_corr": -0.45285675513990337,
+      "seconds": 821.9
+    }
+  ]
+}

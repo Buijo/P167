@@ -1,0 +1,235 @@
+"""Builds the empty template for the 11/10 progress deck: the paper's findings (the paper's method is Method D)
+-> changing the training -> results. Titles and placeholder boxes only, no content.
+Reuses the cover slide of the previous deck so the style matches.
+Run from the project folder: python claude/make_1110_template.py P167_10.28.pptx P167_11.10.pptx"""
+import sys
+from pathlib import Path
+from pptx import Presentation
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from deck_helpers import new_slide, text, title, box, arrow, card
+
+src, out = sys.argv[1], sys.argv[2]
+prs = Presentation(src)
+
+# ---- keep only the cover slide, and update its date ----
+lst = prs.slides._sldIdLst
+for sld_id in list(lst)[1:]:
+    prs.part.drop_rel(sld_id.rId)
+    lst.remove(sld_id)
+for sh in prs.slides[0].shapes:
+    if sh.has_text_frame:
+        for p in sh.text_frame.paragraphs:
+            for r in p.runs:
+                if "10/28/26" in r.text:
+                    r.text = r.text.replace("10/28/26", "11/10/26")
+
+PH = "[ ... ]"
+
+
+def placeholder(slide, x, y, w, h, label):
+    """Empty outlined box with a bracketed label saying what goes there."""
+    box(slide, x, y, w, h)
+    text(slide, x + 0.15, y + 0.1, w - 0.3, h - 0.2, [f"[{label}]"], size=12,
+         anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER)
+
+
+def section(t, sub, notes):
+    s = new_slide(prs, notes)
+    text(s, 0.5, 2.0, 9.0, 0.8, [(t, True)], size=36, anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER)
+    text(s, 0.5, 2.9, 9.0, 0.5, [sub], size=16, align=PP_ALIGN.CENTER)
+    return s
+
+
+def two_col(t, left, right, notes):
+    s = new_slide(prs, notes)
+    title(s, t, PH)
+    placeholder(s, 0.5, 1.6, 4.35, 3.6, left)
+    placeholder(s, 5.15, 1.6, 4.35, 3.6, right)
+    return s
+
+
+def one_fig(t, fig, take, notes):
+    s = new_slide(prs, notes)
+    title(s, t, PH)
+    placeholder(s, 0.5, 1.6, 9.0, 2.9, fig)
+    placeholder(s, 0.5, 4.65, 9.0, 0.6, take)
+    return s
+
+
+def three_col(t, labels, notes):
+    s = new_slide(prs, notes)
+    title(s, t, PH)
+    w = (9.0 - 2 * 0.25) / 3
+    for i, lab in enumerate(labels):
+        placeholder(s, 0.5 + i * (w + 0.25), 1.6, w, 3.6, lab)
+    return s
+
+
+def flow(t, steps, below, notes):
+    s = new_slide(prs, notes)
+    title(s, t, PH)
+    n, gap = len(steps), 0.45
+    w = (9.0 - gap * (n - 1)) / n
+    for i, lab in enumerate(steps):
+        x = 0.5 + i * (w + gap)
+        placeholder(s, x, 1.65, w, 1.5, lab)
+        if i < n - 1:
+            arrow(s, x + w + 0.05, 2.25)
+    placeholder(s, 0.5, 3.45, 9.0, 1.8, below)
+    return s
+
+
+# ---------------- filled-in slides (2-8) ----------------
+PAPER = ("Iranmanesh, Ayub, Sharifi Sani, Khanmohammadi, Raad, 'Analytical Study on Raw CSI for Posture-Based "
+         "Wi-Fi Sensing', IEEE Access, vol. 14, 2026.")
+PAPER_SRC = ("\n\nSource: " + PAPER + " Paper details here are taken from the summary of this paper recorded in "
+             "the speaker notes of P167_10.28.pptx (slide 31, 'Related work for Method D'); check figures and "
+             "numbers against the PDF before presenting.")
+OWN = "\n\nSource: our own results, P167_10.28.pptx "
+
+
+def b(items):
+    return ["• " + i for i in items]
+
+
+def cards2(t, sub, left, right, notes, size=13):
+    s = new_slide(prs, notes)
+    title(s, t, sub)
+    card(s, 0.5, 1.6, 4.35, 3.6, left[0], b(left[1]), size=size)
+    card(s, 5.15, 1.6, 4.35, 3.6, right[0], b(right[1]), size=size)
+    return s
+
+
+def cards3(t, sub, cols, notes, y=1.6, h=3.6, size=12):
+    s = new_slide(prs, notes)
+    title(s, t, sub)
+    w = (9.0 - 2 * 0.25) / 3
+    for i, (head, body) in enumerate(cols):
+        card(s, 0.5 + i * (w + 0.25), y, w, h, head, b(body), size=size)
+    return s
+
+
+# ================= 1. Where we left off =================
+cards2("Recap: where we left off", "Last week: Method C, the edit model.",
+       ("Method C: original + edit", [
+           "The decoder outputs a small edit; released CSI = original CSI + edit.",
+           "The original passes straight through, so movement is kept (94–100%; old models ≈ 0%).",
+           "A height adversary with gradient reversal pushes the edit to hide height."]),
+       ("What C still couldn't do", [
+           "A new attacker still gets 2.7–2.8 cm height error, the same as raw CSI (2.7 cm). Fully hidden = 8 cm.",
+           "The edit is tiny, about 30× smaller than the old models' changes.",
+           "Every model fooled its own adversary, never a new attacker. So we looked to the literature."]),
+       "Short recap of last week. We stopped at the introduction of Method C (the edit model). Left: the idea. "
+       "Right: why it is not enough, which is what sent us looking for a paper. 8 cm = the error of always guessing "
+       "the average height."
+       + OWN + "slides 7 (Method C), 8 and 10 (C results, why it leaks) and 14 (what we've learned).")
+
+# ================= 2. The paper =================
+section("The paper", "Iranmanesh et al., 'Analytical Study on Raw CSI for Posture-Based Wi-Fi Sensing', "
+        "IEEE Access 2026",
+        "Section divider for the paper we found this week." + PAPER_SRC)
+cards2("What problem the paper solves", "Not a privacy paper: it asks what raw CSI actually contains.",
+       ("Their setting", [
+           "Posture sensing from raw Wi-Fi CSI.",
+           "Asks which part of the CSI a classifier really learns from: the body, or where things are.",
+           "Small, controlled study: one subject, two postures, an anechoic chamber."]),
+       ("How it matches ours", [
+           "Same signal: CSI across subcarriers and packets.",
+           "Same trap: models can learn the position or recording instead of the body (our recording fingerprint).",
+           "Different goal: they want to sense posture; we want to hide height but keep movement.",
+           "Says nothing about height or identity."]),
+       "The paper studies raw CSI for posture sensing. It is not about privacy, but it explains what is in the "
+       "signal, which is exactly what we need to decide what to remove." + PAPER_SRC)
+
+s = new_slide(prs, "Their model of the signal. Proposition 3: CSI = a position-dependent static part + a posture "
+              "part + noise, and subtracting the mean removes the static part. Theorem 1: per-subcarrier "
+              "normalisation removes mean differences entirely." + PAPER_SRC)
+title(s, "How their method works", "Split the CSI into what stays still and what moves.")
+steps = [("Raw CSI", "packets × subcarriers"),
+         ("Model it", "static + posture + noise"),
+         ("Subtract mean", "per subcarrier, over time"),
+         ("Static-free CSI", "posture part (+ noise)")]
+gap = 0.45
+w = (9.0 - gap * 3) / 4
+for i, (head, body) in enumerate(steps):
+    x = 0.5 + i * (w + gap)
+    card(s, x, 1.65, w, 1.3, head, [body], size=11)
+    if i < 3:
+        arrow(s, x + w + 0.05, 2.15)
+card(s, 0.5, 3.25, 9.0, 2.0, "Key idea", b([
+    "Static part = depends on where things are (room, position); it doesn't change over time (Proposition 3).",
+    "Subtracting each subcarrier's mean removes it and leaves the posture part.",
+    "Per-subcarrier normalisation goes further: it removes mean differences entirely (Theorem 1)."]), size=13)
+
+cards3("What the paper found", "How you split the data decides what you measure.",
+       [("Random splits cheat", [
+           "Random 10-fold splits: 98% accuracy.",
+           "But classifiers use position shortcuts, not the posture."]),
+        ("Hold out a position", [
+            "Testing on a position never seen in training is the honest test.",
+            "There, the static-removed features generalise better: 96% vs 94%."]),
+        ("Normalisation", [
+            "Per-subcarrier normalisation removes the mean differences entirely (Theorem 1).",
+            "Points to a stronger version of static removal."])],
+       "Headline findings. The 98% with random splits is inflated by position shortcuts; holding out a whole "
+       "position is the fair test. This is the same lesson as our cross-recording finding (10/28 deck, slide 21: "
+       "same recording 2.5 cm, new recording 5.8 cm)." + PAPER_SRC, h=2.9)
+text(prs.slides[-1], 0.5, 4.7, 9.0, 0.5,
+     [("Same lesson as ours: on a recording the attacker has never seen, our height leak shrinks a lot.", True)],
+     size=13)
+
+cards3("What we take from the paper", "Its signal model becomes the base of Method D.",
+       [("Keep as is", [
+           "Split each window into static (each subcarrier's average) and movement (the rest).",
+           "Test on held-out recordings, not random splits."]),
+        ("Change for our problem", [
+            "Blur the static shape over bands of k subcarriers instead of only deleting it.",
+            "Add the movement back untouched.",
+            "Score privacy with freshly trained attackers."]),
+        ("Limitations", [
+            "One subject, two postures, an anechoic chamber.",
+            "Not a privacy paper: no height, no identity, no attacker."])],
+       "Bridge from the paper to Method D. The split and the mean subtraction come from the paper. Our changes: "
+       "the goal is privacy, so we blur the static shape across subcarriers (where body size shows up) and keep "
+       "the movement exactly, then check with attackers trained from scratch. Per-subcarrier normalisation "
+       "(Theorem 1) is a candidate stronger variant." + PAPER_SRC
+       + " Our adaptation (blur over k subcarriers, controls): P167_10.28.pptx slide 15.")
+
+# ================= 4. Changing the training =================
+cards2("Changing up the training", "From here on, the paper's method adapted to our problem is Method D.",
+       ("Old training (A/B/C)", [
+           "Encoder, decoder and height adversary trained together; gradient reversal, λ from 0 to 1.",
+           "Train and test on the same recording (first 60% / last 20%).",
+           "Result: fools its own adversary, never a new attacker."]),
+       ("New training (Method D)", [
+           "No network to train: one fixed rule for every window (split, blur static, add movement back).",
+           "Cross-recording split: attackers train on 2 room setups, test on the 3rd (3 folds).",
+           "Same 5 people, but a recording the attacker has never seen."]),
+       "Two changes. (1) Method D drops the adversarial training of A/B/C: there is nothing to train, the same "
+       "release rule is applied to every window, including the test room. (2) The data split: the same-recording "
+       "split let attackers recognise the recording itself, so the main test becomes train on 2 room setups, test "
+       "on the 3rd. Attackers are trained fresh on released CSI from the training rooms."
+       + OWN + "slides 3 (A/B training), 15 (Method D rule), 21 and 26 (cross-recording split). The held-out "
+       "split also follows the paper's held-out-position test: " + PAPER)
+
+# ================= 5. Testing and results =================
+two_col("How we test Method D",
+        "Data / splits / attackers", "Metrics (privacy vs utility)",
+        "TEMPLATE. Evaluation setup, kept the same as A/B/C where possible for a fair comparison.")
+one_fig("Results: Method D vs A, B and C",
+        "Results table / trade-off plot", "Takeaway",
+        "TEMPLATE. Main comparison.")
+two_col("What Method D tells us",
+        "What worked", "What didn't / caveats",
+        "TEMPLATE. Interpretation of the results.")
+
+# ================= 6. Wrap-up =================
+two_col("Next steps", "Short term", "Open questions",
+        "TEMPLATE. Plan for next week.")
+q = new_slide(prs, "TEMPLATE. Questions for the advisor / team.")
+text(q, 0.5, 2.0, 9.0, 0.8, [("Questions?", True)], size=36, anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER)
+
+prs.save(out)
+print(f"saved {out} with {len(prs.slides)} slides")
