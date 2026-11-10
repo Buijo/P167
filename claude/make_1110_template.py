@@ -232,7 +232,8 @@ cards2("Changing up the training", "What changes is the data we train and test o
        "room is the test room once. Any adversary used during training also only sees the training rooms. This "
        "follows the paper's finding that random splits let classifiers use position shortcuts, while holding out a "
        "whole position is the honest test."
-       + OWN + "slide 3 and the notebooks (60% / 20% split). Held-out split motivated by: " + PAPER)
+       + "\n\nSource: notebooks/A-C (TRAIN_FRACTION = 0.60, VAL_FRACTION = 0.20, test = the rest of the same "
+       "recording). Held-out split motivated by: " + PAPER)
 
 # ================= 5. Testing and results =================
 two_col("How we test Method D",
