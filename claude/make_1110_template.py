@@ -1,7 +1,8 @@
 """Builds the empty template for the 11/10 progress deck: the paper's findings (the paper's method is Method D)
 -> changing the training -> results. Titles and placeholder boxes only, no content.
 Reuses the cover slide of the previous deck so the style matches.
-Run from the project folder: python claude/make_1110_template.py P167_10.28.pptx P167_11.10.pptx"""
+Run from the project folder:
+  python claude/make_1110_template.py P167_10.28.pptx P167_11.10.pptx [docs/Recap_MethodC_Slide.pptx]"""
 import sys
 from pathlib import Path
 from pptx import Presentation
@@ -27,7 +28,29 @@ for i, sld_id in reversed(list(enumerate(lst))):
 # python-pptx names new slides slide<N+1>.xml, so renumber the kept ones to avoid a clash with old slide8.xml
 for n, sl in enumerate(prs.slides, 1):
     sl.part.partname = PackURI(f"/ppt/slides/slide{n}.xml")
-c_results_id = list(lst)[1]  # moved to just after the recap slide at the end
+# ---- turn the Method C results slide into the recap (slide 2) ----
+rec = prs.slides[1]
+retext = {C_RESULTS_TITLE: "Recap: Method C, the edit model",
+          "Same data, encoder": "Method C: released CSI = original + a small edit, so movement passes through."}
+for sh in rec.shapes:
+    if not sh.has_text_frame:
+        continue
+    for key, new in retext.items():
+        if sh.text_frame.text.strip().startswith(key):
+            runs = [r for p in sh.text_frame.paragraphs for r in p.runs]
+            runs[0].text = new
+            for r in runs[1:]:
+                r.text = ""
+assert sum(sh.has_text_frame and sh.text_frame.text.strip() in
+           (v for v in retext.values()) for sh in rec.shapes) == 2, "recap title/subtitle not replaced"
+rec_notes = rec.notes_slide.notes_text_frame
+rec_notes.paragraphs[0].runs[0].text = (
+    "Recap of last week: Method C, the edit model, and how it compares with the old models A and B. "
+    + rec_notes.paragraphs[0].runs[0].text.replace(" from the previous slide (Method C)", ""))
+for line in ["Also: every model fooled its own training adversary, never a new attacker trained from scratch. "
+             "That is what sent us looking for a paper.", "",
+             "Source: our own results, P167_10.28.pptx slides 7, 8 and 10."]:
+    rec_notes.add_paragraph().text = line
 for sh in prs.slides[0].shapes:
     if sh.has_text_frame:
         for p in sh.text_frame.paragraphs:
@@ -121,20 +144,7 @@ def cards3(t, sub, cols, notes, y=1.6, h=3.6, size=12):
     return s
 
 
-# ================= 1. Where we left off =================
-cards2("Recap: where we left off", "Last week: Method C, the edit model.",
-       ("Method C: original + edit", [
-           "The decoder outputs a small edit; released CSI = original CSI + edit.",
-           "The original passes straight through, so movement is kept (94–100%; old models ≈ 0%).",
-           "A height adversary with gradient reversal pushes the edit to hide height."]),
-       ("What C still couldn't do", [
-           "A new attacker still gets 2.7–2.8 cm height error, the same as raw CSI (2.7 cm). Fully hidden = 8 cm.",
-           "The edit is tiny, about 30× smaller than the old models' changes.",
-           "Every model fooled its own adversary, never a new attacker. So we looked to the literature."]),
-       "Short recap of last week. We stopped at the introduction of Method C (the edit model). Left: the idea. "
-       "Right: why it is not enough, which is what sent us looking for a paper. 8 cm = the error of always guessing "
-       "the average height."
-       + OWN + "slides 7 (Method C), 8 and 10 (C results, why it leaks).")
+# (slide 2, the recap, is the kept Method C results slide edited above)
 
 # ================= 2. The paper =================
 section("The paper", "Iranmanesh et al., 'Analytical Study on Raw CSI for Posture-Based Wi-Fi Sensing', "
@@ -239,9 +249,15 @@ two_col("Next steps", "Short term", "Open questions",
 q = new_slide(prs, "TEMPLATE. Questions for the advisor / team.")
 text(q, 0.5, 2.0, 9.0, 0.8, [("Questions?", True)], size=36, anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER)
 
-# order: cover, recap, Method C results table, then the rest
-lst.remove(c_results_id)
-lst.insert(2, c_results_id)
-
 prs.save(out)
 print(f"saved {out} with {len(prs.slides)} slides")
+
+# also save the recap on its own, for importing into another deck
+if len(sys.argv) > 3:
+    one = Presentation(out)
+    for i, sld_id in reversed(list(enumerate(one.slides._sldIdLst))):
+        if i != 1:
+            one.part.drop_rel(sld_id.rId)
+            one.slides._sldIdLst.remove(sld_id)
+    one.save(sys.argv[3])
+    print(f"saved {sys.argv[3]} (recap slide only)")
