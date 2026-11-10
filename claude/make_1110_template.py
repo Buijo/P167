@@ -2,7 +2,7 @@
 -> changing the training -> results. Titles and placeholder boxes only, no content.
 Reuses the cover slide of the previous deck so the style matches.
 Run from the project folder:
-  python claude/make_1110_template.py P167_10.28.pptx P167_11.10.pptx [docs/Recap_MethodC_Slide.pptx docs/Training_Change_Slide.pptx]"""
+  python claude/make_1110_template.py P167_10.28.pptx P167_11.10.pptx [docs/Recap_MethodC_Slide.pptx docs/Training_Change_Slide.pptx docs/Next_Steps_Slide.pptx]"""
 import sys
 from pathlib import Path
 from pptx import Presentation
@@ -236,9 +236,6 @@ cards2("Changing up the training", "What changes is the data we train and test o
        "recording). Held-out split motivated by: " + PAPER)
 
 # ================= 5. Testing and results =================
-two_col("How we test Method D",
-        "Data / splits / attackers", "Metrics (privacy vs utility)",
-        "TEMPLATE. Evaluation setup, kept the same as A/B/C where possible for a fair comparison.")
 one_fig("Results: Method D vs A, B and C",
         "Results table / trade-off plot", "Takeaway",
         "TEMPLATE. Main comparison.")
@@ -247,8 +244,32 @@ two_col("What Method D tells us",
         "TEMPLATE. Interpretation of the results.")
 
 # ================= 6. Wrap-up =================
-two_col("Next steps", "Short term", "Open questions",
-        "TEMPLATE. Plan for next week.")
+ns = new_slide(prs,
+    "TEMPLATE. Plan for next week, in order; each step depends on the one before. "
+    "1) Re-train Method C (then A and B if there is time) with the new held-out split and compare with the old "
+    "split, to see whether the training change improves what we measure, and why. "
+    "2) Use that result to pick the training (old or new) for Method D. "
+    "3) Build Method D from the paper's method and train/test it with the chosen training. "
+    "Fill in the blanks (____) before presenting.")
+title(ns, "Next steps", "First check the training change, then build Method D on top of it.")
+steps = [("1. Test the new training", [
+             "Re-train Method C with the held-out split.",
+             "Does it improve ________?",
+             "Because ________."]),
+         ("2. Pick the training", [
+             "Based on step 1, use the ________ (old / new) training for Method D,",
+             "because ________."]),
+         ("3. Build Method D", [
+             "Make Method D from the paper's method: ________.",
+             "Train and test it with the training from step 2."])]
+gap = 0.4
+w = (9.0 - gap * 2) / 3
+for i, (head, body) in enumerate(steps):
+    x = 0.5 + i * (w + gap)
+    card(ns, x, 1.6, w, 2.75, head, b(body), size=12)
+    if i < 2:
+        arrow(ns, x + w + 0.025, 2.8)
+card(ns, 0.5, 4.5, 9.0, 0.8, "We'll know it worked if", ["________"], size=12)
 q = new_slide(prs, "TEMPLATE. Questions for the advisor / team.")
 text(q, 0.5, 2.0, 9.0, 0.8, [("Questions?", True)], size=36, anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER)
 
@@ -256,7 +277,8 @@ prs.save(out)
 print(f"saved {out} with {len(prs.slides)} slides")
 
 # also save single slides on their own, for importing into another deck: argv[3] = recap, argv[4] = training
-for path, wanted in zip(sys.argv[3:5], ["Recap: Method C, the edit model", "Changing up the training"]):
+for path, wanted in zip(sys.argv[3:6], ["Recap: Method C, the edit model", "Changing up the training",
+                                        "Next steps"]):
     one = Presentation(out)
     ids = list(one.slides._sldIdLst)
     keep_i = next(i for i, s in enumerate(one.slides)
