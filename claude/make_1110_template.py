@@ -5,6 +5,7 @@ Run from the project folder: python claude/make_1110_template.py P167_10.28.pptx
 import sys
 from pathlib import Path
 from pptx import Presentation
+from pptx.opc.packuri import PackURI
 from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -13,11 +14,20 @@ from deck_helpers import new_slide, text, title, box, arrow, card
 src, out = sys.argv[1], sys.argv[2]
 prs = Presentation(src)
 
-# ---- keep only the cover slide, and update its date ----
+# ---- keep only the cover slide and the Method C results table (old slide 8), and update the date ----
 lst = prs.slides._sldIdLst
-for sld_id in list(lst)[1:]:
-    prs.part.drop_rel(sld_id.rId)
-    lst.remove(sld_id)
+C_RESULTS_TITLE = "Results: old models vs the new edit model"
+keep = {0} | {i for i, s in enumerate(prs.slides)
+              if any(sh.has_text_frame and sh.text_frame.text.strip() == C_RESULTS_TITLE for sh in s.shapes)}
+assert len(keep) == 2, "Method C results slide not found"
+for i, sld_id in reversed(list(enumerate(lst))):
+    if i not in keep:
+        prs.part.drop_rel(sld_id.rId)
+        lst.remove(sld_id)
+# python-pptx names new slides slide<N+1>.xml, so renumber the kept ones to avoid a clash with old slide8.xml
+for n, sl in enumerate(prs.slides, 1):
+    sl.part.partname = PackURI(f"/ppt/slides/slide{n}.xml")
+c_results_id = list(lst)[1]  # moved to just after the recap slide at the end
 for sh in prs.slides[0].shapes:
     if sh.has_text_frame:
         for p in sh.text_frame.paragraphs:
@@ -228,6 +238,10 @@ two_col("Next steps", "Short term", "Open questions",
         "TEMPLATE. Plan for next week.")
 q = new_slide(prs, "TEMPLATE. Questions for the advisor / team.")
 text(q, 0.5, 2.0, 9.0, 0.8, [("Questions?", True)], size=36, anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER)
+
+# order: cover, recap, Method C results table, then the rest
+lst.remove(c_results_id)
+lst.insert(2, c_results_id)
 
 prs.save(out)
 print(f"saved {out} with {len(prs.slides)} slides")
