@@ -19,7 +19,7 @@ or a GPU machine, will be faster.
 3. Quick check that everything loads (a few minutes). With `QUICK_RUN=1` every notebook writes to
    `results/dataset1_height/quick_test/`, so the real results are never overwritten:
    ```
-   $env:QUICK_RUN="1"; $env:CONFIG_ONLY="MC1_01B"; jupyter nbconvert --to notebook --execute --output-dir results/dataset1_height/quick_test --output smoke_test.ipynb notebooks/D_static_blur.ipynb
+   $env:QUICK_RUN="1"; $env:CONFIG_ONLY="MC1_01B"; jupyter nbconvert --to notebook --execute --output-dir results/dataset1_height/quick_test --output smoke_test.ipynb "notebooks/D_static_blur (Archive).ipynb"
    ```
    Then close that window (or set `$env:QUICK_RUN="0"`) before the real runs.
 
@@ -40,8 +40,8 @@ copy of the notebook under `results/.../executed_runs/`, so `notebooks/` stays c
 | 1 | Method A: adversary on the latent Z | ~1 h | `results/dataset1_height/results_latent_z.csv` |
 | 2 | Method B: adversary on the output CSI | ~1 h | `results/dataset1_height/results_output_csi.csv` |
 | 3 | Method C: original + edit, 3 weights | ~1 h each | `results/dataset1_height/results_residual_edit*.csv` |
-| 4 | Method D: static blur, one job per room | ~1.5 h each | `results/dataset1_height/static_blur/*_<room>.csv` |
-| 5 | Method D: cross-recording test | ~1.5 h | `results/dataset1_height/static_blur/cross_setup*.csv` |
+| 4 | (Archive) old Method D: static blur, one job per room | ~1.5 h each | `results/dataset1_height/static_blur/*_<room>.csv` |
+| 5 | (Archive) old Method D: cross-recording test | ~1.5 h | `results/dataset1_height/static_blur/cross_setup*.csv` |
 | 6 | Dataset 2: blur sweep (presence + height) | ~2 h | `results/dataset2_height_blur/` |
 | 7 | Dataset 2: activity before/after obfuscation | ~1 h | `results/dataset2_har/` |
 
@@ -57,13 +57,13 @@ $env:QUICK_RUN="0"; $env:RECON_WEIGHT="1";    jupyter nbconvert --to notebook --
 $env:QUICK_RUN="0"; $env:RECON_WEIGHT="0.1";  jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 --output-dir results/dataset1_height/executed_runs --output C_residual_edit_rw0.1.ipynb  notebooks/C_residual_edit.ipynb
 $env:QUICK_RUN="0"; $env:RECON_WEIGHT="0.01"; jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 --output-dir results/dataset1_height/executed_runs --output C_residual_edit_rw0.01.ipynb notebooks/C_residual_edit.ipynb
 
-# 4. Method D, one line per room setup
-$env:QUICK_RUN="0"; $env:CROSS_SETUP="0"; $env:CONFIG_ONLY="MC1_01B"; jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 --output-dir results/dataset1_height/static_blur/executed_runs --output run_MC1_01B.ipynb notebooks/D_static_blur.ipynb
-$env:QUICK_RUN="0"; $env:CROSS_SETUP="0"; $env:CONFIG_ONLY="MC1_03";  jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 --output-dir results/dataset1_height/static_blur/executed_runs --output run_MC1_03.ipynb  notebooks/D_static_blur.ipynb
-$env:QUICK_RUN="0"; $env:CROSS_SETUP="0"; $env:CONFIG_ONLY="MC1_04";  jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 --output-dir results/dataset1_height/static_blur/executed_runs --output run_MC1_04.ipynb  notebooks/D_static_blur.ipynb
+# 4. (Archive) old Method D, one line per room setup
+$env:QUICK_RUN="0"; $env:CROSS_SETUP="0"; $env:CONFIG_ONLY="MC1_01B"; jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 --output-dir results/dataset1_height/static_blur/executed_runs --output "run_MC1_01B (Archive).ipynb" "notebooks/D_static_blur (Archive).ipynb"
+$env:QUICK_RUN="0"; $env:CROSS_SETUP="0"; $env:CONFIG_ONLY="MC1_03";  jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 --output-dir results/dataset1_height/static_blur/executed_runs --output "run_MC1_03 (Archive).ipynb"  "notebooks/D_static_blur (Archive).ipynb"
+$env:QUICK_RUN="0"; $env:CROSS_SETUP="0"; $env:CONFIG_ONLY="MC1_04";  jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 --output-dir results/dataset1_height/static_blur/executed_runs --output "run_MC1_04 (Archive).ipynb"  "notebooks/D_static_blur (Archive).ipynb"
 
-# 5. Method D, cross-recording test (train on 2 rooms, test on the 3rd)
-$env:QUICK_RUN="0"; $env:CROSS_SETUP="1"; Remove-Item Env:CONFIG_ONLY -ErrorAction SilentlyContinue; jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 --output-dir results/dataset1_height/static_blur/executed_runs --output run_cross_setup.ipynb notebooks/D_static_blur.ipynb
+# 5. (Archive) old Method D, cross-recording test (train on 2 rooms, test on the 3rd)
+$env:QUICK_RUN="0"; $env:CROSS_SETUP="1"; Remove-Item Env:CONFIG_ONLY -ErrorAction SilentlyContinue; jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 --output-dir results/dataset1_height/static_blur/executed_runs --output "run_cross_setup (Archive).ipynb" "notebooks/D_static_blur (Archive).ipynb"
 
 # 6. Dataset 2: blur sweep
 python src/height_privacy.py --out results/dataset2_height_blur --methods "none,static_coarse:2,static_coarse:4,static_coarse:15,static_coarse:30,static_coarse:60,static_removal"
@@ -83,9 +83,9 @@ old files, then run step 2 below.
 ## 2. Quick: run on any computer (about a minute)
 
 ```
-jupyter nbconvert --to notebook --execute --inplace notebooks/D_static_blur_analysis.ipynb
+jupyter nbconvert --to notebook --execute --inplace "notebooks/D_static_blur_analysis (Archive).ipynb"
 ```
-This rebuilds all Method D tables and figures in `results/dataset1_height/static_blur/` from the CSVs above
+This rebuilds all old (archived) Method D tables and figures in `results/dataset1_height/static_blur/` from the CSVs above
 (and the comparison with A, B, C and dataset 2). Or open it in Jupyter (`Open Jupyter.bat`) and run all cells.
 
 ---
@@ -95,13 +95,13 @@ This rebuilds all Method D tables and figures in `results/dataset1_height/static
 | Folder / file | What's in it |
 |---|---|
 | `RUN_ME.md` | This file |
-| `P167_10.28.pptx` | The current progress deck (every experiment is written up here) |
+| `P167_11.10.pptx` | The current progress deck (`P167_10.28.pptx` = last week's) |
 | `README.md` | Background: the dataset, the evaluation protocol, dataset-2 results |
-| `notebooks/` | The experiments: A, B, C, D, and the D analysis |
+| `notebooks/` | The experiments: A, B, C, and the old Method D (Archive) with its analysis |
 | `src/` | Dataset-2 pipeline scripts and the EHUNAM zip reader |
 | `data/mat_files/` | Dataset 1: the 15 EHUNAM `.mat` recordings (MC1_01B, MC1_03, MC1_04 × people a–e) |
 | `data/cache/` | Dataset 2: pre-processed MC1-05/06 recordings (`.npz`) |
-| `results/dataset1_height/` | A/B/C results; `static_blur/` = Method D; `executed_runs/` = executed notebooks |
+| `results/dataset1_height/` | A/B/C results; `static_blur/` = old Method D (Archive); `executed_runs/` = executed notebooks |
 | `results/dataset2_*` | Dataset-2 results (`har`, `height`, `height_blur`) |
 | `docs/` | Reference PDFs, extra slides, `deck_backups/` |
 | `claude/` | Claude's helper scripts (slide builders, notebook generators). You don't need to run these |
