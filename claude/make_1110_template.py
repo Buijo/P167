@@ -2,7 +2,7 @@
 -> changing the training -> results. Titles and placeholder boxes only, no content.
 Reuses the cover slide of the previous deck so the style matches.
 Run from the project folder:
-  python claude/make_1110_template.py P167_10.28.pptx P167_11.10.pptx [docs/Recap_MethodC_Slide.pptx]"""
+  python claude/make_1110_template.py P167_10.28.pptx P167_11.10.pptx [docs/Recap_MethodC_Slide.pptx docs/Training_Change_Slide.pptx]"""
 import sys
 from pathlib import Path
 from pptx import Presentation
@@ -217,20 +217,22 @@ cards3("What we take from the paper", "Its signal model becomes the base of Meth
        "stronger variant. TO FILL: the exact change Method D makes to the static part." + PAPER_SRC)
 
 # ================= 4. Changing the training =================
-cards2("Changing up the training", "From here on, the paper's method adapted to our problem is Method D.",
-       ("Old training (A/B/C)", [
-           "Encoder, decoder and height adversary trained together; gradient reversal, λ from 0 to 1.",
-           "Train and test on the same recording (first 60% / last 20%).",
-           "Result: fools its own adversary, never a new attacker."]),
-       ("New training (Method D)", [
-           "No network to train: one fixed rule from the paper's split, applied to every window.",
-           "Held-out split: attackers train on 2 room setups, test on the 3rd (3 folds).",
-           "Same 5 people, but a recording the attacker has never seen."]),
-       "Two changes. (1) Method D drops the adversarial training of A/B/C: there is nothing to train, the same "
-       "release rule is applied to every window, including the test room. (2) The data split: following the "
-       "paper's held-out-position test, attackers no longer train and test on the same recording; they train on "
-       "2 room setups and test on the 3rd. Attackers are trained fresh on released CSI from the training rooms."
-       + OWN + "slide 3 (A/B training) and slides 7-8 (Method C). Held-out split motivated by: " + PAPER)
+cards2("Changing up the training", "What changes is the data we train and test on.",
+       ("Before", [
+           "Each person has one recording per room setup.",
+           "Train on the first 60% of a recording, test on the last 20% of the same recording.",
+           "Risk: a model can recognise the recording (room, antennas, that day's noise) instead of the body."]),
+       ("Now", [
+           "Train on 2 room setups, test on the 3rd; each room is the test room once (3 folds).",
+           "Same 5 people, but the test recording is never seen in training.",
+           "Attackers are trained fresh on the training rooms' released CSI and tested on the test room."]),
+       "What changes in training, for every model: the data split. Before, training and testing used the same "
+       "recording (first 60% / last 20%), so a model could win by recognising the recording rather than learning "
+       "about the body. Now we hold out a whole room setup: train on two, test on the third, and rotate so each "
+       "room is the test room once. Any adversary used during training also only sees the training rooms. This "
+       "follows the paper's finding that random splits let classifiers use position shortcuts, while holding out a "
+       "whole position is the honest test."
+       + OWN + "slide 3 and the notebooks (60% / 20% split). Held-out split motivated by: " + PAPER)
 
 # ================= 5. Testing and results =================
 two_col("How we test Method D",
@@ -252,12 +254,15 @@ text(q, 0.5, 2.0, 9.0, 0.8, [("Questions?", True)], size=36, anchor=MSO_ANCHOR.M
 prs.save(out)
 print(f"saved {out} with {len(prs.slides)} slides")
 
-# also save the recap on its own, for importing into another deck
-if len(sys.argv) > 3:
+# also save single slides on their own, for importing into another deck: argv[3] = recap, argv[4] = training
+for path, wanted in zip(sys.argv[3:5], ["Recap: Method C, the edit model", "Changing up the training"]):
     one = Presentation(out)
-    for i, sld_id in reversed(list(enumerate(one.slides._sldIdLst))):
-        if i != 1:
+    ids = list(one.slides._sldIdLst)
+    keep_i = next(i for i, s in enumerate(one.slides)
+                  if any(sh.has_text_frame and sh.text_frame.text.strip() == wanted for sh in s.shapes))
+    for i, sld_id in reversed(list(enumerate(ids))):
+        if i != keep_i:
             one.part.drop_rel(sld_id.rId)
             one.slides._sldIdLst.remove(sld_id)
-    one.save(sys.argv[3])
-    print(f"saved {sys.argv[3]} (recap slide only)")
+    one.save(path)
+    print(f"saved {path} ({wanted!r} only)")
