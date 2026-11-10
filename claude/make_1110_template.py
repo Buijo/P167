@@ -245,31 +245,42 @@ two_col("What Method D tells us",
 
 # ================= 6. Wrap-up =================
 ns = new_slide(prs,
-    "TEMPLATE. Plan for next week, in order; each step depends on the one before. "
-    "1) Re-train Method C (then A and B if there is time) with the new held-out split and compare with the old "
-    "split, to see whether the training change improves what we measure, and why. "
-    "2) Use that result to pick the training (old or new) for Method D. "
-    "3) Build Method D from the paper's method and train/test it with the chosen training. "
-    "Fill in the blanks (____) before presenting.")
+    "Plan for next week, in order; each step depends on the one before.\n\n"
+    "1) Re-train Method C (then A and B if there is time) with the held-out split: train on 2 room setups, "
+    "test on the 3rd. On the old same-recording split a new attacker found height to 2.7-2.8 cm, the same as raw "
+    "CSI. The question is whether that number changes when the attacker can no longer recognise the recording.\n\n"
+    "2) Unless step 1 shows a problem, use the held-out split for Method D: a result on recordings the attacker has "
+    "never seen says what the release hides about the body. The old split is kept only to compare with last week.\n\n"
+    "3) Build Method D from the paper's split: static = each subcarrier's average over the window, movement = the "
+    "rest. Only the static part is changed and the movement is kept exactly. Method D itself has nothing to train; "
+    "the attackers that score it are trained with the split from step 2.\n\n"
+    "Check: raw CSI must still leak height on the held-out split (a new attacker beats the 8 cm guess). If it "
+    "doesn't, the test can't show Method D hiding anything, so we need a stronger attacker (e.g. the CNN from A-C)."
+    "\n\nSources: Method C numbers from P167_10.28.pptx slide 8; held-out split motivated by " + PAPER)
 title(ns, "Next steps", "First check the training change, then build Method D on top of it.")
 steps = [("1. Test the new training", [
              "Re-train Method C with the held-out split.",
-             "Does it improve ________?",
-             "Because ________."]),
+             "Does it change how much height a new attacker finds (2.7–2.8 cm now)?",
+             "Because the old split tests on the same recording, so attackers can recognise the recording, "
+             "not the body."]),
          ("2. Pick the training", [
-             "Based on step 1, use the ________ (old / new) training for Method D,",
-             "because ________."]),
+             "Use the new (held-out) training for Method D,",
+             "because a result on unseen recordings shows what the release hides about the body.",
+             "Keep the old split only to compare with last week."]),
          ("3. Build Method D", [
-             "Make Method D from the paper's method: ________.",
-             "Train and test it with the training from step 2."])]
+             "From the paper: split each window into static (each subcarrier's average) + movement.",
+             "Change only the static part; keep the movement exactly.",
+             "Score it with attackers trained using the step 2 split."])]
 gap = 0.4
 w = (9.0 - gap * 2) / 3
 for i, (head, body) in enumerate(steps):
     x = 0.5 + i * (w + gap)
-    card(ns, x, 1.6, w, 2.75, head, b(body), size=12)
+    card(ns, x, 1.55, w, 2.75, head, b(body), size=11)
     if i < 2:
-        arrow(ns, x + w + 0.025, 2.8)
-card(ns, 0.5, 4.5, 9.0, 0.8, "We'll know it worked if", ["________"], size=12)
+        arrow(ns, x + w + 0.025, 2.75)
+card(ns, 0.5, 4.4, 9.0, 0.95, "We'll know it worked if",
+     ["Raw CSI still leaks height on the held-out split (beats the 8 cm guess), and Method D pushes a new "
+      "attacker toward 8 cm and identity toward 20%, with movement kept."], size=12)
 q = new_slide(prs, "TEMPLATE. Questions for the advisor / team.")
 text(q, 0.5, 2.0, 9.0, 0.8, [("Questions?", True)], size=36, anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER)
 
