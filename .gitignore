@@ -2,7 +2,10 @@
 data/mat_files/
 data/cache/
 
-# Old deck backups
+# Slides are never pushed to GitHub (kept locally only)
+*.pptx
+*.potx
+*.ppt
 docs/deck_backups/
 
 # Python / Jupyter / Office clutter
