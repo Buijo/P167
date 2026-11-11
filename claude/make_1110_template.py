@@ -43,11 +43,22 @@ for sh in rec.shapes:
                 r.text = ""
 assert sum(sh.has_text_frame and sh.text_frame.text.strip() in
            (v for v in retext.values()) for sh in rec.shapes) == 2, "recap title/subtitle not replaced"
+# more specific "Why:" line (what the edit is and why it stays tiny)
+why = next(p for sh in rec.shapes if sh.has_text_frame for p in sh.text_frame.paragraphs
+           if p.runs and p.runs[0].text.startswith("Why"))
+why.runs[1].text = ("the edit is a learned offset added to every value in the window, and training penalises "
+                    "its size, so it stays tiny (about 30× smaller than A/B's changes).")
 rec_notes = rec.notes_slide.notes_text_frame
 rec_notes.paragraphs[0].runs[0].text = (
     "Recap of last week: Method C, the edit model, and how it compares with the old models A and B. "
     + rec_notes.paragraphs[0].runs[0].text.replace(" from the previous slide (Method C)", ""))
-for line in ["Also: every model fooled its own training adversary, never a new attacker trained from scratch. "
+for line in ["What the edit is: the decoder turns Z (64 numbers) into an edit with the same shape as the CSI window "
+             "(25 packets x 241 subcarriers x 2 channels), i.e. one offset per value, and the released CSI is the "
+             "original plus that edit. Why it stays tiny: the reconstruction loss MSE(released, original) is now exactly "
+             "the average squared size of the edit, with weight 1.0, so training pushes the edit toward zero. The height "
+             "adversary pulls the other way through gradient reversal, but only enough to fool that one adversary "
+             "(its error rises to 3.6-5.5 cm). Distortion is <= 0.005, versus 0.05-0.18 for A/B.",
+             "Also: every model fooled its own training adversary, never a new attacker trained from scratch. "
              "That is what sent us looking for a paper.", "",
              "Source: our own results, P167_10.28.pptx slides 7, 8 and 10."]:
     rec_notes.add_paragraph().text = line
