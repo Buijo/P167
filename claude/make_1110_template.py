@@ -295,12 +295,56 @@ card(ns, 0.5, 4.4, 9.0, 0.95, "We'll know it worked if",
 q = new_slide(prs, "TEMPLATE. Questions for the advisor / team.")
 text(q, 0.5, 2.0, 9.0, 0.8, [("Questions?", True)], size=36, anchor=MSO_ANCHOR.MIDDLE, align=PP_ALIGN.CENTER)
 
+# ================= What is Z (goes right after the cover, before the recap) =================
+zs = new_slide(prs,
+    "Professor asked last week what Z is and how we chose its size.\n\n"
+    "What Z is: the encoder (a CNN) squeezes each CSI window, 25 packets x 241 subcarriers x 2 channels "
+    "(amplitude and phase) = 12,050 values, into Z, a vector of 64 numbers. In A and B the decoder rebuilds the "
+    "whole released CSI from Z alone. In C the decoder turns Z into an edit that is added to the original, so the "
+    "original skips Z.\n\n"
+    "How we chose 64: we did not derive it. 64 is a common default (a power of two) and we never tested other "
+    "sizes. A principled first estimate is PCA: find the smallest number of components that explains 95% of the "
+    "variance in the CSI windows (v_i = variance captured by component i). That says how many numbers the data "
+    "really needs; it does not say how much height leaks, so the final choice comes from testing several sizes.\n\n"
+    "Is 64 too small? At lambda = 0 there is no privacy push, yet A and B keep only 2-3% of the movement and a new "
+    "attacker's height error is already 3.7-3.8 cm (raw CSI: 2.7 cm). Raising lambda to 1 barely changes it "
+    "(3.6-4.1 cm). So the squeeze through the bottleneck, not the adversary, is what removes the movement and "
+    "about 1 cm of height. The bottleneck is Z (64) and the decoder's 256-unit hidden layer; a test with a bigger "
+    "Z and a wider decoder tells us which. Another possible cause: movement is a small part of each window, so the "
+    "reconstruction loss is already low without it.\n\n"
+    "Sources: LATENT_DIM = 64 and Dense(256) in notebooks/A-C; numbers from "
+    "results/dataset1_height/summary_old_vs_new.csv (averaged over 3 room setups).")
+title(zs, "What is Z? How did we pick 64?",
+      "Z = the 64 numbers the encoder squeezes each CSI window into.")
+zsteps = [("CSI window", "25 × 241 × 2 = 12,050 values"), ("Encoder", "CNN"), ("Z", "64 numbers"),
+          ("Decoder", "A/B: rebuilt CSI · C: edit")]
+gap = 0.45
+w = (9.0 - gap * 3) / 4
+for i, (head, body) in enumerate(zsteps):
+    x = 0.5 + i * (w + gap)
+    card(zs, x, 1.5, w, 0.95, head, [body], size=11)
+    if i < 3:
+        arrow(zs, x + w + 0.05, 1.83)
+card(zs, 0.5, 2.6, 4.35, 2.75, "How we chose 64", b([
+    "Not derived: 64 is a common default (a power of two); we never tested other sizes.",
+    "Maths check (PCA): smallest k whose top components explain 95% of the variance: "
+    "k = min{ k : (v₁+…+vₖ) / (v₁+…+vₙ) ≥ 0.95 }",
+    "Then test Z = 32 / 64 / 128 / 256 and keep the smallest that loses no movement or privacy."]), size=11)
+card(zs, 5.15, 2.6, 4.35, 2.75, "Is 64 too small? Our data says maybe", b([
+    "At λ = 0 (no privacy push), A and B keep only 2–3% of the movement.",
+    "Height error is already 3.7–3.8 cm (raw: 2.7): the squeeze, not the adversary, hides about 1 cm.",
+    "C keeps 94–100%: its original skips Z.",
+    "Could also be the decoder's 256-unit layer; a bigger Z test tells us which."]), size=11)
+z_id = list(lst)[-1]
+lst.remove(z_id)
+lst.insert(1, z_id)
+
 prs.save(out)
 print(f"saved {out} with {len(prs.slides)} slides")
 
 # also save single slides on their own, for importing into another deck: argv[3] = recap, argv[4] = training
-for path, wanted in zip(sys.argv[3:6], ["Recap: Method C, the edit model", "Changing up the training",
-                                        "Next steps"]):
+for path, wanted in zip(sys.argv[3:7], ["Recap: Method C, the edit model", "Changing up the training",
+                                        "Next steps", "What is Z? How did we pick 64?"]):
     one = Presentation(out)
     ids = list(one.slides._sldIdLst)
     keep_i = next(i for i, s in enumerate(one.slides)
