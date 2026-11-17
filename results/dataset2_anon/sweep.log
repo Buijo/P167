@@ -1,0 +1,854 @@
+GPU: /physical_device:GPU:0, TensorFlow memory capped at 10 GiB
+Windows: {'train': 9430, 'val': 2874, 'test': 2889} shape: (200, 60)
+
+==============================================================================
+METHOD: none
+==============================================================================
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1794938000.698981  482347 cuda_executor.cc:1365] [0] Failed to allocate device memory of 10.00GiB (10737418240 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938000.699998  482347 cuda_executor.cc:1365] [0] Failed to allocate device memory of 9.00GiB (9663676416 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938000.700938  482347 cuda_executor.cc:1365] [0] Failed to allocate device memory of 8.10GiB (8697308160 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938000.701880  482347 cuda_executor.cc:1365] [0] Failed to allocate device memory of 7.29GiB (7827577344 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938000.702775  482347 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.56GiB (7044819456 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938000.703776  482347 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.90GiB (6340337152 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938000.704660  482347 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.31GiB (5706303488 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938000.705593  482347 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.78GiB (5135672832 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938000.706344  482347 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.30GiB (4622105600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938003.654359  482456 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938003.655307  482456 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938003.656064  482456 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.96GiB (5327101440 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938003.656723  482456 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.46GiB (4794391040 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938003.657650  482456 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.02GiB (4314951680 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938005.183981  482456 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938005.184820  482456 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938005.185722  482456 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.96GiB (5327101440 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938005.186622  482456 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.46GiB (4794391040 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938005.187451  482456 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.02GiB (4314951680 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938009.793240  482459 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938009.794483  482459 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938009.795567  482459 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.96GiB (5327101440 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938009.796574  482459 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.46GiB (4794391040 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938009.797643  482459 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.02GiB (4314951680 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938010.067077  482457 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938010.067976  482457 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938010.068825  482457 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.96GiB (5327101440 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938010.069678  482457 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.46GiB (4794391040 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938010.070565  482457 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.02GiB (4314951680 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938112.864078  482452 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938112.865046  482452 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938112.865974  482452 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.96GiB (5327101440 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938112.866897  482452 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.46GiB (4794391040 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938169.773126  482449 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938169.774208  482449 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938169.775172  482449 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.96GiB (5327101440 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938169.776071  482449 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.46GiB (4794391040 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938169.776934  482449 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.02GiB (4314951680 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938344.986198  482458 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938344.987172  482458 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938344.988145  482458 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.96GiB (5327101440 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938344.989041  482458 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.46GiB (4794391040 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938344.990028  482458 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.02GiB (4314951680 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938390.774847  482453 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794938390.775724  482453 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+  activity  acc=0.884  macroF1=0.882
+  identity  acc=0.768  (chance 0.143)
+  identity (cross-activity, held out ['J', 'T']) acc=0.669
+  height    MAE=3.1 cm  (predict-the-mean baseline 7.0 cm)
+  height via identity attacker MAE=2.3 cm
+  gait (walking windows only) identity acc=0.915
+  cross-session (05 -> 06) identity: walking=0.138  all activities=0.183  (chance 0.200)
+  feature attackers: ID logreg=0.479 hgb=0.838 | height ridge=5.7 hgb=3.3 cm
+  WORST CASE: identity acc=0.838  height MAE=2.3 cm
+  raw HAR model on obfuscated test: acc=0.884   naive (raw-trained) ID attacker: acc=0.768
+  GPU peak memory: 3988.0 MB   time: 504 s
+
+==============================================================================
+METHOD: static_removal
+==============================================================================
+  activity  acc=0.754  macroF1=0.752
+  identity  acc=0.376  (chance 0.143)
+  identity (cross-activity, held out ['J', 'T']) acc=0.290
+  height    MAE=6.9 cm  (predict-the-mean baseline 7.0 cm)
+  height via identity attacker MAE=7.4 cm
+  gait (walking windows only) identity acc=0.290
+  cross-session (05 -> 06) identity: walking=0.214  all activities=0.209  (chance 0.200)
+  feature attackers: ID logreg=0.357 hgb=0.496 | height ridge=6.7 hgb=5.9 cm
+  WORST CASE: identity acc=0.496  height MAE=5.9 cm
+  raw HAR model on obfuscated test: acc=0.202   naive (raw-trained) ID attacker: acc=0.163
+  GPU peak memory: 630.8 MB   time: 231 s
+
+==============================================================================
+METHOD: static_coarse:15
+==============================================================================
+  activity  acc=0.802  macroF1=0.802
+  identity  acc=0.594  (chance 0.143)
+  identity (cross-activity, held out ['J', 'T']) acc=0.488
+  height    MAE=5.5 cm  (predict-the-mean baseline 7.0 cm)
+  height via identity attacker MAE=4.5 cm
+  gait (walking windows only) identity acc=0.181
+  cross-session (05 -> 06) identity: walking=0.174  all activities=0.231  (chance 0.200)
+  feature attackers: ID logreg=0.354 hgb=0.652 | height ridge=6.7 hgb=4.8 cm
+  WORST CASE: identity acc=0.652  height MAE=4.5 cm
+  raw HAR model on obfuscated test: acc=0.272   naive (raw-trained) ID attacker: acc=0.181
+  GPU peak memory: 621.2 MB   time: 643 s
+
+==============================================================================
+METHOD: adversarial:1.0
+==============================================================================
+E0000 00:00:1794939382.286903  482453 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794939382.287794  482453 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794939382.288759  482453 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.96GiB (5327101440 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794939384.315503  482456 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794939384.334372  482456 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794939384.335223  482456 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794939384.336067  482456 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.96GiB (5327101440 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+    sanitizer epoch  1/20  act=1.670 id_conf=0.642 h_conf=0.210 dist=0.727 | adv id_ce=1.585 adv h_mse=1.037 (17s)
+    sanitizer epoch  2/20  act=1.427 id_conf=0.845 h_conf=0.211 dist=1.325 | adv id_ce=1.547 adv h_mse=0.909 (13s)
+    sanitizer epoch  3/20  act=1.264 id_conf=0.601 h_conf=0.162 dist=1.797 | adv id_ce=1.524 adv h_mse=0.822 (14s)
+    sanitizer epoch  4/20  act=1.234 id_conf=0.718 h_conf=0.289 dist=1.829 | adv id_ce=1.475 adv h_mse=0.819 (14s)
+    sanitizer epoch  5/20  act=1.169 id_conf=0.677 h_conf=0.197 dist=1.658 | adv id_ce=1.459 adv h_mse=0.803 (13s)
+    sanitizer epoch  6/20  act=1.038 id_conf=0.604 h_conf=0.139 dist=2.008 | adv id_ce=1.436 adv h_mse=0.782 (12s)
+    sanitizer epoch  7/20  act=0.926 id_conf=0.602 h_conf=0.142 dist=2.588 | adv id_ce=1.493 adv h_mse=0.801 (12s)
+    sanitizer epoch  8/20  act=0.854 id_conf=0.590 h_conf=0.173 dist=3.112 | adv id_ce=1.435 adv h_mse=0.769 (14s)
+    sanitizer epoch  9/20  act=0.808 id_conf=0.541 h_conf=0.164 dist=2.299 | adv id_ce=1.445 adv h_mse=0.813 (13s)
+    sanitizer epoch 10/20  act=0.758 id_conf=0.423 h_conf=0.098 dist=3.180 | adv id_ce=1.382 adv h_mse=0.822 (14s)
+    sanitizer epoch 11/20  act=0.736 id_conf=0.570 h_conf=0.216 dist=3.405 | adv id_ce=1.362 adv h_mse=0.756 (14s)
+    sanitizer epoch 12/20  act=0.733 id_conf=0.515 h_conf=0.185 dist=2.018 | adv id_ce=1.446 adv h_mse=0.776 (13s)
+    sanitizer epoch 13/20  act=0.735 id_conf=0.459 h_conf=0.115 dist=2.893 | adv id_ce=1.453 adv h_mse=0.815 (12s)
+    sanitizer epoch 14/20  act=0.750 id_conf=0.531 h_conf=0.182 dist=4.059 | adv id_ce=1.437 adv h_mse=0.766 (13s)
+    sanitizer epoch 15/20  act=0.743 id_conf=0.561 h_conf=0.232 dist=3.342 | adv id_ce=1.463 adv h_mse=0.807 (13s)
+    sanitizer epoch 16/20  act=0.720 id_conf=0.637 h_conf=0.170 dist=2.503 | adv id_ce=1.424 adv h_mse=0.838 (13s)
+    sanitizer epoch 17/20  act=0.721 id_conf=0.576 h_conf=0.150 dist=2.689 | adv id_ce=1.436 adv h_mse=0.818 (13s)
+    sanitizer epoch 18/20  act=0.641 id_conf=0.478 h_conf=0.170 dist=2.739 | adv id_ce=1.281 adv h_mse=0.715 (12s)
+    sanitizer epoch 19/20  act=0.697 id_conf=0.721 h_conf=0.169 dist=3.971 | adv id_ce=1.399 adv h_mse=0.770 (12s)
+    sanitizer epoch 20/20  act=0.652 id_conf=0.552 h_conf=0.132 dist=3.020 | adv id_ce=1.356 adv h_mse=0.690 (12s)
+E0000 00:00:1794939646.448386  524690 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794939646.449314  524690 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794939646.450223  524690 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.96GiB (5327101440 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794939647.449964  524818 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794939647.451133  524818 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+  activity  acc=0.913  macroF1=0.912
+  identity  acc=0.854  (chance 0.143)
+  identity (cross-activity, held out ['J', 'T']) acc=0.693
+  height    MAE=3.9 cm  (predict-the-mean baseline 7.0 cm)
+  height via identity attacker MAE=1.2 cm
+  gait (walking windows only) identity acc=0.910
+  cross-session (05 -> 06) identity: walking=0.206  all activities=0.221  (chance 0.200)
+  feature attackers: ID logreg=0.544 hgb=0.831 | height ridge=6.0 hgb=3.5 cm
+  WORST CASE: identity acc=0.854  height MAE=1.2 cm
+  raw HAR model on obfuscated test: acc=0.202   naive (raw-trained) ID attacker: acc=0.117
+  GPU peak memory: 1316.8 MB   time: 764 s
+
+==============================================================================
+METHOD: anon:0.3
+==============================================================================
+E0000 00:00:1794940145.983300  482450 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794940162.961282  482457 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794940163.217097  482457 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794940183.292913  482347 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+    anon epoch  1/30 act=1.617 id_conf=0.174 h_conf=0.055 fid=0.541 vq=1.021 | adv id acc [0.20, 0.20, 0.21] adv h_mse=1.059 codes 64/64 (restart 0) posture codes 5/16 (restart 11) (23s)
+    anon epoch  2/30 act=1.320 id_conf=0.305 h_conf=0.055 fid=0.306 vq=0.330 | adv id acc [0.20, 0.21, 0.21] adv h_mse=1.047 codes 36/64 (restart 28) posture codes 14/16 (restart 2) (21s)
+    anon epoch  3/30 act=1.195 id_conf=0.394 h_conf=0.083 fid=0.268 vq=0.192 | adv id acc [0.20, 0.23, 0.23] adv h_mse=1.064 codes 36/64 (restart 28) posture codes 16/16 (restart 0) reset adv [0, 3] (41s)
+    anon epoch  4/30 act=1.048 id_conf=0.370 h_conf=0.047 fid=0.318 vq=0.184 | adv id acc [0.21, 0.23, 0.24] adv h_mse=1.028 codes 62/64 (restart 2) posture codes 16/16 (restart 0) (22s)
+    anon epoch  5/30 act=0.983 id_conf=0.332 h_conf=0.052 fid=0.471 vq=0.221 | adv id acc [0.23, 0.23, 0.24] adv h_mse=1.005 codes 63/64 (restart 1) posture codes 15/16 (restart 1) reset adv [1] (41s)
+    anon epoch  6/30 act=0.900 id_conf=0.241 h_conf=0.040 fid=0.632 vq=0.243 | adv id acc [0.24, 0.24, 0.24] adv h_mse=1.008 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (23s)
+    anon epoch  7/30 act=0.860 id_conf=0.259 h_conf=0.062 fid=0.676 vq=0.287 | adv id acc [0.25, 0.25, 0.24] adv h_mse=0.989 codes 64/64 (restart 0) posture codes 14/16 (restart 2) reset adv [2] (39s)
+    anon epoch  8/30 act=0.810 id_conf=0.210 h_conf=0.048 fid=0.649 vq=0.263 | adv id acc [0.24, 0.24, 0.23] adv h_mse=0.989 codes 64/64 (restart 0) posture codes 15/16 (restart 1) (23s)
+    anon epoch  9/30 act=0.750 id_conf=0.253 h_conf=0.093 fid=0.643 vq=0.261 | adv id acc [0.23, 0.27, 0.25] adv h_mse=1.022 codes 63/64 (restart 1) posture codes 15/16 (restart 1) reset adv [0, 3] (42s)
+    anon epoch 10/30 act=0.720 id_conf=0.193 h_conf=0.068 fid=0.637 vq=0.230 | adv id acc [0.23, 0.27, 0.24] adv h_mse=1.007 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (23s)
+    anon epoch 11/30 act=0.671 id_conf=0.211 h_conf=0.079 fid=0.642 vq=0.246 | adv id acc [0.24, 0.23, 0.26] adv h_mse=0.976 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [1] (43s)
+    anon epoch 12/30 act=0.636 id_conf=0.192 h_conf=0.085 fid=0.641 vq=0.253 | adv id acc [0.25, 0.23, 0.26] adv h_mse=0.984 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (23s)
+    anon epoch 13/30 act=0.637 id_conf=0.193 h_conf=0.070 fid=0.645 vq=0.265 | adv id acc [0.25, 0.24, 0.22] adv h_mse=0.982 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [2] (41s)
+    anon epoch 14/30 act=0.621 id_conf=0.214 h_conf=0.078 fid=0.640 vq=0.273 | adv id acc [0.26, 0.24, 0.24] adv h_mse=0.970 codes 64/64 (restart 0) posture codes 15/16 (restart 1) (23s)
+    anon epoch 15/30 act=0.571 id_conf=0.188 h_conf=0.084 fid=0.644 vq=0.299 | adv id acc [0.21, 0.25, 0.25] adv h_mse=1.040 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [0, 3] (40s)
+    anon epoch 16/30 act=0.540 id_conf=0.183 h_conf=0.064 fid=0.646 vq=0.290 | adv id acc [0.23, 0.26, 0.25] adv h_mse=1.020 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (23s)
+    anon epoch 17/30 act=0.497 id_conf=0.214 h_conf=0.090 fid=0.647 vq=0.269 | adv id acc [0.24, 0.21, 0.25] adv h_mse=0.993 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [1] (41s)
+    anon epoch 18/30 act=0.480 id_conf=0.207 h_conf=0.090 fid=0.648 vq=0.290 | adv id acc [0.24, 0.23, 0.26] adv h_mse=0.996 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 19/30 act=0.451 id_conf=0.172 h_conf=0.077 fid=0.644 vq=0.286 | adv id acc [0.26, 0.24, 0.23] adv h_mse=0.975 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [2] (39s)
+    anon epoch 20/30 act=0.430 id_conf=0.173 h_conf=0.077 fid=0.645 vq=0.284 | adv id acc [0.25, 0.24, 0.25] adv h_mse=0.978 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 21/30 act=0.417 id_conf=0.192 h_conf=0.074 fid=0.643 vq=0.289 | adv id acc [0.22, 0.25, 0.25] adv h_mse=1.043 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [0, 3] (41s)
+    anon epoch 22/30 act=0.391 id_conf=0.261 h_conf=0.070 fid=0.648 vq=0.316 | adv id acc [0.23, 0.26, 0.25] adv h_mse=1.028 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (23s)
+    anon epoch 23/30 act=0.389 id_conf=0.238 h_conf=0.114 fid=0.646 vq=0.332 | adv id acc [0.23, 0.22, 0.26] adv h_mse=1.007 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [1] (43s)
+    anon epoch 24/30 act=0.349 id_conf=0.203 h_conf=0.091 fid=0.643 vq=0.306 | adv id acc [0.24, 0.22, 0.26] adv h_mse=0.998 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (24s)
+    anon epoch 25/30 act=0.326 id_conf=0.200 h_conf=0.076 fid=0.648 vq=0.311 | adv id acc [0.25, 0.23, 0.22] adv h_mse=0.990 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [2] (40s)
+    anon epoch 26/30 act=0.315 id_conf=0.166 h_conf=0.055 fid=0.646 vq=0.301 | adv id acc [0.25, 0.23, 0.23] adv h_mse=0.999 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 27/30 act=0.289 id_conf=0.199 h_conf=0.080 fid=0.643 vq=0.305 | adv id acc [0.21, 0.25, 0.24] adv h_mse=1.043 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [0, 3] (39s)
+    anon epoch 28/30 act=0.281 id_conf=0.209 h_conf=0.081 fid=0.645 vq=0.302 | adv id acc [0.22, 0.25, 0.26] adv h_mse=1.027 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 29/30 act=0.276 id_conf=0.272 h_conf=0.140 fid=0.647 vq=0.309 | adv id acc [0.24, 0.21, 0.26] adv h_mse=1.006 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [1] (40s)
+    anon epoch 30/30 act=0.244 id_conf=0.200 h_conf=0.094 fid=0.655 vq=0.302 | adv id acc [0.24, 0.22, 0.26] adv h_mse=0.999 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (24s)
+E0000 00:00:1794941095.001104  482457 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794941095.002071  482457 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794941095.565055  482457 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+  activity  acc=0.807  macroF1=0.805
+  identity  acc=0.307  (chance 0.143)
+  identity (cross-activity, held out ['J', 'T']) acc=0.213
+  height    MAE=6.9 cm  (predict-the-mean baseline 7.0 cm)
+  height via identity attacker MAE=8.2 cm
+  gait (walking windows only) identity acc=0.294
+  cross-session (05 -> 06) identity: walking=0.235  all activities=0.218  (chance 0.200)
+  feature attackers: ID logreg=0.210 hgb=0.300 | height ridge=7.1 hgb=6.9 cm
+  WORST CASE: identity acc=0.307  height MAE=6.9 cm
+  raw HAR model on obfuscated test: acc=0.129   naive (raw-trained) ID attacker: acc=0.158
+  GPU peak memory: 848.7 MB   time: 1463 s
+
+==============================================================================
+METHOD: anon:1.0
+==============================================================================
+    anon epoch  1/30 act=1.652 id_conf=0.129 h_conf=0.051 fid=0.592 vq=0.890 | adv id acc [0.20, 0.20, 0.21] adv h_mse=1.076 codes 64/64 (restart 0) posture codes 4/16 (restart 12) (25s)
+    anon epoch  2/30 act=1.327 id_conf=0.203 h_conf=0.040 fid=0.548 vq=0.301 | adv id acc [0.21, 0.21, 0.22] adv h_mse=1.030 codes 25/64 (restart 39) posture codes 15/16 (restart 1) (22s)
+    anon epoch  3/30 act=1.179 id_conf=0.221 h_conf=0.063 fid=0.626 vq=0.221 | adv id acc [0.22, 0.23, 0.23] adv h_mse=1.038 codes 53/64 (restart 11) posture codes 13/16 (restart 3) reset adv [0, 3] (40s)
+    anon epoch  4/30 act=1.068 id_conf=0.195 h_conf=0.044 fid=0.671 vq=0.226 | adv id acc [0.23, 0.23, 0.24] adv h_mse=1.015 codes 58/64 (restart 6) posture codes 14/16 (restart 2) (23s)
+    anon epoch  5/30 act=1.005 id_conf=0.201 h_conf=0.054 fid=0.717 vq=0.251 | adv id acc [0.24, 0.23, 0.25] adv h_mse=0.998 codes 61/64 (restart 3) posture codes 16/16 (restart 0) reset adv [1] (42s)
+    anon epoch  6/30 act=0.928 id_conf=0.143 h_conf=0.047 fid=0.716 vq=0.246 | adv id acc [0.24, 0.23, 0.24] adv h_mse=1.000 codes 64/64 (restart 0) posture codes 15/16 (restart 1) (21s)
+    anon epoch  7/30 act=0.895 id_conf=0.239 h_conf=0.061 fid=0.894 vq=0.263 | adv id acc [0.24, 0.22, 0.24] adv h_mse=1.000 codes 64/64 (restart 0) posture codes 15/16 (restart 1) reset adv [2] (40s)
+    anon epoch  8/30 act=0.852 id_conf=0.142 h_conf=0.040 fid=0.708 vq=0.262 | adv id acc [0.24, 0.22, 0.23] adv h_mse=1.005 codes 64/64 (restart 0) posture codes 14/16 (restart 2) (23s)
+    anon epoch  9/30 act=0.816 id_conf=0.154 h_conf=0.055 fid=0.668 vq=0.245 | adv id acc [0.22, 0.24, 0.24] adv h_mse=1.031 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [0, 3] (41s)
+    anon epoch 10/30 act=0.760 id_conf=0.134 h_conf=0.060 fid=0.718 vq=0.239 | adv id acc [0.22, 0.23, 0.23] adv h_mse=1.019 codes 64/64 (restart 0) posture codes 12/16 (restart 4) (22s)
+    anon epoch 11/30 act=0.722 id_conf=0.138 h_conf=0.082 fid=0.651 vq=0.271 | adv id acc [0.23, 0.22, 0.25] adv h_mse=0.995 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [1] (40s)
+    anon epoch 12/30 act=0.691 id_conf=0.127 h_conf=0.042 fid=0.628 vq=0.237 | adv id acc [0.24, 0.22, 0.24] adv h_mse=0.996 codes 64/64 (restart 0) posture codes 15/16 (restart 1) (23s)
+    anon epoch 13/30 act=0.663 id_conf=0.175 h_conf=0.064 fid=0.707 vq=0.269 | adv id acc [0.24, 0.23, 0.23] adv h_mse=0.993 codes 64/64 (restart 0) posture codes 15/16 (restart 1) reset adv [2] (40s)
+    anon epoch 14/30 act=0.649 id_conf=0.161 h_conf=0.048 fid=0.653 vq=0.230 | adv id acc [0.24, 0.24, 0.22] adv h_mse=0.993 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (25s)
+    anon epoch 15/30 act=0.638 id_conf=0.203 h_conf=0.071 fid=0.661 vq=0.251 | adv id acc [0.21, 0.24, 0.23] adv h_mse=1.045 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [0, 3] (41s)
+    anon epoch 16/30 act=0.595 id_conf=0.211 h_conf=0.063 fid=0.683 vq=0.265 | adv id acc [0.22, 0.25, 0.24] adv h_mse=1.030 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (24s)
+    anon epoch 17/30 act=0.581 id_conf=0.167 h_conf=0.066 fid=0.685 vq=0.304 | adv id acc [0.23, 0.21, 0.23] adv h_mse=1.005 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [1] (41s)
+    anon epoch 18/30 act=0.530 id_conf=0.169 h_conf=0.060 fid=0.707 vq=0.279 | adv id acc [0.23, 0.21, 0.24] adv h_mse=1.000 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (23s)
+    anon epoch 19/30 act=0.522 id_conf=0.202 h_conf=0.080 fid=0.769 vq=0.290 | adv id acc [0.24, 0.23, 0.23] adv h_mse=0.993 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [2] (42s)
+    anon epoch 20/30 act=0.493 id_conf=0.160 h_conf=0.064 fid=0.681 vq=0.260 | adv id acc [0.24, 0.24, 0.23] adv h_mse=0.999 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (23s)
+    anon epoch 21/30 act=0.467 id_conf=0.174 h_conf=0.078 fid=0.676 vq=0.261 | adv id acc [0.22, 0.25, 0.25] adv h_mse=1.055 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [0, 3] (40s)
+    anon epoch 22/30 act=0.438 id_conf=0.172 h_conf=0.055 fid=0.733 vq=0.298 | adv id acc [0.22, 0.24, 0.24] adv h_mse=1.034 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (21s)
+    anon epoch 23/30 act=0.417 id_conf=0.248 h_conf=0.062 fid=0.791 vq=0.270 | adv id acc [0.23, 0.21, 0.24] adv h_mse=1.007 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [1] (39s)
+    anon epoch 24/30 act=0.390 id_conf=0.172 h_conf=0.072 fid=0.715 vq=0.261 | adv id acc [0.24, 0.22, 0.24] adv h_mse=1.005 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 25/30 act=0.389 id_conf=0.307 h_conf=0.077 fid=0.736 vq=0.314 | adv id acc [0.24, 0.23, 0.23] adv h_mse=0.994 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [2] (41s)
+    anon epoch 26/30 act=0.367 id_conf=0.231 h_conf=0.076 fid=0.766 vq=0.304 | adv id acc [0.24, 0.24, 0.23] adv h_mse=0.991 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 27/30 act=0.349 id_conf=0.316 h_conf=0.109 fid=0.702 vq=0.291 | adv id acc [0.21, 0.24, 0.24] adv h_mse=1.040 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [0, 3] (41s)
+    anon epoch 28/30 act=0.334 id_conf=0.211 h_conf=0.092 fid=0.694 vq=0.300 | adv id acc [0.21, 0.24, 0.24] adv h_mse=1.031 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (21s)
+    anon epoch 29/30 act=0.318 id_conf=0.214 h_conf=0.069 fid=0.727 vq=0.303 | adv id acc [0.23, 0.22, 0.25] adv h_mse=1.010 codes 64/64 (restart 0) posture codes 15/16 (restart 1) reset adv [1] (40s)
+    anon epoch 30/30 act=0.326 id_conf=0.177 h_conf=0.055 fid=0.741 vq=0.325 | adv id acc [0.22, 0.22, 0.24] adv h_mse=1.002 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+  activity  acc=0.815  macroF1=0.813
+  identity  acc=0.286  (chance 0.143)
+  identity (cross-activity, held out ['J', 'T']) acc=0.198
+  height    MAE=6.8 cm  (predict-the-mean baseline 7.0 cm)
+  height via identity attacker MAE=8.5 cm
+  gait (walking windows only) identity acc=0.294
+  cross-session (05 -> 06) identity: walking=0.305  all activities=0.228  (chance 0.200)
+  feature attackers: ID logreg=0.220 hgb=0.284 | height ridge=7.0 hgb=6.7 cm
+  WORST CASE: identity acc=0.286  height MAE=6.7 cm
+  raw HAR model on obfuscated test: acc=0.166   naive (raw-trained) ID attacker: acc=0.158
+  GPU peak memory: 666.5 MB   time: 1488 s
+
+==============================================================================
+METHOD: anon:3.0
+==============================================================================
+    anon epoch  1/30 act=1.648 id_conf=0.102 h_conf=0.034 fid=0.613 vq=0.867 | adv id acc [0.21, 0.21, 0.21] adv h_mse=1.067 codes 64/64 (restart 0) posture codes 4/16 (restart 12) (24s)
+    anon epoch  2/30 act=1.391 id_conf=0.133 h_conf=0.035 fid=0.623 vq=0.399 | adv id acc [0.20, 0.21, 0.22] adv h_mse=1.033 codes 30/64 (restart 34) posture codes 15/16 (restart 1) (22s)
+    anon epoch  3/30 act=1.215 id_conf=0.157 h_conf=0.074 fid=0.652 vq=0.332 | adv id acc [0.21, 0.21, 0.22] adv h_mse=1.040 codes 42/64 (restart 22) posture codes 12/16 (restart 4) reset adv [0, 3] (42s)
+    anon epoch  4/30 act=1.119 id_conf=0.119 h_conf=0.053 fid=0.739 vq=0.272 | adv id acc [0.21, 0.20, 0.22] adv h_mse=1.030 codes 63/64 (restart 1) posture codes 13/16 (restart 3) (22s)
+    anon epoch  5/30 act=1.050 id_conf=0.130 h_conf=0.031 fid=0.676 vq=0.330 | adv id acc [0.22, 0.22, 0.23] adv h_mse=1.012 codes 64/64 (restart 0) posture codes 15/16 (restart 1) reset adv [1] (42s)
+    anon epoch  6/30 act=0.983 id_conf=0.138 h_conf=0.016 fid=0.680 vq=0.241 | adv id acc [0.21, 0.21, 0.23] adv h_mse=1.019 codes 64/64 (restart 0) posture codes 14/16 (restart 2) (23s)
+    anon epoch  7/30 act=1.014 id_conf=0.154 h_conf=0.039 fid=0.788 vq=0.418 | adv id acc [0.21, 0.21, 0.22] adv h_mse=1.019 codes 61/64 (restart 3) posture codes 16/16 (restart 0) reset adv [2] (41s)
+    anon epoch  8/30 act=0.952 id_conf=0.119 h_conf=0.020 fid=0.697 vq=0.312 | adv id acc [0.22, 0.21, 0.22] adv h_mse=1.006 codes 64/64 (restart 0) posture codes 11/16 (restart 5) (23s)
+    anon epoch  9/30 act=0.904 id_conf=0.109 h_conf=0.052 fid=0.649 vq=0.225 | adv id acc [0.20, 0.22, 0.22] adv h_mse=1.046 codes 64/64 (restart 0) posture codes 14/16 (restart 2) reset adv [0, 3] (40s)
+    anon epoch 10/30 act=0.842 id_conf=0.117 h_conf=0.040 fid=0.636 vq=0.195 | adv id acc [0.21, 0.22, 0.22] adv h_mse=1.030 codes 64/64 (restart 0) posture codes 15/16 (restart 1) (22s)
+    anon epoch 11/30 act=0.800 id_conf=0.129 h_conf=0.041 fid=0.637 vq=0.169 | adv id acc [0.22, 0.21, 0.23] adv h_mse=1.013 codes 64/64 (restart 0) posture codes 15/16 (restart 1) reset adv [1] (40s)
+    anon epoch 12/30 act=0.810 id_conf=0.139 h_conf=0.036 fid=0.839 vq=0.289 | adv id acc [0.22, 0.21, 0.23] adv h_mse=1.025 codes 64/64 (restart 0) posture codes 13/16 (restart 3) (23s)
+    anon epoch 13/30 act=0.762 id_conf=0.131 h_conf=0.040 fid=0.712 vq=0.202 | adv id acc [0.21, 0.21, 0.21] adv h_mse=1.021 codes 64/64 (restart 0) posture codes 15/16 (restart 1) reset adv [2] (43s)
+    anon epoch 14/30 act=0.740 id_conf=0.120 h_conf=0.035 fid=0.753 vq=0.192 | adv id acc [0.22, 0.22, 0.22] adv h_mse=1.016 codes 64/64 (restart 0) posture codes 14/16 (restart 2) (23s)
+    anon epoch 15/30 act=0.741 id_conf=0.141 h_conf=0.057 fid=0.812 vq=0.231 | adv id acc [0.19, 0.21, 0.23] adv h_mse=1.062 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [0, 3] (42s)
+    anon epoch 16/30 act=0.741 id_conf=0.138 h_conf=0.057 fid=0.756 vq=0.248 | adv id acc [0.20, 0.22, 0.23] adv h_mse=1.039 codes 64/64 (restart 0) posture codes 12/16 (restart 4) (22s)
+    anon epoch 17/30 act=0.700 id_conf=0.183 h_conf=0.032 fid=0.707 vq=0.271 | adv id acc [0.22, 0.21, 0.23] adv h_mse=1.023 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [1] (42s)
+    anon epoch 18/30 act=0.662 id_conf=0.145 h_conf=0.034 fid=0.692 vq=0.283 | adv id acc [0.23, 0.22, 0.24] adv h_mse=1.009 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (23s)
+    anon epoch 19/30 act=0.631 id_conf=0.132 h_conf=0.042 fid=0.682 vq=0.243 | adv id acc [0.23, 0.22, 0.22] adv h_mse=1.009 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [2] (44s)
+    anon epoch 20/30 act=0.618 id_conf=0.159 h_conf=0.050 fid=0.721 vq=0.250 | adv id acc [0.23, 0.22, 0.22] adv h_mse=1.014 codes 64/64 (restart 0) posture codes 15/16 (restart 1) (22s)
+    anon epoch 21/30 act=0.610 id_conf=0.134 h_conf=0.049 fid=0.695 vq=0.258 | adv id acc [0.20, 0.23, 0.23] adv h_mse=1.059 codes 64/64 (restart 0) posture codes 15/16 (restart 1) reset adv [0, 3] (41s)
+    anon epoch 22/30 act=0.545 id_conf=0.122 h_conf=0.050 fid=0.759 vq=0.248 | adv id acc [0.21, 0.23, 0.23] adv h_mse=1.044 codes 64/64 (restart 0) posture codes 15/16 (restart 1) (23s)
+    anon epoch 23/30 act=0.549 id_conf=0.164 h_conf=0.044 fid=0.868 vq=0.284 | adv id acc [0.23, 0.21, 0.24] adv h_mse=1.005 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [1] (39s)
+    anon epoch 24/30 act=0.513 id_conf=0.144 h_conf=0.049 fid=0.871 vq=0.273 | adv id acc [0.23, 0.22, 0.24] adv h_mse=1.003 codes 64/64 (restart 0) posture codes 15/16 (restart 1) (22s)
+    anon epoch 25/30 act=0.521 id_conf=0.167 h_conf=0.057 fid=0.728 vq=0.277 | adv id acc [0.22, 0.21, 0.21] adv h_mse=1.010 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [2] (40s)
+    anon epoch 26/30 act=0.492 id_conf=0.137 h_conf=0.029 fid=0.727 vq=0.263 | adv id acc [0.22, 0.22, 0.22] adv h_mse=1.016 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 27/30 act=0.485 id_conf=0.133 h_conf=0.051 fid=0.691 vq=0.282 | adv id acc [0.20, 0.23, 0.22] adv h_mse=1.060 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [0, 3] (39s)
+    anon epoch 28/30 act=0.407 id_conf=0.127 h_conf=0.037 fid=0.712 vq=0.230 | adv id acc [0.21, 0.23, 0.23] adv h_mse=1.040 codes 64/64 (restart 0) posture codes 15/16 (restart 1) (22s)
+    anon epoch 29/30 act=0.481 id_conf=0.178 h_conf=0.072 fid=0.791 vq=0.350 | adv id acc [0.22, 0.20, 0.23] adv h_mse=1.017 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [1] (37s)
+    anon epoch 30/30 act=0.446 id_conf=0.131 h_conf=0.032 fid=0.818 vq=0.256 | adv id acc [0.22, 0.21, 0.23] adv h_mse=1.019 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (21s)
+  activity  acc=0.768  macroF1=0.763
+  identity  acc=0.301  (chance 0.143)
+  identity (cross-activity, held out ['J', 'T']) acc=0.237
+  height    MAE=6.8 cm  (predict-the-mean baseline 7.0 cm)
+  height via identity attacker MAE=8.2 cm
+  gait (walking windows only) identity acc=0.281
+  cross-session (05 -> 06) identity: walking=0.207  all activities=0.226  (chance 0.200)
+  feature attackers: ID logreg=0.223 hgb=0.288 | height ridge=7.0 hgb=6.7 cm
+  WORST CASE: identity acc=0.301  height MAE=6.7 cm
+  raw HAR model on obfuscated test: acc=0.191   naive (raw-trained) ID attacker: acc=0.173
+  GPU peak memory: 669.4 MB   time: 1532 s
+
+==============================================================================
+METHOD: anon:1.0/coarsestatic
+==============================================================================
+    anon epoch  1/30 act=1.620 id_conf=0.998 h_conf=0.359 fid=0.047 vq=0.328 | adv id acc [0.32, 0.33, 0.24] adv h_mse=0.954 codes 64/64 (restart 0) (23s)
+    anon epoch  2/30 act=1.391 id_conf=0.958 h_conf=0.281 fid=0.048 vq=0.144 | adv id acc [0.35, 0.35, 0.27] adv h_mse=0.879 codes 17/64 (restart 47) (21s)
+    anon epoch  3/30 act=1.182 id_conf=1.124 h_conf=0.294 fid=0.062 vq=0.078 | adv id acc [0.33, 0.40, 0.31] adv h_mse=0.922 codes 52/64 (restart 12) reset adv [0, 3] (39s)
+    anon epoch  4/30 act=1.103 id_conf=1.147 h_conf=0.280 fid=0.068 vq=0.059 | adv id acc [0.36, 0.41, 0.32] adv h_mse=0.903 codes 63/64 (restart 1) (22s)
+    anon epoch  5/30 act=1.083 id_conf=1.286 h_conf=0.278 fid=0.065 vq=0.051 | adv id acc [0.39, 0.32, 0.34] adv h_mse=0.865 codes 62/64 (restart 2) reset adv [1] (40s)
+    anon epoch  6/30 act=1.033 id_conf=1.325 h_conf=0.293 fid=0.062 vq=0.057 | adv id acc [0.41, 0.35, 0.35] adv h_mse=0.844 codes 64/64 (restart 0) (20s)
+    anon epoch  7/30 act=1.028 id_conf=1.225 h_conf=0.322 fid=0.069 vq=0.058 | adv id acc [0.44, 0.41, 0.25] adv h_mse=0.837 codes 64/64 (restart 0) reset adv [2] (40s)
+    anon epoch  8/30 act=0.982 id_conf=1.300 h_conf=0.326 fid=0.067 vq=0.063 | adv id acc [0.47, 0.42, 0.27] adv h_mse=0.823 codes 64/64 (restart 0) (20s)
+    anon epoch  9/30 act=0.950 id_conf=1.353 h_conf=0.402 fid=0.072 vq=0.055 | adv id acc [0.33, 0.44, 0.30] adv h_mse=0.944 codes 64/64 (restart 0) reset adv [0, 3] (37s)
+    anon epoch 10/30 act=0.920 id_conf=1.200 h_conf=0.326 fid=0.070 vq=0.051 | adv id acc [0.36, 0.44, 0.32] adv h_mse=0.910 codes 64/64 (restart 0) (20s)
+    anon epoch 11/30 act=0.910 id_conf=1.365 h_conf=0.347 fid=0.067 vq=0.058 | adv id acc [0.40, 0.32, 0.35] adv h_mse=0.862 codes 64/64 (restart 0) reset adv [1] (39s)
+    anon epoch 12/30 act=0.874 id_conf=1.336 h_conf=0.297 fid=0.064 vq=0.061 | adv id acc [0.43, 0.36, 0.36] adv h_mse=0.848 codes 64/64 (restart 0) (21s)
+    anon epoch 13/30 act=0.851 id_conf=1.212 h_conf=0.353 fid=0.069 vq=0.069 | adv id acc [0.44, 0.40, 0.25] adv h_mse=0.842 codes 64/64 (restart 0) reset adv [2] (37s)
+    anon epoch 14/30 act=0.817 id_conf=1.321 h_conf=0.331 fid=0.060 vq=0.072 | adv id acc [0.46, 0.42, 0.27] adv h_mse=0.826 codes 64/64 (restart 0) (20s)
+    anon epoch 15/30 act=0.799 id_conf=1.336 h_conf=0.317 fid=0.066 vq=0.078 | adv id acc [0.34, 0.46, 0.32] adv h_mse=0.937 codes 64/64 (restart 0) reset adv [0, 3] (39s)
+    anon epoch 16/30 act=0.790 id_conf=1.326 h_conf=0.291 fid=0.067 vq=0.083 | adv id acc [0.37, 0.47, 0.33] adv h_mse=0.898 codes 64/64 (restart 0) (21s)
+    anon epoch 17/30 act=0.780 id_conf=1.304 h_conf=0.295 fid=0.064 vq=0.089 | adv id acc [0.39, 0.33, 0.36] adv h_mse=0.862 codes 64/64 (restart 0) reset adv [1] (37s)
+    anon epoch 18/30 act=0.766 id_conf=1.285 h_conf=0.287 fid=0.068 vq=0.090 | adv id acc [0.41, 0.35, 0.37] adv h_mse=0.846 codes 64/64 (restart 0) (21s)
+    anon epoch 19/30 act=0.722 id_conf=1.215 h_conf=0.325 fid=0.072 vq=0.089 | adv id acc [0.45, 0.41, 0.25] adv h_mse=0.813 codes 64/64 (restart 0) reset adv [2] (38s)
+    anon epoch 20/30 act=0.698 id_conf=1.270 h_conf=0.342 fid=0.065 vq=0.091 | adv id acc [0.45, 0.42, 0.27] adv h_mse=0.813 codes 64/64 (restart 0) (20s)
+    anon epoch 21/30 act=0.696 id_conf=1.323 h_conf=0.361 fid=0.065 vq=0.106 | adv id acc [0.33, 0.45, 0.31] adv h_mse=0.936 codes 64/64 (restart 0) reset adv [0, 3] (39s)
+    anon epoch 22/30 act=0.663 id_conf=1.302 h_conf=0.287 fid=0.068 vq=0.106 | adv id acc [0.35, 0.47, 0.33] adv h_mse=0.904 codes 64/64 (restart 0) (20s)
+    anon epoch 23/30 act=0.651 id_conf=1.365 h_conf=0.282 fid=0.068 vq=0.112 | adv id acc [0.41, 0.33, 0.36] adv h_mse=0.855 codes 64/64 (restart 0) reset adv [1] (39s)
+    anon epoch 24/30 act=0.639 id_conf=1.332 h_conf=0.305 fid=0.066 vq=0.113 | adv id acc [0.41, 0.35, 0.36] adv h_mse=0.847 codes 64/64 (restart 0) (21s)
+    anon epoch 25/30 act=0.611 id_conf=1.226 h_conf=0.366 fid=0.065 vq=0.119 | adv id acc [0.44, 0.39, 0.26] adv h_mse=0.833 codes 64/64 (restart 0) reset adv [2] (38s)
+    anon epoch 26/30 act=0.593 id_conf=1.290 h_conf=0.304 fid=0.059 vq=0.124 | adv id acc [0.46, 0.42, 0.27] adv h_mse=0.820 codes 64/64 (restart 0) (21s)
+    anon epoch 27/30 act=0.591 id_conf=1.376 h_conf=0.381 fid=0.060 vq=0.136 | adv id acc [0.34, 0.46, 0.31] adv h_mse=0.924 codes 64/64 (restart 0) reset adv [0, 3] (41s)
+    anon epoch 28/30 act=0.573 id_conf=1.307 h_conf=0.273 fid=0.059 vq=0.139 | adv id acc [0.36, 0.46, 0.32] adv h_mse=0.881 codes 64/64 (restart 0) (21s)
+    anon epoch 29/30 act=0.549 id_conf=1.324 h_conf=0.290 fid=0.059 vq=0.144 | adv id acc [0.41, 0.33, 0.35] adv h_mse=0.841 codes 64/64 (restart 0) reset adv [1] (41s)
+    anon epoch 30/30 act=0.553 id_conf=1.273 h_conf=0.290 fid=0.061 vq=0.145 | adv id acc [0.41, 0.36, 0.37] adv h_mse=0.853 codes 64/64 (restart 0) (21s)
+  activity  acc=0.695  macroF1=0.690
+  identity  acc=0.623  (chance 0.143)
+  identity (cross-activity, held out ['J', 'T']) acc=0.493
+  height    MAE=4.9 cm  (predict-the-mean baseline 7.0 cm)
+  height via identity attacker MAE=4.0 cm
+  gait (walking windows only) identity acc=0.192
+  cross-session (05 -> 06) identity: walking=0.215  all activities=0.223  (chance 0.200)
+  feature attackers: ID logreg=0.228 hgb=0.609 | height ridge=7.0 hgb=5.0 cm
+  WORST CASE: identity acc=0.623  height MAE=4.0 cm
+  raw HAR model on obfuscated test: acc=0.163   naive (raw-trained) ID attacker: acc=0.175
+  GPU peak memory: 667.2 MB   time: 1416 s
+
+==============================================================================
+METHOD: anon:1.0/nostatic
+==============================================================================
+    anon epoch  1/30 act=1.577 id_conf=1.779 h_conf=0.593 fid=0.048 vq=0.256 | adv id acc [0.54, 0.53, 0.28] adv h_mse=0.666 codes 64/64 (restart 0) (21s)
+    anon epoch  2/30 act=1.286 id_conf=1.973 h_conf=0.608 fid=0.047 vq=0.071 | adv id acc [0.60, 0.60, 0.32] adv h_mse=0.532 codes 16/64 (restart 48) (21s)
+    anon epoch  3/30 act=1.105 id_conf=2.484 h_conf=0.590 fid=0.053 vq=0.029 | adv id acc [0.55, 0.69, 0.40] adv h_mse=0.631 codes 52/64 (restart 12) reset adv [0, 3] (37s)
+    anon epoch  4/30 act=0.935 id_conf=2.656 h_conf=0.631 fid=0.061 vq=0.041 | adv id acc [0.61, 0.71, 0.44] adv h_mse=0.513 codes 63/64 (restart 1) (21s)
+    anon epoch  5/30 act=0.826 id_conf=2.783 h_conf=0.814 fid=0.064 vq=0.051 | adv id acc [0.70, 0.53, 0.50] adv h_mse=0.409 codes 62/64 (restart 2) reset adv [1] (40s)
+    anon epoch  6/30 act=0.745 id_conf=2.861 h_conf=0.779 fid=0.067 vq=0.055 | adv id acc [0.70, 0.60, 0.51] adv h_mse=0.404 codes 64/64 (restart 0) (22s)
+    anon epoch  7/30 act=0.747 id_conf=2.693 h_conf=0.872 fid=0.063 vq=0.055 | adv id acc [0.73, 0.67, 0.29] adv h_mse=0.386 codes 64/64 (restart 0) reset adv [2] (39s)
+    anon epoch  8/30 act=0.684 id_conf=2.715 h_conf=0.928 fid=0.069 vq=0.081 | adv id acc [0.72, 0.68, 0.33] adv h_mse=0.399 codes 64/64 (restart 0) (21s)
+    anon epoch  9/30 act=0.613 id_conf=2.577 h_conf=0.688 fid=0.074 vq=0.065 | adv id acc [0.53, 0.72, 0.42] adv h_mse=0.699 codes 64/64 (restart 0) reset adv [0, 3] (39s)
+    anon epoch 10/30 act=0.598 id_conf=2.806 h_conf=0.645 fid=0.064 vq=0.063 | adv id acc [0.59, 0.73, 0.44] adv h_mse=0.560 codes 63/64 (restart 1) (20s)
+    anon epoch 11/30 act=0.556 id_conf=2.772 h_conf=0.756 fid=0.059 vq=0.055 | adv id acc [0.67, 0.56, 0.51] adv h_mse=0.430 codes 62/64 (restart 2) reset adv [1] (37s)
+    anon epoch 12/30 act=0.510 id_conf=2.894 h_conf=0.809 fid=0.063 vq=0.054 | adv id acc [0.69, 0.61, 0.53] adv h_mse=0.409 codes 64/64 (restart 0) (22s)
+    anon epoch 13/30 act=0.504 id_conf=2.722 h_conf=1.104 fid=0.068 vq=0.067 | adv id acc [0.71, 0.67, 0.30] adv h_mse=0.416 codes 64/64 (restart 0) reset adv [2] (39s)
+    anon epoch 14/30 act=0.479 id_conf=2.798 h_conf=0.919 fid=0.065 vq=0.057 | adv id acc [0.73, 0.69, 0.33] adv h_mse=0.371 codes 64/64 (restart 0) (21s)
+    anon epoch 15/30 act=0.447 id_conf=2.778 h_conf=0.564 fid=0.067 vq=0.050 | adv id acc [0.54, 0.75, 0.43] adv h_mse=0.625 codes 64/64 (restart 0) reset adv [0, 3] (38s)
+    anon epoch 16/30 act=0.437 id_conf=3.013 h_conf=0.655 fid=0.061 vq=0.052 | adv id acc [0.61, 0.75, 0.45] adv h_mse=0.535 codes 64/64 (restart 0) (20s)
+    anon epoch 17/30 act=0.411 id_conf=2.722 h_conf=0.757 fid=0.061 vq=0.047 | adv id acc [0.69, 0.54, 0.51] adv h_mse=0.432 codes 64/64 (restart 0) reset adv [1] (38s)
+    anon epoch 18/30 act=0.428 id_conf=2.900 h_conf=0.732 fid=0.061 vq=0.046 | adv id acc [0.71, 0.60, 0.53] adv h_mse=0.408 codes 64/64 (restart 0) (20s)
+    anon epoch 19/30 act=0.385 id_conf=2.808 h_conf=0.853 fid=0.062 vq=0.048 | adv id acc [0.74, 0.69, 0.28] adv h_mse=0.333 codes 64/64 (restart 0) reset adv [2] (39s)
+    anon epoch 20/30 act=0.386 id_conf=2.756 h_conf=0.827 fid=0.062 vq=0.052 | adv id acc [0.71, 0.67, 0.33] adv h_mse=0.413 codes 64/64 (restart 0) (21s)
+    anon epoch 21/30 act=0.394 id_conf=2.678 h_conf=0.671 fid=0.068 vq=0.050 | adv id acc [0.55, 0.72, 0.43] adv h_mse=0.626 codes 64/64 (restart 0) reset adv [0, 3] (39s)
+    anon epoch 22/30 act=0.366 id_conf=2.907 h_conf=0.731 fid=0.071 vq=0.043 | adv id acc [0.62, 0.75, 0.45] adv h_mse=0.529 codes 64/64 (restart 0) (21s)
+    anon epoch 23/30 act=0.358 id_conf=2.856 h_conf=0.906 fid=0.072 vq=0.044 | adv id acc [0.70, 0.56, 0.51] adv h_mse=0.414 codes 64/64 (restart 0) reset adv [1] (39s)
+    anon epoch 24/30 act=0.357 id_conf=2.969 h_conf=0.841 fid=0.070 vq=0.046 | adv id acc [0.72, 0.61, 0.53] adv h_mse=0.396 codes 64/64 (restart 0) (20s)
+    anon epoch 25/30 act=0.314 id_conf=2.843 h_conf=1.062 fid=0.071 vq=0.054 | adv id acc [0.75, 0.70, 0.29] adv h_mse=0.343 codes 64/64 (restart 0) reset adv [2] (38s)
+    anon epoch 26/30 act=0.338 id_conf=2.789 h_conf=0.906 fid=0.067 vq=0.067 | adv id acc [0.72, 0.69, 0.33] adv h_mse=0.408 codes 64/64 (restart 0) (21s)
+    anon epoch 27/30 act=0.317 id_conf=2.784 h_conf=0.555 fid=0.067 vq=0.079 | adv id acc [0.56, 0.74, 0.42] adv h_mse=0.634 codes 64/64 (restart 0) reset adv [0, 3] (40s)
+    anon epoch 28/30 act=0.301 id_conf=2.986 h_conf=0.650 fid=0.070 vq=0.047 | adv id acc [0.61, 0.75, 0.44] adv h_mse=0.537 codes 64/64 (restart 0) (20s)
+    anon epoch 29/30 act=0.286 id_conf=2.830 h_conf=0.745 fid=0.073 vq=0.042 | adv id acc [0.69, 0.55, 0.51] adv h_mse=0.450 codes 61/64 (restart 3) reset adv [1] (39s)
+    anon epoch 30/30 act=0.270 id_conf=3.017 h_conf=0.803 fid=0.074 vq=0.040 | adv id acc [0.72, 0.62, 0.53] adv h_mse=0.414 codes 64/64 (restart 0) (21s)
+  activity  acc=0.880  macroF1=0.878
+  identity  acc=0.762  (chance 0.143)
+  identity (cross-activity, held out ['J', 'T']) acc=0.606
+  height    MAE=3.8 cm  (predict-the-mean baseline 7.0 cm)
+  height via identity attacker MAE=2.2 cm
+  gait (walking windows only) identity acc=0.817
+  cross-session (05 -> 06) identity: walking=0.138  all activities=0.189  (chance 0.200)
+  feature attackers: ID logreg=0.488 hgb=0.856 | height ridge=5.9 hgb=3.2 cm
+  WORST CASE: identity acc=0.856  height MAE=2.2 cm
+  raw HAR model on obfuscated test: acc=0.566   naive (raw-trained) ID attacker: acc=0.682
+  GPU peak memory: 664.1 MB   time: 1404 s
+
+==============================================================================
+METHOD: anon:1.0/novq
+==============================================================================
+    anon epoch  1/30 act=1.533 id_conf=0.157 h_conf=0.042 fid=0.580 vq=0.507 | adv id acc [0.21, 0.20, 0.22] adv h_mse=1.056 posture codes 7/16 (restart 9) (23s)
+    anon epoch  2/30 act=1.182 id_conf=0.204 h_conf=0.075 fid=0.535 vq=0.071 | adv id acc [0.21, 0.21, 0.22] adv h_mse=1.024 posture codes 12/16 (restart 4) (22s)
+    anon epoch  3/30 act=1.062 id_conf=0.220 h_conf=0.053 fid=0.612 vq=0.118 | adv id acc [0.23, 0.24, 0.24] adv h_mse=1.021 posture codes 14/16 (restart 2) reset adv [0, 3] (39s)
+    anon epoch  4/30 act=0.949 id_conf=0.182 h_conf=0.037 fid=0.673 vq=0.116 | adv id acc [0.24, 0.24, 0.24] adv h_mse=1.016 posture codes 16/16 (restart 0) (21s)
+    anon epoch  5/30 act=0.913 id_conf=0.205 h_conf=0.051 fid=0.702 vq=0.160 | adv id acc [0.25, 0.23, 0.23] adv h_mse=0.996 posture codes 15/16 (restart 1) reset adv [1] (40s)
+    anon epoch  6/30 act=0.849 id_conf=0.149 h_conf=0.052 fid=0.648 vq=0.118 | adv id acc [0.24, 0.22, 0.23] adv h_mse=0.998 posture codes 14/16 (restart 2) (24s)
+    anon epoch  7/30 act=0.787 id_conf=0.126 h_conf=0.033 fid=0.640 vq=0.127 | adv id acc [0.25, 0.24, 0.22] adv h_mse=0.988 posture codes 14/16 (restart 2) reset adv [2] (41s)
+    anon epoch  8/30 act=0.719 id_conf=0.192 h_conf=0.035 fid=0.663 vq=0.104 | adv id acc [0.25, 0.24, 0.22] adv h_mse=0.989 posture codes 15/16 (restart 1) (22s)
+    anon epoch  9/30 act=0.632 id_conf=0.236 h_conf=0.067 fid=0.660 vq=0.075 | adv id acc [0.21, 0.24, 0.24] adv h_mse=1.033 posture codes 15/16 (restart 1) reset adv [0, 3] (40s)
+    anon epoch 10/30 act=0.606 id_conf=0.195 h_conf=0.134 fid=0.681 vq=0.066 | adv id acc [0.22, 0.24, 0.23] adv h_mse=1.014 posture codes 16/16 (restart 0) (23s)
+    anon epoch 11/30 act=0.577 id_conf=0.200 h_conf=0.099 fid=0.683 vq=0.080 | adv id acc [0.23, 0.21, 0.22] adv h_mse=1.005 posture codes 15/16 (restart 1) reset adv [1] (41s)
+    anon epoch 12/30 act=0.518 id_conf=0.136 h_conf=0.064 fid=0.676 vq=0.066 | adv id acc [0.23, 0.21, 0.22] adv h_mse=1.005 posture codes 16/16 (restart 0) (22s)
+    anon epoch 13/30 act=0.501 id_conf=0.183 h_conf=0.106 fid=0.670 vq=0.119 | adv id acc [0.24, 0.22, 0.21] adv h_mse=0.998 posture codes 14/16 (restart 2) reset adv [2] (41s)
+    anon epoch 14/30 act=0.457 id_conf=0.153 h_conf=0.044 fid=0.648 vq=0.100 | adv id acc [0.24, 0.23, 0.22] adv h_mse=1.001 posture codes 15/16 (restart 1) (23s)
+    anon epoch 15/30 act=0.408 id_conf=0.138 h_conf=0.061 fid=0.639 vq=0.057 | adv id acc [0.21, 0.24, 0.22] adv h_mse=1.046 posture codes 16/16 (restart 0) reset adv [0, 3] (43s)
+    anon epoch 16/30 act=0.381 id_conf=0.123 h_conf=0.051 fid=0.640 vq=0.042 | adv id acc [0.22, 0.24, 0.23] adv h_mse=1.026 posture codes 16/16 (restart 0) (25s)
+    anon epoch 17/30 act=0.358 id_conf=0.154 h_conf=0.053 fid=0.633 vq=0.061 | adv id acc [0.24, 0.22, 0.23] adv h_mse=1.009 posture codes 16/16 (restart 0) reset adv [1] (40s)
+    anon epoch 18/30 act=0.316 id_conf=0.113 h_conf=0.040 fid=0.631 vq=0.048 | adv id acc [0.24, 0.22, 0.22] adv h_mse=1.010 posture codes 15/16 (restart 1) (22s)
+    anon epoch 19/30 act=0.333 id_conf=0.156 h_conf=0.066 fid=0.640 vq=0.042 | adv id acc [0.24, 0.23, 0.21] adv h_mse=0.992 posture codes 16/16 (restart 0) reset adv [2] (40s)
+    anon epoch 20/30 act=0.280 id_conf=0.192 h_conf=0.073 fid=0.641 vq=0.043 | adv id acc [0.25, 0.23, 0.24] adv h_mse=0.992 posture codes 16/16 (restart 0) (21s)
+    anon epoch 21/30 act=0.283 id_conf=0.154 h_conf=0.113 fid=0.637 vq=0.038 | adv id acc [0.21, 0.23, 0.23] adv h_mse=1.047 posture codes 16/16 (restart 0) reset adv [0, 3] (41s)
+    anon epoch 22/30 act=0.244 id_conf=0.103 h_conf=0.047 fid=0.637 vq=0.040 | adv id acc [0.22, 0.24, 0.22] adv h_mse=1.024 posture codes 16/16 (restart 0) (21s)
+    anon epoch 23/30 act=0.241 id_conf=0.158 h_conf=0.051 fid=0.639 vq=0.032 | adv id acc [0.23, 0.20, 0.24] adv h_mse=1.004 posture codes 16/16 (restart 0) reset adv [1] (38s)
+    anon epoch 24/30 act=0.230 id_conf=0.119 h_conf=0.048 fid=0.641 vq=0.030 | adv id acc [0.23, 0.21, 0.22] adv h_mse=0.999 posture codes 16/16 (restart 0) (21s)
+    anon epoch 25/30 act=0.263 id_conf=0.137 h_conf=0.056 fid=0.640 vq=0.033 | adv id acc [0.23, 0.22, 0.21] adv h_mse=1.001 posture codes 15/16 (restart 1) reset adv [2] (40s)
+    anon epoch 26/30 act=0.210 id_conf=0.123 h_conf=0.059 fid=0.642 vq=0.038 | adv id acc [0.23, 0.22, 0.21] adv h_mse=1.014 posture codes 16/16 (restart 0) (22s)
+    anon epoch 27/30 act=0.206 id_conf=0.181 h_conf=0.087 fid=0.644 vq=0.038 | adv id acc [0.21, 0.24, 0.22] adv h_mse=1.043 posture codes 16/16 (restart 0) reset adv [0, 3] (41s)
+    anon epoch 28/30 act=0.173 id_conf=0.130 h_conf=0.048 fid=0.642 vq=0.033 | adv id acc [0.22, 0.23, 0.23] adv h_mse=1.021 posture codes 16/16 (restart 0) (20s)
+    anon epoch 29/30 act=0.143 id_conf=0.165 h_conf=0.063 fid=0.644 vq=0.033 | adv id acc [0.23, 0.21, 0.23] adv h_mse=1.004 posture codes 16/16 (restart 0) reset adv [1] (40s)
+    anon epoch 30/30 act=0.188 id_conf=0.124 h_conf=0.066 fid=0.648 vq=0.033 | adv id acc [0.24, 0.22, 0.23] adv h_mse=0.997 posture codes 16/16 (restart 0) (23s)
+  activity  acc=0.811  macroF1=0.808
+  identity  acc=0.318  (chance 0.143)
+  identity (cross-activity, held out ['J', 'T']) acc=0.228
+  height    MAE=6.7 cm  (predict-the-mean baseline 7.0 cm)
+  height via identity attacker MAE=8.5 cm
+  gait (walking windows only) identity acc=0.271
+  cross-session (05 -> 06) identity: walking=0.234  all activities=0.247  (chance 0.200)
+  feature attackers: ID logreg=0.229 hgb=0.296 | height ridge=6.9 hgb=6.7 cm
+  WORST CASE: identity acc=0.318  height MAE=6.7 cm
+  raw HAR model on obfuscated test: acc=0.190   naive (raw-trained) ID attacker: acc=0.088
+  GPU peak memory: 666.9 MB   time: 1407 s
+
+==============================================================================
+METHOD: anon:1.0/noresets
+==============================================================================
+    anon epoch  1/30 act=1.653 id_conf=0.130 h_conf=0.035 fid=0.592 vq=0.992 | adv id acc [0.20, 0.20, 0.22] adv h_mse=1.060 codes 63/64 (restart 1) posture codes 5/16 (restart 11) (25s)
+    anon epoch  2/30 act=1.344 id_conf=0.180 h_conf=0.030 fid=0.465 vq=0.339 | adv id acc [0.20, 0.20, 0.21] adv h_mse=1.038 codes 37/64 (restart 27) posture codes 14/16 (restart 2) (23s)
+    anon epoch  3/30 act=1.145 id_conf=0.138 h_conf=0.020 fid=0.607 vq=0.186 | adv id acc [0.22, 0.22, 0.22] adv h_mse=1.031 codes 35/64 (restart 29) posture codes 16/16 (restart 0) (22s)
+    anon epoch  4/30 act=1.075 id_conf=0.213 h_conf=0.045 fid=0.701 vq=0.248 | adv id acc [0.22, 0.22, 0.22] adv h_mse=1.019 codes 62/64 (restart 2) posture codes 15/16 (restart 1) (22s)
+    anon epoch  5/30 act=1.009 id_conf=0.157 h_conf=0.035 fid=0.712 vq=0.307 | adv id acc [0.21, 0.22, 0.22] adv h_mse=1.013 codes 63/64 (restart 1) posture codes 13/16 (restart 3) (21s)
+    anon epoch  6/30 act=0.938 id_conf=0.194 h_conf=0.039 fid=0.695 vq=0.294 | adv id acc [0.22, 0.23, 0.23] adv h_mse=1.013 codes 62/64 (restart 2) posture codes 15/16 (restart 1) (21s)
+    anon epoch  7/30 act=0.879 id_conf=0.108 h_conf=0.026 fid=0.667 vq=0.238 | adv id acc [0.23, 0.23, 0.22] adv h_mse=1.014 codes 64/64 (restart 0) posture codes 15/16 (restart 1) (23s)
+    anon epoch  8/30 act=0.870 id_conf=0.124 h_conf=0.042 fid=0.723 vq=0.281 | adv id acc [0.23, 0.23, 0.22] adv h_mse=1.002 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch  9/30 act=0.866 id_conf=0.179 h_conf=0.053 fid=0.823 vq=0.318 | adv id acc [0.22, 0.22, 0.22] adv h_mse=1.006 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 10/30 act=0.811 id_conf=0.107 h_conf=0.017 fid=0.793 vq=0.283 | adv id acc [0.23, 0.23, 0.23] adv h_mse=1.015 codes 64/64 (restart 0) posture codes 15/16 (restart 1) (22s)
+    anon epoch 11/30 act=0.805 id_conf=0.119 h_conf=0.037 fid=0.771 vq=0.245 | adv id acc [0.23, 0.24, 0.23] adv h_mse=1.012 codes 63/64 (restart 1) posture codes 16/16 (restart 0) (22s)
+    anon epoch 12/30 act=0.781 id_conf=0.132 h_conf=0.062 fid=0.804 vq=0.255 | adv id acc [0.24, 0.23, 0.23] adv h_mse=1.008 codes 64/64 (restart 0) posture codes 15/16 (restart 1) (22s)
+    anon epoch 13/30 act=0.744 id_conf=0.141 h_conf=0.044 fid=0.777 vq=0.254 | adv id acc [0.24, 0.23, 0.24] adv h_mse=1.012 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 14/30 act=0.715 id_conf=0.142 h_conf=0.036 fid=0.711 vq=0.253 | adv id acc [0.23, 0.23, 0.23] adv h_mse=1.003 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 15/30 act=0.666 id_conf=0.100 h_conf=0.021 fid=0.707 vq=0.247 | adv id acc [0.25, 0.25, 0.24] adv h_mse=0.999 codes 63/64 (restart 1) posture codes 16/16 (restart 0) (22s)
+    anon epoch 16/30 act=0.648 id_conf=0.134 h_conf=0.035 fid=0.758 vq=0.237 | adv id acc [0.24, 0.24, 0.24] adv h_mse=0.992 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 17/30 act=0.606 id_conf=0.117 h_conf=0.025 fid=0.841 vq=0.240 | adv id acc [0.24, 0.24, 0.25] adv h_mse=0.999 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (21s)
+    anon epoch 18/30 act=0.584 id_conf=0.127 h_conf=0.034 fid=0.925 vq=0.241 | adv id acc [0.24, 0.24, 0.25] adv h_mse=1.001 codes 64/64 (restart 0) posture codes 15/16 (restart 1) (22s)
+    anon epoch 19/30 act=0.567 id_conf=0.174 h_conf=0.060 fid=0.794 vq=0.218 | adv id acc [0.24, 0.24, 0.25] adv h_mse=1.001 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 20/30 act=0.533 id_conf=0.124 h_conf=0.034 fid=0.748 vq=0.208 | adv id acc [0.26, 0.25, 0.25] adv h_mse=1.000 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (23s)
+    anon epoch 21/30 act=0.537 id_conf=0.134 h_conf=0.042 fid=0.760 vq=0.214 | adv id acc [0.26, 0.25, 0.26] adv h_mse=0.994 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (23s)
+    anon epoch 22/30 act=0.536 id_conf=0.156 h_conf=0.048 fid=0.765 vq=0.223 | adv id acc [0.25, 0.25, 0.25] adv h_mse=0.987 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (23s)
+    anon epoch 23/30 act=0.496 id_conf=0.193 h_conf=0.041 fid=0.809 vq=0.197 | adv id acc [0.26, 0.25, 0.25] adv h_mse=0.991 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (23s)
+    anon epoch 24/30 act=0.509 id_conf=0.413 h_conf=0.083 fid=0.949 vq=0.285 | adv id acc [0.24, 0.24, 0.25] adv h_mse=0.996 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (23s)
+    anon epoch 25/30 act=0.515 id_conf=0.518 h_conf=0.096 fid=0.997 vq=0.239 | adv id acc [0.25, 0.24, 0.24] adv h_mse=1.005 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 26/30 act=0.472 id_conf=0.228 h_conf=0.060 fid=0.831 vq=0.224 | adv id acc [0.24, 0.23, 0.24] adv h_mse=1.009 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (21s)
+    anon epoch 27/30 act=0.435 id_conf=0.202 h_conf=0.042 fid=0.757 vq=0.231 | adv id acc [0.25, 0.25, 0.25] adv h_mse=1.011 codes 64/64 (restart 0) posture codes 15/16 (restart 1) (22s)
+    anon epoch 28/30 act=0.404 id_conf=0.174 h_conf=0.024 fid=0.753 vq=0.224 | adv id acc [0.25, 0.25, 0.25] adv h_mse=1.006 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 29/30 act=0.396 id_conf=0.159 h_conf=0.027 fid=0.801 vq=0.246 | adv id acc [0.25, 0.25, 0.26] adv h_mse=1.012 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (24s)
+    anon epoch 30/30 act=0.396 id_conf=0.166 h_conf=0.029 fid=0.755 vq=0.242 | adv id acc [0.26, 0.25, 0.25] adv h_mse=0.998 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+  activity  acc=0.799  macroF1=0.797
+  identity  acc=0.303  (chance 0.143)
+  identity (cross-activity, held out ['J', 'T']) acc=0.180
+  height    MAE=6.9 cm  (predict-the-mean baseline 7.0 cm)
+  height via identity attacker MAE=8.4 cm
+  gait (walking windows only) identity acc=0.315
+  cross-session (05 -> 06) identity: walking=0.231  all activities=0.235  (chance 0.200)
+  feature attackers: ID logreg=0.233 hgb=0.304 | height ridge=7.0 hgb=6.8 cm
+  WORST CASE: identity acc=0.304  height MAE=6.8 cm
+  raw HAR model on obfuscated test: acc=0.167   naive (raw-trained) ID attacker: acc=0.087
+  GPU peak memory: 666.2 MB   time: 1192 s
+
+==============================================================================
+METHOD: anon:1.0/notempo
+==============================================================================
+    anon epoch  1/30 act=1.569 id_conf=0.138 h_conf=0.042 fid=0.599 vq=0.858 | adv id acc [0.20, 0.21, 0.22] adv h_mse=1.053 codes 64/64 (restart 0) posture codes 5/16 (restart 11) (24s)
+    anon epoch  2/30 act=1.256 id_conf=0.184 h_conf=0.043 fid=0.552 vq=0.329 | adv id acc [0.21, 0.21, 0.21] adv h_mse=1.013 codes 23/64 (restart 41) posture codes 14/16 (restart 2) (22s)
+    anon epoch  3/30 act=1.121 id_conf=0.176 h_conf=0.069 fid=0.610 vq=0.274 | adv id acc [0.22, 0.23, 0.24] adv h_mse=1.047 codes 47/64 (restart 17) posture codes 13/16 (restart 3) reset adv [0, 3] (42s)
+    anon epoch  4/30 act=1.006 id_conf=0.142 h_conf=0.058 fid=0.631 vq=0.226 | adv id acc [0.22, 0.22, 0.23] adv h_mse=1.014 codes 63/64 (restart 1) posture codes 14/16 (restart 2) (22s)
+    anon epoch  5/30 act=0.929 id_conf=0.165 h_conf=0.033 fid=0.657 vq=0.193 | adv id acc [0.23, 0.23, 0.24] adv h_mse=0.998 codes 64/64 (restart 0) posture codes 15/16 (restart 1) reset adv [1] (42s)
+    anon epoch  6/30 act=0.888 id_conf=0.155 h_conf=0.050 fid=0.695 vq=0.187 | adv id acc [0.22, 0.23, 0.24] adv h_mse=1.010 codes 63/64 (restart 1) posture codes 16/16 (restart 0) (22s)
+    anon epoch  7/30 act=0.809 id_conf=0.201 h_conf=0.065 fid=0.676 vq=0.201 | adv id acc [0.22, 0.23, 0.24] adv h_mse=1.003 codes 64/64 (restart 0) posture codes 15/16 (restart 1) reset adv [2] (42s)
+    anon epoch  8/30 act=0.773 id_conf=0.154 h_conf=0.048 fid=0.657 vq=0.178 | adv id acc [0.24, 0.23, 0.23] adv h_mse=1.006 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch  9/30 act=0.744 id_conf=0.244 h_conf=0.071 fid=0.698 vq=0.253 | adv id acc [0.21, 0.24, 0.23] adv h_mse=1.038 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [0, 3] (41s)
+    anon epoch 10/30 act=0.693 id_conf=0.171 h_conf=0.059 fid=0.669 vq=0.235 | adv id acc [0.22, 0.24, 0.24] adv h_mse=1.018 codes 63/64 (restart 1) posture codes 16/16 (restart 0) (22s)
+    anon epoch 11/30 act=0.667 id_conf=0.137 h_conf=0.046 fid=0.631 vq=0.207 | adv id acc [0.22, 0.22, 0.24] adv h_mse=1.015 codes 64/64 (restart 0) posture codes 15/16 (restart 1) reset adv [1] (41s)
+    anon epoch 12/30 act=0.623 id_conf=0.123 h_conf=0.042 fid=0.624 vq=0.180 | adv id acc [0.22, 0.23, 0.25] adv h_mse=1.009 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 13/30 act=0.591 id_conf=0.157 h_conf=0.068 fid=0.626 vq=0.183 | adv id acc [0.23, 0.23, 0.23] adv h_mse=0.998 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [2] (42s)
+    anon epoch 14/30 act=0.551 id_conf=0.139 h_conf=0.049 fid=0.629 vq=0.161 | adv id acc [0.24, 0.24, 0.24] adv h_mse=1.002 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 15/30 act=0.533 id_conf=0.152 h_conf=0.092 fid=0.631 vq=0.186 | adv id acc [0.20, 0.24, 0.24] adv h_mse=1.057 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [0, 3] (43s)
+    anon epoch 16/30 act=0.510 id_conf=0.133 h_conf=0.054 fid=0.634 vq=0.177 | adv id acc [0.20, 0.23, 0.23] adv h_mse=1.033 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (24s)
+    anon epoch 17/30 act=0.500 id_conf=0.156 h_conf=0.060 fid=0.638 vq=0.192 | adv id acc [0.22, 0.21, 0.25] adv h_mse=1.010 codes 64/64 (restart 0) posture codes 15/16 (restart 1) reset adv [1] (43s)
+    anon epoch 18/30 act=0.453 id_conf=0.165 h_conf=0.053 fid=0.643 vq=0.194 | adv id acc [0.22, 0.21, 0.24] adv h_mse=1.013 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (23s)
+    anon epoch 19/30 act=0.434 id_conf=0.161 h_conf=0.070 fid=0.644 vq=0.183 | adv id acc [0.24, 0.21, 0.22] adv h_mse=1.000 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [2] (43s)
+    anon epoch 20/30 act=0.394 id_conf=0.140 h_conf=0.057 fid=0.642 vq=0.169 | adv id acc [0.23, 0.23, 0.23] adv h_mse=1.002 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (23s)
+    anon epoch 21/30 act=0.379 id_conf=0.134 h_conf=0.055 fid=0.642 vq=0.165 | adv id acc [0.21, 0.23, 0.24] adv h_mse=1.058 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [0, 3] (41s)
+    anon epoch 22/30 act=0.359 id_conf=0.133 h_conf=0.047 fid=0.646 vq=0.168 | adv id acc [0.21, 0.23, 0.24] adv h_mse=1.049 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 23/30 act=0.408 id_conf=0.134 h_conf=0.052 fid=0.646 vq=0.175 | adv id acc [0.22, 0.20, 0.24] adv h_mse=1.021 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [1] (42s)
+    anon epoch 24/30 act=0.344 id_conf=0.125 h_conf=0.048 fid=0.647 vq=0.170 | adv id acc [0.22, 0.20, 0.24] adv h_mse=1.017 codes 64/64 (restart 0) posture codes 15/16 (restart 1) (22s)
+    anon epoch 25/30 act=0.313 id_conf=0.141 h_conf=0.036 fid=0.647 vq=0.172 | adv id acc [0.23, 0.21, 0.21] adv h_mse=1.013 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [2] (43s)
+    anon epoch 26/30 act=0.298 id_conf=0.109 h_conf=0.047 fid=0.646 vq=0.168 | adv id acc [0.23, 0.22, 0.21] adv h_mse=1.016 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 27/30 act=0.289 id_conf=0.119 h_conf=0.039 fid=0.646 vq=0.186 | adv id acc [0.19, 0.22, 0.22] adv h_mse=1.066 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [0, 3] (43s)
+    anon epoch 28/30 act=0.280 id_conf=0.113 h_conf=0.022 fid=0.648 vq=0.174 | adv id acc [0.20, 0.23, 0.23] adv h_mse=1.051 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 29/30 act=0.270 id_conf=0.148 h_conf=0.043 fid=0.651 vq=0.173 | adv id acc [0.22, 0.19, 0.23] adv h_mse=1.030 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [1] (44s)
+    anon epoch 30/30 act=0.250 id_conf=0.132 h_conf=0.029 fid=0.653 vq=0.180 | adv id acc [0.22, 0.21, 0.23] adv h_mse=1.025 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (24s)
+  activity  acc=0.788  macroF1=0.786
+  identity  acc=0.276  (chance 0.143)
+  identity (cross-activity, held out ['J', 'T']) acc=0.195
+  height    MAE=6.8 cm  (predict-the-mean baseline 7.0 cm)
+  height via identity attacker MAE=8.6 cm
+  gait (walking windows only) identity acc=0.331
+  cross-session (05 -> 06) identity: walking=0.238  all activities=0.239  (chance 0.200)
+  feature attackers: ID logreg=0.200 hgb=0.291 | height ridge=7.0 hgb=6.9 cm
+  WORST CASE: identity acc=0.291  height MAE=6.8 cm
+  raw HAR model on obfuscated test: acc=0.176   naive (raw-trained) ID attacker: acc=0.087
+  GPU peak memory: 663.4 MB   time: 1442 s
+
+# EHUNAM activity recognition before vs after obfuscation
+
+Data: MC1-05 + MC1-06 HAR, 6 activities, 7 people, 4 Rx. Windows (2 s): train=9430, val=2874, test=2889.
+
+Chance: activity 16.7 %, identity 14.3 %, cross-session identity 20.0 %.
+
+All attackers are trained fresh on the released (obfuscated) data. **Worst case** = best attacker: identity over CNN / logistic / gradient boosting; height over CNN regressor / identity-to-height / ridge / gradient boosting.
+
+| method | act acc | act F1 | raw HAR model acc | **worst-case ID acc** | ID acc (chrono CNN) | ID acc (cross-act) | gait ID acc (walk only) | gait ID cross-session | ID cross-session | naive ID acc | **worst-case height MAE cm** | height MAE (CNN) cm | distortion | GPU peak MB |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| none | 0.884 | 0.882 | 0.884 | **0.838** | 0.768 | 0.669 | 0.915 | 0.138 | 0.183 | 0.768 | **2.3** | 3.1 | 0.000 | 3988.0 |
+| static_removal | 0.754 | 0.752 | 0.202 | **0.496** | 0.376 | 0.290 | 0.290 | 0.214 | 0.209 | 0.163 | **5.9** | 6.9 | 1.644 | 630.8 |
+| static_coarse:15 | 0.802 | 0.802 | 0.272 | **0.652** | 0.594 | 0.488 | 0.181 | 0.174 | 0.231 | 0.181 | **4.5** | 5.5 | 0.396 | 621.2 |
+| adversarial:1.0 | 0.913 | 0.912 | 0.202 | **0.854** | 0.854 | 0.693 | 0.910 | 0.206 | 0.221 | 0.117 | **1.2** | 3.9 | 3.481 | 1316.8 |
+| anon:0.3 | 0.807 | 0.805 | 0.129 | **0.307** | 0.307 | 0.213 | 0.294 | 0.235 | 0.218 | 0.158 | **6.9** | 6.9 | 1.109 | 848.7 |
+| anon:1.0 | 0.815 | 0.813 | 0.166 | **0.286** | 0.286 | 0.198 | 0.294 | 0.305 | 0.228 | 0.158 | **6.7** | 6.8 | 1.192 | 666.5 |
+| anon:3.0 | 0.768 | 0.763 | 0.191 | **0.301** | 0.301 | 0.237 | 0.281 | 0.207 | 0.226 | 0.173 | **6.7** | 6.8 | 1.264 | 669.4 |
+| anon:1.0/coarsestatic | 0.695 | 0.690 | 0.163 | **0.623** | 0.623 | 0.493 | 0.192 | 0.215 | 0.223 | 0.175 | **4.0** | 4.9 | 0.485 | 667.2 |
+| anon:1.0/nostatic | 0.880 | 0.878 | 0.566 | **0.856** | 0.762 | 0.606 | 0.817 | 0.138 | 0.189 | 0.682 | **2.2** | 3.8 | 0.108 | 664.1 |
+| anon:1.0/novq | 0.811 | 0.808 | 0.190 | **0.318** | 0.318 | 0.228 | 0.271 | 0.234 | 0.247 | 0.088 | **6.7** | 6.7 | 1.096 | 666.9 |
+| anon:1.0/noresets | 0.799 | 0.797 | 0.167 | **0.304** | 0.303 | 0.180 | 0.315 | 0.231 | 0.235 | 0.087 | **6.8** | 6.9 | 1.198 | 666.2 |
+| anon:1.0/notempo | 0.788 | 0.786 | 0.176 | **0.291** | 0.276 | 0.195 | 0.331 | 0.238 | 0.239 | 0.087 | **6.8** | 6.8 | 1.098 | 663.4 |
+
+Height predict-the-mean baseline MAE: 7.0 cm
+
+Saved results to /home/stanfill/ece492-repo/P167/results/dataset2_anon

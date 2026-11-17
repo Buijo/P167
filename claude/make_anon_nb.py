@@ -128,7 +128,7 @@ for ax, (key, title, ref, ref_label) in zip(axes, panels):
         ax.axvline(ref, color=MUTED, lw=1, ls="--", zorder=3)
         ax.text(ref, 1.0, f" {ref_label}", color=MUTED, fontsize=8, va="bottom",
                 transform=ax.get_xaxis_transform())
-    ax.set_title(title, color=INK2, fontsize=10, loc="left")
+    ax.set_title(title, color=INK2, fontsize=10, loc="left", pad=16)
     ax.grid(axis="x", color=GRID, lw=0.6, zorder=0)
     for s in ("top", "right", "left"):
         ax.spines[s].set_visible(False)

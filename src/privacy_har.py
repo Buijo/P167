@@ -676,11 +676,14 @@ def plot_tradeoff(results, out_path):
         for s in ("left", "bottom"):
             ax.spines[s].set_color(MUTED)
         ax.tick_params(colors=INK2, labelsize=8)
-    axes[0].legend(frameon=False, fontsize=8, labelcolor=INK2, loc="lower right")
+    # Legend below the panels so it never covers a point or label.
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, frameon=False, fontsize=8, labelcolor=INK2,
+               loc="lower center", ncol=len(labels))
     fig.suptitle("Privacy–utility trade-off: up is better utility; "
                  "left (ID) / right (height) is better privacy",
                  color=INK, fontsize=11)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
     fig.savefig(out_path, dpi=160, facecolor=SURFACE)
     plt.close(fig)
 
