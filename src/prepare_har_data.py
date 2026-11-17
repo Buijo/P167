@@ -36,6 +36,7 @@ import numpy as np
 from scipy.io import loadmat
 
 from ehunam_zip import EhunamZip
+from ehunam_data import find_zip
 
 CONFIGS = ["05", "06"]
 ACTIVITIES = ["W", "J", "S", "F", "G", "T"]
@@ -116,7 +117,8 @@ def process(mat_bytes):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--zip", default=r"C:\Users\jbui1\Downloads\28541225.zip")
+    ap.add_argument("--zip", default=str(find_zip() or r"C:\Users\jbui1\Downloads\28541225.zip"),
+                    help="EHUNAM Figshare zip (default: $EHUNAM_ZIP or data/28541225.zip)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--empty", action="store_true",
                     help="cache the empty-room (E) recordings of the same configs "

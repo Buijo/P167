@@ -38,7 +38,19 @@ Methods (pass with --methods, comma separated; chain with "+"):
     adversarial:<lambda>    learned sanitizer x' = x + G(x), trained so an
                             activity head succeeds while identity/height
                             adversaries are confused (alternating min-max)
+    anon:<lambda>[/opts]    Method E bottleneck anonymizer (anon_sanitizer.py):
+                            coarse static profile + VQ content bottleneck +
+                            tempo jitter + adversary ensemble with resets.
+                            opts: novq, nostatic, noresets, notempo, codes<N>,
+                            k<N>, tempo<F>   e.g. anon:1.0/novq
     e.g. static_removal+noise:0.5
+
+Extra privacy metrics (all attackers trained fresh on released data):
+    id_acc_walk         identity from walking windows only (gait)
+    gait_xsession_acc   walking identity, train session 05 -> test session 06
+    id_acc_xsession     same across sessions, all activities
+    feat_*              handcrafted-feature attackers (logreg / boosting / ridge)
+    id_acc_best, height_mae_best_cm   worst case over all attackers (headline)
 
 Run:
     python prepare_har_data.py           # once, builds cache/ehunam_har.npz
@@ -48,11 +60,18 @@ Run:
 
 import argparse
 import csv
+import gc
 import json
+import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent  # project folder
+
+# anon_sanitizer imports helpers from this file; when run as a script, make
+# `import privacy_har` return this module instead of executing it a second time.
+if __name__ == "__main__":
+    sys.modules.setdefault("privacy_har", sys.modules[__name__])
 
 import numpy as np
 import tensorflow as tf
@@ -90,7 +109,8 @@ def load_windows(cache_path, win=WIN):
     Windows never cross split boundaries, so train/val/test do not overlap.
     """
     d = np.load(cache_path, allow_pickle=True)
-    splits = {s: {"X": [], "act": [], "pid": [], "height": [], "rec": []}
+    splits = {s: {"X": [], "act": [], "pid": [], "height": [], "rec": [],
+                  "cfg": [], "rx": []}
               for s in ("train", "val", "test")}
 
     for r, x in enumerate(d["recordings"]):
@@ -116,6 +136,8 @@ def load_windows(cache_path, win=WIN):
             out["pid"].append(np.full(len(w), pid))
             out["height"].append(np.full(len(w), HEIGHTS[person], dtype=np.float32))
             out["rec"].append(np.full(len(w), r))
+            out["cfg"].append(np.full(len(w), str(d["config"][r])))   # session: "05" / "06"
+            out["rx"].append(np.full(len(w), int(d["rx"][r])))
 
     for s in splits:
         for k in splits[s]:
@@ -200,6 +222,7 @@ def predict(model, scale, X, task):
 
 H_MEAN = float(np.mean(list(HEIGHTS.values())))
 H_STD = float(np.std(list(HEIGHTS.values())))
+PERSON_HEIGHTS = np.array([HEIGHTS[p] for p in PEOPLE], dtype=np.float32)  # index = pid
 
 
 # ============================================================
@@ -360,6 +383,20 @@ def make_obfuscator(spec, data, args):
             san.fit(X_fit, data["train"]["act"], data["train"]["pid"],
                     data["train"]["height"], args.san_epochs, args.batch_size)
             steps.append(san.transform)
+        elif name == "anon":
+            # Method E, e.g. anon:1.0 or anon:1.0/novq/codes32 (see anon_sanitizer.py)
+            from anon_sanitizer import BottleneckAnonymizer, parse_options
+            lam_str, *opts = (arg or "1.0").split("/")
+            kw = dict(n_codes=args.anon_codes, static_k=args.anon_static_k,
+                      tempo=args.anon_tempo, alpha=args.anon_alpha)
+            kw.update(parse_options(opts))
+            X_fit = data["train"]["X"]
+            for prev in steps:
+                X_fit = prev(X_fit)
+            san = BottleneckAnonymizer(X_fit.shape[1:], lam=float(lam_str), **kw)
+            san.fit(X_fit, data["train"]["act"], data["train"]["pid"],
+                    data["train"]["height"], args.anon_epochs, args.batch_size)
+            steps.append(san.transform)
         else:
             raise ValueError(f"unknown method '{name}'")
 
@@ -377,6 +414,7 @@ def make_obfuscator(spec, data, args):
 def evaluate(spec, data, args, raw_models):
     print("\n" + "=" * 78 + f"\nMETHOD: {spec}\n" + "=" * 78, flush=True)
     t0 = time.time()
+    reset_gpu_peak()
     obf = make_obfuscator(spec, data, args)
     O = {s: obf(data[s]["X"]) for s in ("train", "val", "test")}
     tr, va, te = data["train"], data["val"], data["test"]
@@ -397,7 +435,8 @@ def evaluate(spec, data, args, raw_models):
     # ---------- privacy: identity (chronological) ----------
     m_id, sc_id = fit_model("identity", O["train"], tr["pid"], O["val"], va["pid"],
                             args.epochs, args.batch_size)
-    res["id_acc"] = accuracy_score(te["pid"], predict(m_id, sc_id, O["test"], "identity"))
+    id_pred = predict(m_id, sc_id, O["test"], "identity")
+    res["id_acc"] = accuracy_score(te["pid"], id_pred)
     print(f"  identity  acc={res['id_acc']:.3f}  (chance {1 / len(PEOPLE):.3f})")
 
     # ---------- privacy: identity (cross-activity) ----------
@@ -422,6 +461,41 @@ def evaluate(spec, data, args, raw_models):
     print(f"  height    MAE={res['height_mae_cm']:.1f} cm  "
           f"(predict-the-mean baseline {res['height_baseline_mae_cm']:.1f} cm)")
 
+    # ---------- privacy: height via identity (strongest attack in notebook D) ----------
+    res["height_via_id_mae_cm"] = 100 * float(
+        np.mean(np.abs(PERSON_HEIGHTS[id_pred] - te["height"])))
+    print(f"  height via identity attacker MAE={res['height_via_id_mae_cm']:.1f} cm")
+
+    # ---------- privacy: gait = identity from walking windows only ----------
+    walk = ACTIVITIES.index("W")
+    w_tr, w_va, w_te = tr["act"] == walk, va["act"] == walk, te["act"] == walk
+    m_w, sc_w = fit_model("identity", O["train"][w_tr], tr["pid"][w_tr],
+                          O["val"][w_va], va["pid"][w_va], args.epochs, args.batch_size)
+    res["id_acc_walk"] = accuracy_score(
+        te["pid"][w_te], predict(m_w, sc_w, O["test"][w_te], "identity"))
+    print(f"  gait (walking windows only) identity acc={res['id_acc_walk']:.3f}")
+
+    # ---------- privacy: cross-session identity (person, not recording) ----------
+    res["gait_xsession_acc"], chance_xs = xsession_identity(O, data, args, activity="W")
+    res["id_acc_xsession"], _ = xsession_identity(O, data, args, activity=None)
+    res["xsession_chance"] = chance_xs
+    print(f"  cross-session ({SESSIONS[0]} -> {SESSIONS[1]}) identity: "
+          f"walking={res['gait_xsession_acc']:.3f}  all activities={res['id_acc_xsession']:.3f}  "
+          f"(chance {chance_xs:.3f})")
+
+    # ---------- privacy: handcrafted-feature attackers ----------
+    res.update(feature_attacks(O, data))
+    print(f"  feature attackers: ID logreg={res['feat_id_acc_logreg']:.3f} "
+          f"hgb={res['feat_id_acc_hgb']:.3f} | height ridge={res['feat_height_mae_ridge_cm']:.1f} "
+          f"hgb={res['feat_height_mae_hgb_cm']:.1f} cm")
+
+    # ---------- headline: worst case over all attackers ----------
+    res["id_acc_best"] = max(res["id_acc"], res["feat_id_acc_logreg"], res["feat_id_acc_hgb"])
+    res["height_mae_best_cm"] = min(res["height_mae_cm"], res["height_via_id_mae_cm"],
+                                    res["feat_height_mae_ridge_cm"], res["feat_height_mae_hgb_cm"])
+    print(f"  WORST CASE: identity acc={res['id_acc_best']:.3f}  "
+          f"height MAE={res['height_mae_best_cm']:.1f} cm")
+
     # ---------- transfer: raw-trained models on obfuscated test ----------
     if raw_models is None:
         raw_models = {"activity": (m, sc), "identity": (m_id, sc_id)}
@@ -431,8 +505,98 @@ def evaluate(spec, data, args, raw_models):
     res["id_acc_naive_attacker"] = accuracy_score(te["pid"], predict(mi, si, O["test"], "identity"))
     print(f"  raw HAR model on obfuscated test: acc={res['act_acc_raw_model']:.3f}   "
           f"naive (raw-trained) ID attacker: acc={res['id_acc_naive_attacker']:.3f}")
+    res["gpu_peak_mb"] = gpu_peak_mb()
     res["seconds"] = round(time.time() - t0, 1)
+    print(f"  GPU peak memory: {res['gpu_peak_mb']} MB   time: {res['seconds']:.0f} s")
     return res, raw_models
+
+
+SESSIONS = ("05", "06")   # MC1-05 and MC1-06 (same classroom, different days)
+
+
+def xsession_identity(O, data, args, activity=None):
+    """Identity attacker trained on session 05 and tested on session 06, using
+    only people present in both (a, b, c, e, f). Uses every split of the
+    released data: 05 train+test windows for training, 05 val for early stopping.
+    A recording fingerprint does not transfer across sessions, so this measures
+    the person (for activity="W": the person's gait). Returns (acc, chance)."""
+    splits = ("train", "val", "test")
+    pid = np.concatenate([data[s]["pid"] for s in splits])
+    cfg = np.concatenate([data[s]["cfg"] for s in splits])
+    act = np.concatenate([data[s]["act"] for s in splits])
+    part = np.concatenate([np.full(len(data[s]["pid"]), i) for i, s in enumerate(splits)])
+    shared = sorted(set(pid[cfg == SESSIONS[0]]) & set(pid[cfg == SESSIONS[1]]))
+    keep = np.isin(pid, shared)
+    if activity is not None:
+        keep &= act == ACTIVITIES.index(activity)
+    i_tr = np.where(keep & (cfg == SESSIONS[0]) & (part != 1))[0]
+    i_va = np.where(keep & (cfg == SESSIONS[0]) & (part == 1))[0]
+    i_te = np.where(keep & (cfg == SESSIONS[1]))[0]
+
+    X = np.concatenate([O[s] for s in splits])
+    m, sc = fit_model("identity", X[i_tr], pid[i_tr], X[i_va], pid[i_va],
+                      args.epochs, args.batch_size)
+    acc = accuracy_score(pid[i_te], predict(m, sc, X[i_te], "identity"))
+    return float(acc), 1.0 / len(shared)
+
+
+def feature_attacks(O, data):
+    """Attackers on handcrafted statistics (mean, std, diff-std and 0.5-3 Hz
+    gait-band power per subcarrier group), like notebook D's rich_features."""
+    from anon_sanitizer import stat_features_np
+    from sklearn.preprocessing import StandardScaler
+    from sklearn.linear_model import LogisticRegression, RidgeCV
+    from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
+
+    tr, te = data["train"], data["test"]
+    F_tr = stat_features_np(O["train"])
+    scaler = StandardScaler().fit(F_tr)
+    F_tr = scaler.transform(F_tr)
+    F_te = scaler.transform(stat_features_np(O["test"]))
+
+    out = {}
+    logreg = LogisticRegression(max_iter=2000).fit(F_tr, tr["pid"])
+    out["feat_id_acc_logreg"] = accuracy_score(te["pid"], logreg.predict(F_te))
+    hgb = HistGradientBoostingClassifier(max_iter=200, random_state=SEED).fit(F_tr, tr["pid"])
+    out["feat_id_acc_hgb"] = accuracy_score(te["pid"], hgb.predict(F_te))
+    ridge = RidgeCV(alphas=np.logspace(-2, 4, 13)).fit(F_tr, tr["height"])
+    out["feat_height_mae_ridge_cm"] = 100 * float(np.mean(np.abs(ridge.predict(F_te) - te["height"])))
+    hgbr = HistGradientBoostingRegressor(max_iter=200, random_state=SEED).fit(F_tr, tr["height"])
+    out["feat_height_mae_hgb_cm"] = 100 * float(np.mean(np.abs(hgbr.predict(F_te) - te["height"])))
+    return out
+
+
+def configure_gpu(mem_gb):
+    """Cap TensorFlow's GPU memory (default 10 GiB, i.e. fits a 12 GiB card).
+
+    TF reserves its pool up front (nvidia-smi shows the reservation; the
+    'Failed to allocate ... GiB' lines at start-up are TF backing off to what
+    the driver can give, and are harmless). The per-method `gpu_peak_mb` is
+    what the models actually used. Do NOT set TF_FORCE_GPU_ALLOW_GROWTH here:
+    on WSL2 it makes XLA autotuning fail with CUDA_ERROR_OUT_OF_MEMORY.
+    """
+    gpus = tf.config.list_physical_devices("GPU")
+    if not gpus:
+        print("No GPU visible to TensorFlow: running on CPU.")
+        return
+    if mem_gb and mem_gb > 0:
+        tf.config.set_logical_device_configuration(
+            gpus[0], [tf.config.LogicalDeviceConfiguration(memory_limit=int(mem_gb * 1024))])
+        print(f"GPU: {gpus[0].name}, TensorFlow memory capped at {mem_gb:g} GiB")
+
+
+def reset_gpu_peak():
+    try:
+        tf.config.experimental.reset_memory_stats("GPU:0")
+    except (ValueError, RuntimeError):
+        pass
+
+
+def gpu_peak_mb():
+    try:
+        return round(tf.config.experimental.get_memory_info("GPU:0")["peak"] / 2 ** 20, 1)
+    except (ValueError, RuntimeError):
+        return None
 
 
 # ============================================================
@@ -445,6 +609,8 @@ FAMILY_COLORS = {          # fixed categorical order (reference palette)
     "freq_pool": "#1baf7a",
     "static_removal": "#eda100",
     "adversarial": "#e87ba4",
+    "static_coarse": "#008300",   # slot 6
+    "anon": "#6250d6",            # slot 7 (Method E)
 }
 INK, INK2, MUTED, SURFACE = "#0b0b0b", "#52514e", "#898781", "#fcfcfb"
 
@@ -459,9 +625,9 @@ def plot_tradeoff(results, out_path):
     import matplotlib.pyplot as plt
 
     fig, axes = plt.subplots(1, 2, figsize=(12, 5), facecolor=SURFACE)
-    panels = [("id_acc_xact", "Identity attacker accuracy (cross-activity)",
+    panels = [("id_acc_best", "Identity accuracy, best of all attackers  ← more private",
                1 / len(PEOPLE), "chance"),
-              ("height_mae_cm", "Height attacker MAE (cm)  → more private",
+              ("height_mae_best_cm", "Height MAE (cm), best of all attackers  → more private",
                results[0]["height_baseline_mae_cm"], "predict-mean")]
     for ax, (key, xlabel, ref, ref_label) in zip(axes, panels):
         ax.set_facecolor(SURFACE)
@@ -519,17 +685,25 @@ def write_summary(results, out_dir, n_windows):
         f"Data: MC1-05 + MC1-06 HAR, 6 activities, 7 people, 4 Rx. "
         f"Windows (2 s): train={n_windows['train']}, val={n_windows['val']}, "
         f"test={n_windows['test']}.\n",
-        "Chance: activity 16.7 %, identity 14.3 %.\n",
-        "| method | act acc | act F1 | raw HAR model acc | ID acc (chrono) | "
-        "ID acc (cross-act) | naive ID acc | height MAE cm | distortion |",
-        "|---|---|---|---|---|---|---|---|---|",
+        f"Chance: activity 16.7 %, identity 14.3 %, cross-session identity "
+        f"{results[0]['xsession_chance'] * 100:.1f} %.\n",
+        "All attackers are trained fresh on the released (obfuscated) data. "
+        "**Worst case** = best attacker: identity over CNN / logistic / gradient boosting; "
+        "height over CNN regressor / identity-to-height / ridge / gradient boosting.\n",
+        "| method | act acc | act F1 | raw HAR model acc | **worst-case ID acc** | ID acc (chrono CNN) | "
+        "ID acc (cross-act) | gait ID acc (walk only) | gait ID cross-session | "
+        "ID cross-session | naive ID acc | **worst-case height MAE cm** | height MAE (CNN) cm | "
+        "distortion | GPU peak MB |",
+        "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|",
     ]
     for r in results:
         lines.append(
             f"| {r['method']} | {r['act_acc']:.3f} | {r['act_f1']:.3f} | "
-            f"{r['act_acc_raw_model']:.3f} | {r['id_acc']:.3f} | "
-            f"{r['id_acc_xact']:.3f} | {r['id_acc_naive_attacker']:.3f} | "
-            f"{r['height_mae_cm']:.1f} | {r['distortion_mse']:.3f} |")
+            f"{r['act_acc_raw_model']:.3f} | **{r['id_acc_best']:.3f}** | {r['id_acc']:.3f} | "
+            f"{r['id_acc_xact']:.3f} | {r['id_acc_walk']:.3f} | {r['gait_xsession_acc']:.3f} | "
+            f"{r['id_acc_xsession']:.3f} | {r['id_acc_naive_attacker']:.3f} | "
+            f"**{r['height_mae_best_cm']:.1f}** | {r['height_mae_cm']:.1f} | "
+            f"{r['distortion_mse']:.3f} | {r['gpu_peak_mb']} |")
     lines.append(f"\nHeight predict-the-mean baseline MAE: "
                  f"{results[0]['height_baseline_mae_cm']:.1f} cm")
     (out_dir / "summary.md").write_text("\n".join(lines), encoding="utf-8")
@@ -550,14 +724,28 @@ def main():
     ap.add_argument("--beta", type=float, default=0.1,
                     help="distortion weight for the adversarial sanitizer")
     ap.add_argument("--batch-size", type=int, default=64)
+    ap.add_argument("--anon-epochs", type=int, default=30,
+                    help="training epochs for Method E (anon:<lambda>)")
+    ap.add_argument("--anon-codes", type=int, default=64, help="Method E codebook size")
+    ap.add_argument("--anon-static-k", type=int, default=15,
+                    help="Method E static band width (subcarrier groups)")
+    ap.add_argument("--anon-tempo", type=float, default=0.1,
+                    help="Method E tempo jitter amount (0.1 = +/-10 %%)")
+    ap.add_argument("--anon-alpha", type=float, default=0.5,
+                    help="Method E coarse fidelity weight")
+    ap.add_argument("--gpu-mem-gb", type=float, default=10.0,
+                    help="cap TensorFlow GPU memory (GiB); 0 = no cap")
     ap.add_argument("--quick", action="store_true",
-                    help="few epochs + 3 methods, to check the pipeline runs")
+                    help="few epochs (+ 3 default methods unless --methods is given), "
+                         "to check the pipeline runs")
     args = ap.parse_args()
 
     if args.quick:
-        args.epochs, args.san_epochs = 3, 2
-        args.methods = "none,static_removal,adversarial:1.0"
+        args.epochs, args.san_epochs, args.anon_epochs = 3, 2, 2
+        if args.methods == DEFAULT_METHODS:
+            args.methods = "none,static_removal,adversarial:1.0"
 
+    configure_gpu(args.gpu_mem_gb)
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -573,6 +761,7 @@ def main():
     for spec in methods:
         res, raw_models = evaluate(spec, data, args, raw_models)
         results.append(res)
+        gc.collect()
 
         fields = [k for k in res if k != "act_cm"]
         with open(out_dir / "results.csv", "w", newline="", encoding="utf-8") as f:

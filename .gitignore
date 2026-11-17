@@ -1,6 +1,8 @@
 # Dataset files are too big for GitHub (846 MB; cache files up to 188 MB). Share them separately.
 data/mat_files/
 data/cache/
+data/28541225.zip
+data/28541225.zip:Zone.Identifier
 
 # Slides are never pushed to GitHub (kept locally only)
 *.pptx
