@@ -44,7 +44,7 @@ copy of the notebook under `results/.../executed_runs/`, so `notebooks/` stays c
 | 5 | (Archive) old Method D: cross-recording test | ~1.5 h | `results/dataset1_height/static_blur/cross_setup*.csv` |
 | 6 | Dataset 2: blur sweep (presence + height) | ~2 h | `results/dataset2_height_blur/` |
 | 7 | Dataset 2: activity before/after obfuscation | ~1 h | `results/dataset2_har/` |
-| 8 | **Method E**: bottleneck anonymizer + ablations (GPU, ≤12 GB) | ~3 h | `results/dataset2_anon/` |
+| 8 | **Method E**: bottleneck anonymizer + ablations (GPU, ≤12 GB) | ~5 h | `results/dataset2_anon/` |
 
 ```
 # 1. Method A
@@ -74,7 +74,7 @@ python src/privacy_har.py
 
 # 8. Method E (src/anon_sanitizer.py): sweep + ablations, evaluated with fresh attackers incl. gait tests
 $env:QUICK_RUN="0"; jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=-1 --output-dir results/dataset2_anon/executed_runs --output E_bottleneck_anonymizer.ipynb notebooks/E_bottleneck_anonymizer.ipynb
-#    or directly: python src/privacy_har.py --out results/dataset2_anon --methods "none,static_removal,static_coarse:15,adversarial:1.0,anon:0.3,anon:1.0,anon:3.0,anon:1.0/nostatic,anon:1.0/novq,anon:1.0/noresets,anon:1.0/notempo"
+#    or directly: python src/privacy_har.py --out results/dataset2_anon --methods "none,static_removal,static_coarse:15,adversarial:1.0,anon:0.3,anon:1.0,anon:3.0,anon:1.0/coarsestatic,anon:1.0/nostatic,anon:1.0/novq,anon:1.0/noresets,anon:1.0/notempo"
 #    smoke test (~6 min): python src/privacy_har.py --quick --methods none,anon:1.0 --out results/dataset2_anon/quick_test
 ```
 

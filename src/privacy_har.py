@@ -39,10 +39,11 @@ Methods (pass with --methods, comma separated; chain with "+"):
                             activity head succeeds while identity/height
                             adversaries are confused (alternating min-max)
     anon:<lambda>[/opts]    Method E bottleneck anonymizer (anon_sanitizer.py):
-                            coarse static profile + VQ content bottleneck +
+                            posture codebook (static) + VQ content bottleneck +
                             tempo jitter + adversary ensemble with resets.
-                            opts: novq, nostatic, noresets, notempo, codes<N>,
-                            k<N>, tempo<F>   e.g. anon:1.0/novq
+                            opts: novq, coarsestatic, nostatic, noresets,
+                            notempo, codes<N>, scodes<N>, k<N>, tempo<F>
+                            e.g. anon:1.0/novq
     e.g. static_removal+noise:0.5
 
 Extra privacy metrics (all attackers trained fresh on released data):
@@ -195,7 +196,10 @@ def fit_model(task, X_tr, y_tr, X_va, y_va, epochs, batch_size, verbose=0):
         model = build_cnn(X_tr.shape[1:], n, task)
         loss = tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True)
 
-    model.compile(optimizer=tf.keras.optimizers.Adam(1e-3), loss=loss)
+    # jit_compile=False: XLA autotuning allocates scratch memory outside TF's
+    # reserved pool and intermittently fails with CUDA_ERROR_OUT_OF_MEMORY
+    # (seen on WSL2 / 12 GB RTX 3080 Ti). Plain graph mode stays in the pool.
+    model.compile(optimizer=tf.keras.optimizers.Adam(1e-3), loss=loss, jit_compile=False)
     model.fit(
         X_tr, y_tr,
         validation_data=(X_va, y_va),
@@ -388,6 +392,7 @@ def make_obfuscator(spec, data, args):
             from anon_sanitizer import BottleneckAnonymizer, parse_options
             lam_str, *opts = (arg or "1.0").split("/")
             kw = dict(n_codes=args.anon_codes, static_k=args.anon_static_k,
+                      n_static_codes=args.anon_static_codes,
                       tempo=args.anon_tempo, alpha=args.anon_alpha)
             kw.update(parse_options(opts))
             X_fit = data["train"]["X"]
@@ -572,8 +577,9 @@ def configure_gpu(mem_gb):
     TF reserves its pool up front (nvidia-smi shows the reservation; the
     'Failed to allocate ... GiB' lines at start-up are TF backing off to what
     the driver can give, and are harmless). The per-method `gpu_peak_mb` is
-    what the models actually used. Do NOT set TF_FORCE_GPU_ALLOW_GROWTH here:
-    on WSL2 it makes XLA autotuning fail with CUDA_ERROR_OUT_OF_MEMORY.
+    what the models actually used. Keras models are compiled with
+    jit_compile=False (see fit_model): XLA autotuning allocates outside the
+    pool and intermittently hits CUDA_ERROR_OUT_OF_MEMORY on WSL2.
     """
     gpus = tf.config.list_physical_devices("GPU")
     if not gpus:
@@ -729,6 +735,8 @@ def main():
     ap.add_argument("--anon-codes", type=int, default=64, help="Method E codebook size")
     ap.add_argument("--anon-static-k", type=int, default=15,
                     help="Method E static band width (subcarrier groups)")
+    ap.add_argument("--anon-static-codes", type=int, default=16,
+                    help="Method E posture codebook size (static profile)")
     ap.add_argument("--anon-tempo", type=float, default=0.1,
                     help="Method E tempo jitter amount (0.1 = +/-10 %%)")
     ap.add_argument("--anon-alpha", type=float, default=0.5,

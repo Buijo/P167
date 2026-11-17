@@ -9,10 +9,12 @@ combines four pieces, each aimed at one observed leak:
     x (window, T x F)  ->  s = mean_t(x)          static multipath profile
                            d = x - s               dynamics (motion, gait)
 
-    1. static front end   s  ->  freq_pool(s, k)   fine per-subcarrier static
-                                                   fingerprint (height / body
-                                                   size) is removed by
-                                                   construction
+    1. posture codebook   s  ->  Es -> VQ (16 codes) -> Ds -> s~     (v3)
+                          one discrete code per window (<= 4 bits) for the
+                          whole static profile, trained toward the coarse
+                          band profile AND against the adversaries. (v2 used
+                          a fixed freq_pool(s, k), which training cannot
+                          change and which alone leaked ~0.58 identity acc.)
     2. content bottleneck d  ->  Ec -> InstanceNorm -> VQ codebook -> D -> d~
                           temporal stride x4, per-window statistics removed,
                           discrete low-capacity code: room for "which motion",
@@ -25,17 +27,20 @@ combines four pieces, each aimed at one observed leak:
                           sanitizer, so the generator always faces fresh
                           attackers, like the evaluation does
 
-    released x~ = (d~ - mean_t(d~)) + freq_pool(s, k)      same shape as x
+    released x~ = (d~ - mean_t(d~)) + s~                   same shape as x
 
 Generator loss:
     CE_act + lam * (mean_k[CE(uniform, p_k)] - log K + mean(h_hat^2))
-           + alpha * MSE(pool4(d~), pool4(d)) + VQ loss      (alpha = 0.5)
+           + alpha * (MSE(pool4(d~), pool4(d)) + MSE(s~, freq_pool(s, k)))
+           + VQ losses                                      (alpha = 0.5)
 
 d~ is rescaled to the window's overall RMS motion energy (one scalar).
 
 Used from privacy_har.py as method spec  anon:<lam>[/option...]  with options
-    novq        plain continuous bottleneck (no codebook)
-    nostatic    keep the full static profile (no front end)
+    novq          plain continuous dynamics bottleneck (no codebook)
+    coarsestatic  v2: release the fixed freq_pool(s, k) instead of the posture codebook
+    nostatic      release the full raw static profile
+    scodes<N>     posture codebook size (default 16)
     noresets    single co-trained adversary set, never re-initialised
     notempo     no tempo jitter
     codes<N>    codebook size (default 64)
@@ -194,6 +199,22 @@ def build_decoder(code_shape, n_out, ch=128):
     return Model(inp, out, name="anon_decoder")
 
 
+def build_static_encoder(n_in, dim, hidden=64):
+    """(1, F) static profile -> (1, dim) posture embedding."""
+    inp = layers.Input((1, n_in))
+    h = layers.Dense(hidden, activation="relu")(inp)
+    h = layers.Dense(hidden, activation="relu")(h)
+    return Model(inp, layers.Dense(dim)(h), name="anon_static_encoder")
+
+
+def build_static_decoder(dim, n_out, hidden=64):
+    """(1, dim) posture code -> (1, F) released static profile."""
+    inp = layers.Input((1, dim))
+    h = layers.Dense(hidden, activation="relu")(inp)
+    h = layers.Dense(hidden, activation="relu")(h)
+    return Model(inp, layers.Dense(n_out)(h), name="anon_static_decoder")
+
+
 def build_feat_mlp(input_shape, n_out, name):
     """Adversary on handcrafted statistics (incl. gait-band power)."""
     inp = layers.Input(input_shape)
@@ -217,7 +238,11 @@ def parse_options(opts):
         if o == "novq":
             kw["use_vq"] = False
         elif o == "nostatic":
-            kw["use_static"] = False
+            kw["static_mode"] = "raw"
+        elif o == "coarsestatic":
+            kw["static_mode"] = "coarse"
+        elif o.startswith("scodes"):
+            kw["n_static_codes"] = int(o[6:])
         elif o == "noresets":
             kw["use_resets"] = False
         elif o == "notempo":
@@ -239,16 +264,19 @@ class BottleneckAnonymizer:
     N_ID_ADV = 3   # 2 CNN + 1 feature MLP
 
     def __init__(self, input_shape, lam, n_codes=64, code_dim=32, static_k=15,
-                 tempo=0.1, alpha=0.5, use_static=True, use_vq=True,
+                 tempo=0.1, alpha=0.5, static_mode="vq", n_static_codes=16,
+                 static_dim=16, use_vq=True,
                  use_resets=True, reset_every=2, warm_steps=300, adv_steps=2,
                  lr=1e-3):
         tf.keras.utils.set_random_seed(SEED)
         self.input_shape = tuple(input_shape)
         t, f = self.input_shape
         assert t % 4 == 0, "window length must be divisible by 4"
+        assert static_mode in ("vq", "coarse", "raw"), static_mode
         self.lam, self.alpha = lam, alpha
         self.n_codes, self.static_k, self.tempo = n_codes, static_k, tempo
-        self.use_static, self.use_vq, self.use_resets = use_static, use_vq, use_resets
+        self.static_mode, self.n_static_codes = static_mode, n_static_codes
+        self.use_vq, self.use_resets = use_vq, use_resets
         self.reset_every, self.warm_steps, self.adv_steps = reset_every, warm_steps, adv_steps
         self.lr = lr
         self.log_k = float(np.log(len(PEOPLE)))
@@ -264,6 +292,15 @@ class BottleneckAnonymizer:
         self.gen_vars = (self.enc.trainable_variables + self.dec.trainable_variables
                          + (self.vq.trainable_variables if use_vq else [])
                          + self.act_head.trainable_variables)
+        # v3: the static profile goes through a small learned posture codebook,
+        # so the adversarial loss can act on it (a fixed band average cannot be
+        # changed by training and alone leaks ~0.58 identity accuracy).
+        if static_mode == "vq":
+            self.s_enc = build_static_encoder(f, static_dim)
+            self.s_vq = VectorQuantizer(n_static_codes, static_dim, name="static_codebook")
+            self.s_dec = build_static_decoder(static_dim, f)
+            self.gen_vars += (self.s_enc.trainable_variables + self.s_vq.trainable_variables
+                              + self.s_dec.trainable_variables)
         self.opt_g = tf.keras.optimizers.Adam(lr)
         self.opt_g.build(self.gen_vars)
 
@@ -302,7 +339,22 @@ class BottleneckAnonymizer:
     def _compile_steps(self):
         self._adv_step = tf.function(self._adv_step_impl)
         self._gen_step = tf.function(self._gen_step_impl)
-        self._release = tf.function(lambda x: self._forward(x, training=False)[0])
+        self._release = tf.function(lambda x: self._forward(x, training=False)["x"])
+
+    def _static_path(self, s):
+        """Static profile (B, 1, F) -> released static, VQ loss, fidelity loss, codes."""
+        coarse = tf_freq_pool(s, self.static_k)
+        zero = tf.constant(0.0)
+        no_idx = tf.zeros([tf.shape(s)[0], 1], tf.int64)
+        if self.static_mode == "raw":
+            return s, zero, zero, no_idx
+        if self.static_mode == "coarse":
+            return coarse, zero, zero, no_idx
+        q, vq_loss, idx = self.s_vq(self.s_enc(s))
+        static = self.s_dec(q)
+        # Pull toward the coarse band profile (posture level), not the fine one.
+        fid = tf.reduce_mean(tf.square(static - coarse))
+        return static, vq_loss, fid, idx
 
     def _forward(self, x, training):
         s = tf.reduce_mean(x, axis=1, keepdims=True)
@@ -322,11 +374,12 @@ class BottleneckAnonymizer:
         rms_d = tf.sqrt(tf.reduce_mean(tf.square(d), axis=[1, 2], keepdims=True) + 1e-6)
         rms_h = tf.sqrt(tf.reduce_mean(tf.square(d_hat), axis=[1, 2], keepdims=True) + 1e-6)
         d_hat = d_hat * (rms_d / rms_h)
-        static = tf_freq_pool(s, self.static_k) if self.use_static else s
-        return d_hat + static, vq_loss, d, d_hat, idx
+        static, s_vq_loss, s_fid, s_idx = self._static_path(s)
+        return {"x": d_hat + static, "vq_loss": vq_loss + s_vq_loss, "d": d,
+                "d_hat": d_hat, "idx": idx, "s_fid": s_fid, "s_idx": s_idx}
 
     def _adv_step_impl(self, x, y_id, y_h):
-        x_s = tf.stop_gradient(self._forward(x, training=False)[0])
+        x_s = tf.stop_gradient(self._forward(x, training=False)["x"])
         accs = []
         for i in range(self.N_ID_ADV):
             adv = self.advs[i]
@@ -346,7 +399,8 @@ class BottleneckAnonymizer:
 
     def _gen_step_impl(self, x, y_act, lam):
         with tf.GradientTape() as tape:
-            x_s, vq_loss, d, d_hat, idx = self._forward(x, training=True)
+            out = self._forward(x, training=True)
+            x_s, vq_loss, d, d_hat = out["x"], out["vq_loss"], out["d"], out["d_hat"]
             l_act = self.ce(y_act, self.act_head(x_s, training=True))
             l_conf = tf.add_n([
                 -tf.reduce_mean(tf.nn.log_softmax(self.advs[i](x_s, training=False)))
@@ -355,10 +409,12 @@ class BottleneckAnonymizer:
             l_hconf = tf.reduce_mean(tf.square(h))          # push to mean height
             l_fid = tf.reduce_mean(tf.square(
                 tf_freq_pool(d_hat, 4, repeat=False) - tf_freq_pool(d, 4, repeat=False)))
-            loss = l_act + lam * (l_conf + l_hconf) + self.alpha * l_fid + vq_loss
+            loss = (l_act + lam * (l_conf + l_hconf)
+                    + self.alpha * (l_fid + out["s_fid"]) + vq_loss)
         grads = tape.gradient(loss, self.gen_vars)
         self.opt_g.apply_gradients(zip(grads, self.gen_vars))
-        return l_act, l_conf, l_hconf, l_fid, vq_loss, idx
+        return (l_act, l_conf, l_hconf, l_fid + out["s_fid"], vq_loss,
+                out["idx"], out["s_idx"])
 
     def _warm(self, ds, steps):
         """Adversary-only training on the frozen sanitizer."""
@@ -370,17 +426,30 @@ class BottleneckAnonymizer:
                 if n >= steps:
                     break
 
-    def _restart_dead_codes(self, counts, x):
+    def _restart_dead_codes(self, vq, counts, z):
+        """Re-seed unused codes of `vq` with random encoder outputs z (N, dim)."""
         dead = np.where(counts == 0)[0]
-        if not self.use_vq or len(dead) == 0:
+        if len(dead) == 0:
             return 0
-        d = x - tf.reduce_mean(x, axis=1, keepdims=True)
-        z = self.enc(d, training=False).numpy().reshape(-1, self.vq.dim)
         pick = self.np_rng.choice(len(z), len(dead), replace=len(z) < len(dead))
-        cb = self.vq.codebook.numpy()
-        cb[dead] = z[pick] + 0.01 * self.np_rng.standard_normal((len(dead), self.vq.dim))
-        self.vq.codebook.assign(cb.astype(np.float32))
+        cb = vq.codebook.numpy()
+        cb[dead] = z[pick] + 0.01 * self.np_rng.standard_normal((len(dead), vq.dim))
+        vq.codebook.assign(cb.astype(np.float32))
         return len(dead)
+
+    def _restart_all(self, counts, s_counts, x):
+        notes = []
+        s = tf.reduce_mean(x, axis=1, keepdims=True)
+        if self.use_vq:
+            z = self.enc(x - s, training=False).numpy().reshape(-1, self.vq.dim)
+            r = self._restart_dead_codes(self.vq, counts, z)
+            notes.append(f"codes {int(np.sum(counts > 0))}/{self.n_codes} (restart {r})")
+        if self.static_mode == "vq":
+            z = self.s_enc(s, training=False).numpy().reshape(-1, self.s_vq.dim)
+            r = self._restart_dead_codes(self.s_vq, s_counts, z)
+            notes.append(f"posture codes {int(np.sum(s_counts > 0))}/{self.n_static_codes} "
+                         f"(restart {r})")
+        return " " + " ".join(notes) if notes else ""
 
     # ---------- public API ----------
 
@@ -404,19 +473,20 @@ class BottleneckAnonymizer:
             lam = tf.constant(self.lam * min(1.0, (epoch + 1) / warmup), tf.float32)
             stats, accs = [], []
             counts = np.zeros(self.n_codes, dtype=np.int64)
+            s_counts = np.zeros(self.n_static_codes, dtype=np.int64)
             for x, ya, yi, yh in ds:
                 for _ in range(self.adv_steps):
                     acc, l_h = self._adv_step(x, yi, yh)
-                l_act, l_conf, l_hconf, l_fid, l_vq, idx = self._gen_step(x, ya, lam)
+                l_act, l_conf, l_hconf, l_fid, l_vq, idx, s_idx = self._gen_step(x, ya, lam)
                 stats.append([l_act, l_conf, l_hconf, l_fid, l_vq, l_h])
                 accs.append(acc.numpy())
                 if self.use_vq:
                     counts += np.bincount(idx.numpy().ravel(), minlength=self.n_codes)
-            used = int(np.sum(counts > 0))
-            restarted = self._restart_dead_codes(counts, x)
+                if self.static_mode == "vq":
+                    s_counts += np.bincount(s_idx.numpy().ravel(), minlength=self.n_static_codes)
+            code_note = self._restart_all(counts, s_counts, x)
             s = np.mean(np.array(stats, dtype=np.float32), axis=0)
             a = np.mean(np.array(accs), axis=0)
-            code_note = f" codes {used}/{self.n_codes} (restart {restarted})" if self.use_vq else ""
             print(f"    anon epoch {epoch + 1:2d}/{epochs} act={s[0]:.3f} "
                   f"id_conf={s[1]:.3f} h_conf={s[2]:.3f} fid={s[3]:.3f} vq={s[4]:.3f} "
                   f"| adv id acc [{', '.join(f'{v:.2f}' for v in a)}] adv h_mse={s[5]:.3f}"

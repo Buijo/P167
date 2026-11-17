@@ -1,0 +1,387 @@
+{
+  "activities": [
+    "walk",
+    "jump",
+    "stand",
+    "lie down",
+    "sit/stand up",
+    "seated"
+  ],
+  "results": [
+    {
+      "method": "none",
+      "distortion_mse": 0.0,
+      "act_acc": 0.8937348563516788,
+      "act_f1": 0.8915311504723559,
+      "act_cm": [
+        [
+          379,
+          62,
+          1,
+          27,
+          11,
+          0
+        ],
+        [
+          82,
+          350,
+          2,
+          3,
+          19,
+          1
+        ],
+        [
+          0,
+          2,
+          462,
+          14,
+          0,
+          4
+        ],
+        [
+          11,
+          5,
+          10,
+          450,
+          0,
+          8
+        ],
+        [
+          8,
+          0,
+          0,
+          4,
+          454,
+          12
+        ],
+        [
+          0,
+          0,
+          10,
+          9,
+          2,
+          487
+        ]
+      ],
+      "id_acc": 0.7888542748355832,
+      "id_acc_xact": 0.6735751295336787,
+      "height_mae_cm": 2.7638109400868416,
+      "height_baseline_mae_cm": 6.994736939668655,
+      "height_via_id_mae_cm": 1.96330938488245,
+      "id_acc_walk": 0.9166666666666666,
+      "gait_xsession_acc": 0.10454985479186835,
+      "id_acc_xsession": 0.20031923383878691,
+      "xsession_chance": 0.2,
+      "feat_id_acc_logreg": 0.47940463828314295,
+      "feat_id_acc_hgb": 0.838006230529595,
+      "feat_height_mae_ridge_cm": 5.725306645035744,
+      "feat_height_mae_hgb_cm": 3.3108466814465194,
+      "id_acc_best": 0.838006230529595,
+      "height_mae_best_cm": 1.96330938488245,
+      "act_acc_raw_model": 0.8937348563516788,
+      "id_acc_naive_attacker": 0.7888542748355832,
+      "gpu_peak_mb": 3999.1,
+      "seconds": 626.1
+    },
+    {
+      "method": "static_removal",
+      "distortion_mse": 1.644167184829712,
+      "act_acc": 0.7386638975424022,
+      "act_f1": 0.7433742764810115,
+      "act_cm": [
+        [
+          411,
+          23,
+          14,
+          19,
+          12,
+          1
+        ],
+        [
+          95,
+          332,
+          12,
+          11,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          390,
+          4,
+          0,
+          88
+        ],
+        [
+          20,
+          16,
+          84,
+          292,
+          8,
+          64
+        ],
+        [
+          20,
+          16,
+          43,
+          13,
+          362,
+          24
+        ],
+        [
+          0,
+          1,
+          153,
+          4,
+          3,
+          347
+        ]
+      ],
+      "id_acc": 0.3226029768085843,
+      "id_acc_xact": 0.2756476683937824,
+      "height_mae_cm": 6.673130393028259,
+      "height_baseline_mae_cm": 6.994736939668655,
+      "height_via_id_mae_cm": 7.3997922241687775,
+      "id_acc_walk": 0.3020833333333333,
+      "gait_xsession_acc": 0.2090997095837367,
+      "id_acc_xsession": 0.21388667198723066,
+      "xsession_chance": 0.2,
+      "feat_id_acc_logreg": 0.3572170301142264,
+      "feat_id_acc_hgb": 0.4963655244029076,
+      "feat_height_mae_ridge_cm": 6.742028892040253,
+      "feat_height_mae_hgb_cm": 5.912034773299847,
+      "id_acc_best": 0.4963655244029076,
+      "height_mae_best_cm": 5.912034773299847,
+      "act_acc_raw_model": 0.18345448251990307,
+      "id_acc_naive_attacker": 0.16510903426791276,
+      "gpu_peak_mb": 621.5,
+      "seconds": 282.3
+    },
+    {
+      "method": "static_coarse:15",
+      "distortion_mse": 0.39550134539604187,
+      "act_acc": 0.8026998961578401,
+      "act_f1": 0.8029798110135101,
+      "act_cm": [
+        [
+          360,
+          83,
+          1,
+          18,
+          18,
+          0
+        ],
+        [
+          60,
+          383,
+          1,
+          9,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          372,
+          22,
+          2,
+          86
+        ],
+        [
+          28,
+          22,
+          24,
+          358,
+          4,
+          48
+        ],
+        [
+          13,
+          9,
+          3,
+          44,
+          406,
+          3
+        ],
+        [
+          1,
+          0,
+          40,
+          21,
+          6,
+          440
+        ]
+      ],
+      "id_acc": 0.621668397369332,
+      "id_acc_xact": 0.4538860103626943,
+      "height_mae_cm": 4.741334170103073,
+      "height_baseline_mae_cm": 6.994736939668655,
+      "height_via_id_mae_cm": 4.072690010070801,
+      "id_acc_walk": 0.19166666666666668,
+      "gait_xsession_acc": 0.17424975798644723,
+      "id_acc_xsession": 0.21101356743814845,
+      "xsession_chance": 0.2,
+      "feat_id_acc_logreg": 0.35444790584977504,
+      "feat_id_acc_hgb": 0.6524749048113534,
+      "feat_height_mae_ridge_cm": 6.702466309070587,
+      "feat_height_mae_hgb_cm": 4.752316714772626,
+      "id_acc_best": 0.6524749048113534,
+      "height_mae_best_cm": 4.072690010070801,
+      "act_acc_raw_model": 0.25752855659397716,
+      "id_acc_naive_attacker": 0.16649359640013844,
+      "gpu_peak_mb": 627.7,
+      "seconds": 627.8
+    },
+    {
+      "method": "anon:1.0",
+      "distortion_mse": 1.2286479473114014,
+      "act_acc": 0.8040844582900658,
+      "act_f1": 0.7995362892709648,
+      "act_cm": [
+        [
+          303,
+          113,
+          0,
+          38,
+          26,
+          0
+        ],
+        [
+          66,
+          356,
+          3,
+          17,
+          15,
+          0
+        ],
+        [
+          2,
+          7,
+          459,
+          9,
+          0,
+          5
+        ],
+        [
+          36,
+          18,
+          35,
+          319,
+          33,
+          43
+        ],
+        [
+          13,
+          6,
+          3,
+          38,
+          405,
+          13
+        ],
+        [
+          0,
+          0,
+          5,
+          14,
+          8,
+          481
+        ]
+      ],
+      "id_acc": 0.29871928002769127,
+      "id_acc_xact": 0.18756476683937823,
+      "height_mae_cm": 6.824364513158798,
+      "height_baseline_mae_cm": 6.994736939668655,
+      "height_via_id_mae_cm": 7.932155579328537,
+      "id_acc_walk": 0.3125,
+      "gait_xsession_acc": 0.25072604065827686,
+      "id_acc_xsession": 0.22825219473264166,
+      "xsession_chance": 0.2,
+      "feat_id_acc_logreg": 0.2350294219453098,
+      "feat_id_acc_hgb": 0.2945655936310142,
+      "feat_height_mae_ridge_cm": 6.939449906349182,
+      "feat_height_mae_hgb_cm": 6.706476222411157,
+      "id_acc_best": 0.29871928002769127,
+      "height_mae_best_cm": 6.706476222411157,
+      "act_acc_raw_model": 0.2454136379370024,
+      "id_acc_naive_attacker": 0.15784008307372793,
+      "gpu_peak_mb": 852.3,
+      "seconds": 1461.8
+    },
+    {
+      "method": "anon:3.0",
+      "distortion_mse": 1.1990183591842651,
+      "act_acc": 0.7694704049844237,
+      "act_f1": 0.7662389652433896,
+      "act_cm": [
+        [
+          290,
+          112,
+          1,
+          57,
+          20,
+          0
+        ],
+        [
+          57,
+          353,
+          4,
+          23,
+          20,
+          0
+        ],
+        [
+          0,
+          4,
+          446,
+          19,
+          0,
+          13
+        ],
+        [
+          29,
+          21,
+          42,
+          307,
+          45,
+          40
+        ],
+        [
+          18,
+          9,
+          0,
+          89,
+          354,
+          8
+        ],
+        [
+          0,
+          0,
+          10,
+          17,
+          8,
+          473
+        ]
+      ],
+      "id_acc": 0.27241259951540325,
+      "id_acc_xact": 0.21243523316062177,
+      "height_mae_cm": 6.88396543264389,
+      "height_baseline_mae_cm": 6.994736939668655,
+      "height_via_id_mae_cm": 8.607476204633713,
+      "id_acc_walk": 0.26875,
+      "gait_xsession_acc": 0.2855759922555663,
+      "id_acc_xsession": 0.23144453312051078,
+      "xsession_chance": 0.2,
+      "feat_id_acc_logreg": 0.22429906542056074,
+      "feat_id_acc_hgb": 0.27241259951540325,
+      "feat_height_mae_ridge_cm": 7.0488035678863525,
+      "feat_height_mae_hgb_cm": 6.8321708557312535,
+      "id_acc_best": 0.27241259951540325,
+      "height_mae_best_cm": 6.8321708557312535,
+      "act_acc_raw_model": 0.16753201799930773,
+      "id_acc_naive_attacker": 0.17307026652821045,
+      "gpu_peak_mb": 669.5,
+      "seconds": 1510.9
+    }
+  ]
+}

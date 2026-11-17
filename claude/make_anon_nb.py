@@ -24,7 +24,7 @@ Static removal does protect privacy, but costs activity accuracy (0.885 → 0.76
 
 | Piece | What it does | Leak it targets |
 |---|---|---|
-| Static front end | keep only a 15-subcarrier band average of each window's static profile | height / body size (fine multipath fingerprint) |
+| Posture codebook (v3) | each window's static profile → small encoder → one of 16 learned codes → decoder (≤ 4 bits per window), trained toward the coarse band profile *and* against the adversaries | height / body size and the per-recording static fingerprint (the main identity leak) |
 | Content bottleneck | dynamics → conv encoder (25 Hz) → instance norm → 64-code VQ codebook → decoder | residual identity in motion, gait micro-signature |
 | Tempo jitter | content resampled in time by ±10 % (training and release) | stride cadence |
 | Adversary ensemble with resets | 2 CNN + 1 feature-MLP identity adversaries and a height CNN; one is re-initialised every 2 epochs | "fools only its own adversary" |
@@ -54,9 +54,10 @@ RESULTS_DIR = ROOT / "results" / "dataset2_anon"
 METHODS = [
     "none",                     # raw CSI (the "before")
     "static_removal",           # strongest earlier privacy baseline
-    "static_coarse:15",         # = Method E's static front end alone
+    "static_coarse:15",         # fixed band-averaged static profile (Method E v2 front end)
     "adversarial:1.0",          # earlier learned sanitizer
     "anon:0.3", "anon:1.0", "anon:3.0",                       # Method E, privacy weight sweep
+    "anon:1.0/coarsestatic",                                  # v2: fixed static instead of posture codebook
     "anon:1.0/nostatic", "anon:1.0/novq",                     # ablations: drop one piece
     "anon:1.0/noresets", "anon:1.0/notempo",
 ]
@@ -65,7 +66,7 @@ if QUICK_RUN:
     METHODS = ["none", "anon:1.0"]
 print("Results ->", RESULTS_DIR)"""),
     md("## Run the sweep\nRuns `src/privacy_har.py` in a subprocess (GPU memory is released when it ends). "
-       "Expect several minutes per method on a 12 GB GPU."),
+       "Expect ~5–10 min per baseline and ~25 min per Method E run on a 12 GB GPU (~5 h for the full list)."),
     code("""if RERUN or not (RESULTS_DIR / "results.json").exists():
     cmd = [sys.executable, str(ROOT / "src" / "privacy_har.py"),
            "--methods", ",".join(METHODS), "--out", str(RESULTS_DIR),
@@ -140,8 +141,11 @@ plt.show()"""),
     md("""## How to read it
 * **Success** = a Method E row with activity accuracy above `static_removal` *and* worst-case identity and
   cross-session gait near the dashed chance line, height MAE near the baseline.
-* **Ablations** show which piece removes which leak: `nostatic` → height comes back; `novq` / `notempo` →
-  gait comes back; `noresets` → retrained attackers recover identity (the A–C failure).
+* **Ablations** show which piece removes which leak: `coarsestatic` (v2: fixed band average, no posture codebook)
+  and `nostatic` → identity and height come back through the static profile; `novq` / `notempo` → leaks through
+  the dynamics; `noresets` → retrained attackers recover identity (the A–C failure).
+* Development check (one seed): v2 `anon:1.0/coarsestatic` gave act 0.71, worst-case ID 0.63, height 4.0 cm;
+  v3 `anon:1.0` gave act 0.80, worst-case ID 0.30, height 6.7 cm (`static_removal`: 0.75 / 0.50 / 5.9 cm).
 * `ID (cross-session)` and `gait ID (cross-session)` on **raw** (`none`) are the ceiling: if raw is already near
   chance there, that test cannot show a gain (as in the dataset-1 cross-setup results).
 * `raw HAR model acc` = a HAR model trained on raw CSI, run on released CSI (deployment without retraining)."""),
