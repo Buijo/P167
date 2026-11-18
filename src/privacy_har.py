@@ -83,7 +83,8 @@ from prepare_har_data import ACTIVITIES, ACTIVITY_NAMES, PEOPLE, HEIGHTS
 
 tf.get_logger().setLevel("ERROR")
 
-SEED = 42
+SEED = 42              # overridden by --seed (model init / training order only;
+                       # the chronological data split does not depend on it)
 WIN = 200              # 2 s at 100 Hz
 TRAIN_STRIDE = 100     # 50 % overlap inside the train segment
 EVAL_STRIDE = 100
@@ -398,7 +399,7 @@ def make_obfuscator(spec, data, args):
             X_fit = data["train"]["X"]
             for prev in steps:
                 X_fit = prev(X_fit)
-            san = BottleneckAnonymizer(X_fit.shape[1:], lam=float(lam_str), **kw)
+            san = BottleneckAnonymizer(X_fit.shape[1:], lam=float(lam_str), seed=SEED, **kw)
             san.fit(X_fit, data["train"]["act"], data["train"]["pid"],
                     data["train"]["height"], args.anon_epochs, args.batch_size)
             steps.append(san.transform)
@@ -425,7 +426,7 @@ def evaluate(spec, data, args, raw_models):
     tr, va, te = data["train"], data["val"], data["test"]
 
     distortion = float(np.mean((O["test"] - te["X"]) ** 2))
-    res = {"method": spec, "distortion_mse": distortion}
+    res = {"method": spec, "seed": SEED, "distortion_mse": distortion}
 
     # ---------- utility: activity ----------
     m, sc = fit_model("activity", O["train"], tr["act"], O["val"], va["act"],
@@ -723,6 +724,7 @@ def write_summary(results, out_dir, n_windows):
 # ============================================================
 
 def main():
+    global SEED
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cache", default=str(ROOT / "data" / "cache" / "ehunam_har.npz"))
@@ -744,6 +746,8 @@ def main():
                     help="Method E tempo jitter amount (0.1 = +/-10 %%)")
     ap.add_argument("--anon-alpha", type=float, default=0.5,
                     help="Method E coarse fidelity weight")
+    ap.add_argument("--seed", type=int, default=SEED,
+                    help="random seed for every model (default 42)")
     ap.add_argument("--gpu-mem-gb", type=float, default=10.0,
                     help="cap TensorFlow GPU memory (GiB); 0 = no cap")
     ap.add_argument("--quick", action="store_true",
@@ -756,6 +760,7 @@ def main():
         if args.methods == DEFAULT_METHODS:
             args.methods = "none,static_removal,adversarial:1.0"
 
+    SEED = args.seed
     configure_gpu(args.gpu_mem_gb)
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)

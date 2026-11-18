@@ -1,0 +1,5 @@
+method,n_seeds,act_acc_mean,act_acc_std,id_acc_best_mean,id_acc_best_std,id_acc_xact_mean,id_acc_xact_std,id_acc_walk_mean,id_acc_walk_std,gait_xsession_acc_mean,gait_xsession_acc_std,id_acc_xsession_mean,id_acc_xsession_std,height_mae_best_cm_mean,height_mae_best_cm_std
+none,3,0.8825,0.0222,0.8380,0.0000,0.6701,0.0042,0.9049,0.0134,0.1449,0.0057,0.2065,0.0223,1.9690,0.3352
+static_removal,3,0.7307,0.0363,0.4964,0.0000,0.3130,0.0251,0.3132,0.0209,0.2210,0.0115,0.2090,0.0086,5.9120,0.0000
+static_coarse:15,3,0.7962,0.0069,0.6525,0.0000,0.4687,0.0251,0.3146,0.2641,0.1746,0.0006,0.2128,0.0172,4.2249,0.2851
+anon:1.0,3,0.8168,0.0170,0.2930,0.0119,0.2010,0.0153,0.3139,0.0209,0.2862,0.0184,0.2298,0.0103,6.7479,0.0553

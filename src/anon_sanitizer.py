@@ -55,7 +55,7 @@ import tensorflow as tf
 from tensorflow.keras import layers, Model
 
 from prepare_har_data import ACTIVITIES, PEOPLE
-from privacy_har import build_cnn, H_MEAN, H_STD, SEED
+from privacy_har import build_cnn, H_MEAN, H_STD, SEED as DEFAULT_SEED
 
 FS_HZ = 100
 GAIT_BAND_HZ = (0.5, 3.0)   # walking cadence / stride frequencies
@@ -267,8 +267,9 @@ class BottleneckAnonymizer:
                  tempo=0.1, alpha=0.5, static_mode="vq", n_static_codes=16,
                  static_dim=16, use_vq=True,
                  use_resets=True, reset_every=2, warm_steps=300, adv_steps=2,
-                 lr=1e-3):
-        tf.keras.utils.set_random_seed(SEED)
+                 lr=1e-3, seed=DEFAULT_SEED):
+        self.seed = seed
+        tf.keras.utils.set_random_seed(seed)
         self.input_shape = tuple(input_shape)
         t, f = self.input_shape
         assert t % 4 == 0, "window length must be divisible by 4"
@@ -281,8 +282,8 @@ class BottleneckAnonymizer:
         self.lr = lr
         self.log_k = float(np.log(len(PEOPLE)))
         self.ce = tf.keras.losses.SparseCategoricalCrossentropy(from_logits=True)
-        self.rng = tf.random.Generator.from_seed(SEED)
-        self.np_rng = np.random.default_rng(SEED)
+        self.rng = tf.random.Generator.from_seed(seed)
+        self.np_rng = np.random.default_rng(seed)
 
         # Generator: encoder, codebook, decoder, and an activity head.
         self.enc = build_content_encoder(self.input_shape, code_dim)
@@ -458,7 +459,7 @@ class BottleneckAnonymizer:
         ds = (tf.data.Dataset.from_tensor_slices(
                 (X.astype(np.float32), y_act.astype(np.int32),
                  y_id.astype(np.int32), y_h))
-              .shuffle(len(X), seed=SEED).batch(batch_size, drop_remainder=True)
+              .shuffle(len(X), seed=self.seed).batch(batch_size, drop_remainder=True)
               .prefetch(2))
         self._warm(ds, self.warm_steps)
         warmup = max(1, epochs // 4)

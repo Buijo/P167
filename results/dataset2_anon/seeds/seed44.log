@@ -1,0 +1,424 @@
+GPU: /physical_device:GPU:0, TensorFlow memory capped at 10 GiB
+Windows: {'train': 9430, 'val': 2874, 'test': 2889} shape: (200, 60)
+
+==============================================================================
+METHOD: none
+==============================================================================
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+E0000 00:00:1794956592.309833  775609 cuda_executor.cc:1365] [0] Failed to allocate device memory of 10.00GiB (10737418240 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956592.310854  775609 cuda_executor.cc:1365] [0] Failed to allocate device memory of 9.00GiB (9663676416 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956592.311787  775609 cuda_executor.cc:1365] [0] Failed to allocate device memory of 8.10GiB (8697308160 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956592.312762  775609 cuda_executor.cc:1365] [0] Failed to allocate device memory of 7.29GiB (7827577344 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956592.313736  775609 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.56GiB (7044819456 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956592.314626  775609 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.90GiB (6340337152 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956592.315410  775609 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.31GiB (5706303488 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956592.316195  775609 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.78GiB (5135672832 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956592.316999  775609 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.30GiB (4622105600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956594.885175  775697 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956594.886128  775697 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956594.886938  775697 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.96GiB (5327101440 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956594.887890  775697 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.46GiB (4794391040 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956594.888873  775697 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.02GiB (4314951680 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956596.616270  775697 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956596.617174  775697 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956596.618102  775697 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.96GiB (5327101440 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956596.619088  775697 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.46GiB (4794391040 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956596.620041  775697 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.02GiB (4314951680 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956599.942543  775698 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956599.943520  775698 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956599.944460  775698 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.96GiB (5327101440 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956599.945433  775698 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.46GiB (4794391040 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956599.946326  775698 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.02GiB (4314951680 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956600.218733  775695 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956600.219651  775695 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956600.220498  775695 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.96GiB (5327101440 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956600.221400  775695 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.46GiB (4794391040 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956600.222347  775695 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.02GiB (4314951680 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956693.414610  775689 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956693.415485  775689 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956693.416420  775689 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.96GiB (5327101440 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956693.417271  775689 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.46GiB (4794391040 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956775.549578  775698 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956775.550575  775698 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956775.551496  775698 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.96GiB (5327101440 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956775.552371  775698 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.46GiB (4794391040 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956775.553278  775698 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.02GiB (4314951680 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956949.709415  775688 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956949.710420  775688 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956949.711344  775688 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.96GiB (5327101440 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956949.712250  775688 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.46GiB (4794391040 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794956949.713189  775688 cuda_executor.cc:1365] [0] Failed to allocate device memory of 4.02GiB (4314951680 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794957027.948894  775689 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794957027.949906  775689 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+  activity  acc=0.904  macroF1=0.902
+  identity  acc=0.783  (chance 0.143)
+  identity (cross-activity, held out ['J', 'T']) acc=0.666
+  height    MAE=3.1 cm  (predict-the-mean baseline 7.0 cm)
+  height via identity attacker MAE=2.0 cm
+  gait (walking windows only) identity acc=0.910
+  cross-session (05 -> 06) identity: walking=0.149  all activities=0.228  (chance 0.200)
+  feature attackers: ID logreg=0.479 hgb=0.838 | height ridge=5.7 hgb=3.3 cm
+  WORST CASE: identity acc=0.838  height MAE=2.0 cm
+  raw HAR model on obfuscated test: acc=0.904   naive (raw-trained) ID attacker: acc=0.783
+  GPU peak memory: 3988.1 MB   time: 552 s
+
+==============================================================================
+METHOD: static_removal
+==============================================================================
+  activity  acc=0.689  macroF1=0.685
+  identity  acc=0.311  (chance 0.143)
+  identity (cross-activity, held out ['J', 'T']) acc=0.309
+  height    MAE=6.7 cm  (predict-the-mean baseline 7.0 cm)
+  height via identity attacker MAE=8.2 cm
+  gait (walking windows only) identity acc=0.329
+  cross-session (05 -> 06) identity: walking=0.215  all activities=0.200  (chance 0.200)
+  feature attackers: ID logreg=0.357 hgb=0.496 | height ridge=6.7 hgb=5.9 cm
+  WORST CASE: identity acc=0.496  height MAE=5.9 cm
+  raw HAR model on obfuscated test: acc=0.239   naive (raw-trained) ID attacker: acc=0.156
+  GPU peak memory: 623.8 MB   time: 209 s
+
+==============================================================================
+METHOD: static_coarse:15
+==============================================================================
+  activity  acc=0.799  macroF1=0.799
+  identity  acc=0.620  (chance 0.143)
+  identity (cross-activity, held out ['J', 'T']) acc=0.440
+  height    MAE=4.9 cm  (predict-the-mean baseline 7.0 cm)
+  height via identity attacker MAE=4.2 cm
+  gait (walking windows only) identity acc=0.619
+  cross-session (05 -> 06) identity: walking=0.174  all activities=0.197  (chance 0.200)
+  feature attackers: ID logreg=0.354 hgb=0.652 | height ridge=6.7 hgb=4.8 cm
+  WORST CASE: identity acc=0.652  height MAE=4.2 cm
+  raw HAR model on obfuscated test: acc=0.276   naive (raw-trained) ID attacker: acc=0.179
+  GPU peak memory: 625.2 MB   time: 642 s
+
+==============================================================================
+METHOD: anon:1.0
+==============================================================================
+E0000 00:00:1794957999.748888  775691 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794958016.580895  775687 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794958016.845006  775687 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794958038.474328  775609 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+    anon epoch  1/30 act=1.588 id_conf=0.105 h_conf=0.040 fid=0.613 vq=1.611 | adv id acc [0.20, 0.20, 0.20] adv h_mse=1.063 codes 64/64 (restart 0) posture codes 6/16 (restart 10) (24s)
+    anon epoch  2/30 act=1.255 id_conf=0.157 h_conf=0.051 fid=0.580 vq=0.351 | adv id acc [0.22, 0.21, 0.22] adv h_mse=1.032 codes 25/64 (restart 39) posture codes 12/16 (restart 4) (23s)
+    anon epoch  3/30 act=1.094 id_conf=0.205 h_conf=0.066 fid=0.607 vq=0.218 | adv id acc [0.22, 0.24, 0.24] adv h_mse=1.053 codes 53/64 (restart 11) posture codes 15/16 (restart 1) reset adv [0, 3] (40s)
+    anon epoch  4/30 act=1.011 id_conf=0.189 h_conf=0.028 fid=0.675 vq=0.208 | adv id acc [0.22, 0.24, 0.24] adv h_mse=1.031 codes 57/64 (restart 7) posture codes 14/16 (restart 2) (22s)
+    anon epoch  5/30 act=0.947 id_conf=0.204 h_conf=0.030 fid=0.750 vq=0.261 | adv id acc [0.23, 0.22, 0.24] adv h_mse=1.006 codes 63/64 (restart 1) posture codes 16/16 (restart 0) reset adv [1] (39s)
+    anon epoch  6/30 act=0.903 id_conf=0.168 h_conf=0.036 fid=0.732 vq=0.272 | adv id acc [0.22, 0.22, 0.23] adv h_mse=1.000 codes 64/64 (restart 0) posture codes 13/16 (restart 3) (22s)
+    anon epoch  7/30 act=0.908 id_conf=0.153 h_conf=0.039 fid=0.656 vq=0.279 | adv id acc [0.23, 0.22, 0.21] adv h_mse=1.011 codes 64/64 (restart 0) posture codes 14/16 (restart 2) reset adv [2] (40s)
+    anon epoch  8/30 act=0.817 id_conf=0.144 h_conf=0.035 fid=0.646 vq=0.244 | adv id acc [0.24, 0.22, 0.22] adv h_mse=1.002 codes 64/64 (restart 0) posture codes 15/16 (restart 1) (23s)
+    anon epoch  9/30 act=0.785 id_conf=0.182 h_conf=0.082 fid=0.644 vq=0.243 | adv id acc [0.21, 0.23, 0.23] adv h_mse=1.037 codes 64/64 (restart 0) posture codes 15/16 (restart 1) reset adv [0, 3] (41s)
+    anon epoch 10/30 act=0.728 id_conf=0.152 h_conf=0.060 fid=0.649 vq=0.238 | adv id acc [0.22, 0.24, 0.23] adv h_mse=1.013 codes 64/64 (restart 0) posture codes 15/16 (restart 1) (23s)
+    anon epoch 11/30 act=0.698 id_conf=0.177 h_conf=0.057 fid=0.656 vq=0.268 | adv id acc [0.23, 0.22, 0.23] adv h_mse=1.006 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [1] (41s)
+    anon epoch 12/30 act=0.671 id_conf=0.156 h_conf=0.045 fid=0.660 vq=0.267 | adv id acc [0.23, 0.22, 0.22] adv h_mse=1.004 codes 64/64 (restart 0) posture codes 15/16 (restart 1) (23s)
+    anon epoch 13/30 act=0.616 id_conf=0.169 h_conf=0.049 fid=0.656 vq=0.288 | adv id acc [0.23, 0.23, 0.22] adv h_mse=0.998 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [2] (41s)
+    anon epoch 14/30 act=0.581 id_conf=0.151 h_conf=0.046 fid=0.648 vq=0.245 | adv id acc [0.24, 0.23, 0.22] adv h_mse=1.007 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 15/30 act=0.558 id_conf=0.139 h_conf=0.088 fid=0.645 vq=0.251 | adv id acc [0.21, 0.25, 0.22] adv h_mse=1.048 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [0, 3] (40s)
+    anon epoch 16/30 act=0.511 id_conf=0.134 h_conf=0.063 fid=0.651 vq=0.256 | adv id acc [0.21, 0.24, 0.22] adv h_mse=1.026 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 17/30 act=0.503 id_conf=0.238 h_conf=0.094 fid=0.664 vq=0.271 | adv id acc [0.23, 0.20, 0.23] adv h_mse=1.014 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [1] (38s)
+    anon epoch 18/30 act=0.490 id_conf=0.212 h_conf=0.098 fid=0.652 vq=0.281 | adv id acc [0.23, 0.21, 0.23] adv h_mse=1.021 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (22s)
+    anon epoch 19/30 act=0.438 id_conf=0.114 h_conf=0.049 fid=0.642 vq=0.249 | adv id acc [0.24, 0.23, 0.22] adv h_mse=1.011 codes 64/64 (restart 0) posture codes 15/16 (restart 1) reset adv [2] (39s)
+    anon epoch 20/30 act=0.441 id_conf=0.109 h_conf=0.035 fid=0.651 vq=0.261 | adv id acc [0.23, 0.23, 0.21] adv h_mse=1.015 codes 64/64 (restart 0) posture codes 15/16 (restart 1) (22s)
+    anon epoch 21/30 act=0.427 id_conf=0.160 h_conf=0.055 fid=0.665 vq=0.281 | adv id acc [0.21, 0.24, 0.23] adv h_mse=1.054 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [0, 3] (43s)
+    anon epoch 22/30 act=0.406 id_conf=0.204 h_conf=0.084 fid=0.663 vq=0.276 | adv id acc [0.22, 0.25, 0.24] adv h_mse=1.028 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (23s)
+    anon epoch 23/30 act=0.375 id_conf=0.169 h_conf=0.062 fid=0.650 vq=0.272 | adv id acc [0.24, 0.22, 0.24] adv h_mse=1.003 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [1] (43s)
+    anon epoch 24/30 act=0.368 id_conf=0.163 h_conf=0.060 fid=0.650 vq=0.277 | adv id acc [0.23, 0.22, 0.24] adv h_mse=1.001 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (23s)
+    anon epoch 25/30 act=0.329 id_conf=0.162 h_conf=0.074 fid=0.646 vq=0.262 | adv id acc [0.24, 0.22, 0.22] adv h_mse=1.004 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [2] (40s)
+    anon epoch 26/30 act=0.316 id_conf=0.105 h_conf=0.043 fid=0.645 vq=0.260 | adv id acc [0.24, 0.23, 0.22] adv h_mse=1.004 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (21s)
+    anon epoch 27/30 act=0.288 id_conf=0.125 h_conf=0.077 fid=0.640 vq=0.267 | adv id acc [0.21, 0.24, 0.23] adv h_mse=1.059 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [0, 3] (40s)
+    anon epoch 28/30 act=0.293 id_conf=0.165 h_conf=0.089 fid=0.658 vq=0.279 | adv id acc [0.21, 0.24, 0.22] adv h_mse=1.041 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (23s)
+    anon epoch 29/30 act=0.278 id_conf=0.240 h_conf=0.078 fid=0.664 vq=0.277 | adv id acc [0.23, 0.21, 0.24] adv h_mse=1.019 codes 64/64 (restart 0) posture codes 16/16 (restart 0) reset adv [1] (43s)
+    anon epoch 30/30 act=0.276 id_conf=0.204 h_conf=0.059 fid=0.678 vq=0.284 | adv id acc [0.23, 0.21, 0.23] adv h_mse=1.014 codes 64/64 (restart 0) posture codes 16/16 (restart 0) (23s)
+E0000 00:00:1794958945.284681  775687 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794958945.285774  775687 cuda_executor.cc:1365] [0] Failed to allocate device memory of 5.51GiB (5919001600 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+E0000 00:00:1794958945.778084  775692 cuda_executor.cc:1365] [0] Failed to allocate device memory of 6.12GiB (6576668672 bytes): RESOURCE_EXHAUSTED: : CUDA_ERROR_OUT_OF_MEMORY: out of memory
+=== Source Location Trace: ===
+external/xla/xla/stream_executor/cuda/cuda_status.cc:45
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:230
+external/xla/xla/stream_executor/cuda/cuda_device_allocator.cc:487
+
+  activity  acc=0.835  macroF1=0.831
+  identity  acc=0.287  (chance 0.143)
+  identity (cross-activity, held out ['J', 'T']) acc=0.218
+  height    MAE=6.9 cm  (predict-the-mean baseline 7.0 cm)
+  height via identity attacker MAE=8.9 cm
+  gait (walking windows only) identity acc=0.312
+  cross-session (05 -> 06) identity: walking=0.286  all activities=0.241  (chance 0.200)
+  feature attackers: ID logreg=0.212 hgb=0.282 | height ridge=7.2 hgb=6.7 cm
+  WORST CASE: identity acc=0.287  height MAE=6.7 cm
+  raw HAR model on obfuscated test: acc=0.178   naive (raw-trained) ID attacker: acc=0.157
+  GPU peak memory: 849.8 MB   time: 1441 s
+
+# EHUNAM activity recognition before vs after obfuscation
+
+Data: MC1-05 + MC1-06 HAR, 6 activities, 7 people, 4 Rx. Windows (2 s): train=9430, val=2874, test=2889.
+
+Chance: activity 16.7 %, identity 14.3 %, cross-session identity 20.0 %.
+
+All attackers are trained fresh on the released (obfuscated) data. **Worst case** = best attacker: identity over CNN / logistic / gradient boosting; height over CNN regressor / identity-to-height / ridge / gradient boosting.
+
+| method | act acc | act F1 | raw HAR model acc | **worst-case ID acc** | ID acc (chrono CNN) | ID acc (cross-act) | gait ID acc (walk only) | gait ID cross-session | ID cross-session | naive ID acc | **worst-case height MAE cm** | height MAE (CNN) cm | distortion | GPU peak MB |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| none | 0.904 | 0.902 | 0.904 | **0.838** | 0.783 | 0.666 | 0.910 | 0.149 | 0.228 | 0.783 | **2.0** | 3.1 | 0.000 | 3988.1 |
+| static_removal | 0.689 | 0.685 | 0.239 | **0.496** | 0.311 | 0.309 | 0.329 | 0.215 | 0.200 | 0.156 | **5.9** | 6.7 | 1.644 | 623.8 |
+| static_coarse:15 | 0.799 | 0.799 | 0.276 | **0.652** | 0.620 | 0.440 | 0.619 | 0.174 | 0.197 | 0.179 | **4.2** | 4.9 | 0.396 | 625.2 |
+| anon:1.0 | 0.835 | 0.831 | 0.178 | **0.287** | 0.287 | 0.218 | 0.312 | 0.286 | 0.241 | 0.157 | **6.7** | 6.9 | 1.124 | 849.8 |
+
+Height predict-the-mean baseline MAE: 7.0 cm
+
+Saved results to /home/stanfill/ece492-repo/P167/results/dataset2_anon/seeds/seed44
