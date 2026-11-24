@@ -1,8 +1,9 @@
 # EHUNAM — activity recognition before vs after PII obfuscation
 
 **What to run, and the folder layout: see [RUN_ME.md](RUN_ME.md).** This file is background on the
-dataset-2 pipeline (MC1-05/06). The height experiments on dataset 1 (Methods A–D) are in `notebooks/`
-and written up in `P167_10.28.pptx`.
+dataset-2 pipeline (MC1-05/06) that the current method (Method E, `src/anon_sanitizer.py`) uses. Earlier
+methods (A–D on dataset 1, the 11/10 study, and the earlier dataset-2 sweeps below) are kept in
+[`past_methods/`](past_methods/README.md).
 
 ## Files
 
@@ -10,8 +11,10 @@ and written up in `P167_10.28.pptx`.
 |---|---|
 | `src/ehunam_zip.py` | Reads single `.mat` files straight out of `28541225.zip → EHUNAM.zip` (Deflate64) without extracting 72 GB. Needs `pip install inflate64`. |
 | `src/prepare_har_data.py` | Builds `data/cache/ehunam_har.npz`: MC1-05 + MC1-06 single-person HAR recordings, amplitude dB, resampled to 100 Hz, 241 → 60 subcarrier groups. ~6 min. |
-| `src/privacy_har.py` | For each obfuscation method: obfuscate → train **fresh** activity classifier, identity attacker, height attacker → write `results/dataset2_har/summary.md`, `results.csv`, `tradeoff.png`. |
-| `src/height_privacy.py` | Presence detection (utility) vs height leak for each obfuscation method → `results/dataset2_height/` (or `--out`). |
+| `src/privacy_har.py` | For each obfuscation method: obfuscate → train **fresh** activity classifier, identity attacker, height attacker → write `summary.md`, `results.csv`, `tradeoff.png` to `--out` (Method E: `results/dataset2_anon/`). |
+| `src/anon_sanitizer.py` | **Method E**, the current model; used by `privacy_har.py` for `--methods anon:<λ>`. |
+| `src/aggregate_seeds.py` | Mean ± std of Method E over repeat runs with different seeds. |
+| `past_methods/src/height_privacy.py` | (earlier) Presence detection (utility) vs height leak → `past_methods/results/dataset2_height/`. |
 
 ```
 pip install inflate64
@@ -63,9 +66,10 @@ files with < 50 % packet coverage are skipped). Each recording is 60 s at ~1 kHz
 
 Methods chain: `static_removal+adversarial:1` etc.
 
-## Results (single seed, CPU, ~55 min for the sweep)
+## Results of the earlier obfuscation methods (single seed, CPU, ~55 min for the sweep)
 
-Full table: `results/dataset2_har/summary.md`, plot: `results/dataset2_har/tradeoff.png`.
+Full table: `past_methods/results/dataset2_har/summary.md`, plot: `past_methods/results/dataset2_har/tradeoff.png`.
+Method E's results are in `results/dataset2_anon/` (`summary.md`, and `seeds/summary_seeds.md` for repeat runs).
 
 | method | activity acc | ID acc (cross-act) | height MAE |
 |---|---|---|---|
