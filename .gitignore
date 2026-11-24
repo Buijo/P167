@@ -3,6 +3,7 @@ data/mat_files/
 data/cache/
 data/28541225.zip
 data/28541225.zip:Zone.Identifier
+script_explanations/output/
 
 # Slides are never pushed to GitHub (kept locally only)
 *.pptx
