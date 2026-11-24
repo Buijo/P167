@@ -54,7 +54,7 @@ import numpy as np
 import tensorflow as tf
 from tensorflow.keras import layers, Model
 
-from prepare_har_data import ACTIVITIES, PEOPLE
+from dataset_info import ACTIVITIES, PEOPLE
 from privacy_har import build_cnn, H_MEAN, H_STD, SEED as DEFAULT_SEED
 
 FS_HZ = 100

@@ -54,7 +54,7 @@ Extra privacy metrics (all attackers trained fresh on released data):
     id_acc_best, height_mae_best_cm   worst case over all attackers (headline)
 
 Run:
-    python prepare_har_data.py           # once, builds cache/ehunam_har.npz
+    python dataset_organizer/prepare_har_data.py   # once, builds data/cache/ehunam_har.npz
     python privacy_har.py                # full sweep
     python privacy_har.py --quick        # smoke test
 """
@@ -79,7 +79,7 @@ import tensorflow as tf
 from tensorflow.keras import layers, Model
 from sklearn.metrics import accuracy_score, f1_score, confusion_matrix
 
-from prepare_har_data import ACTIVITIES, ACTIVITY_NAMES, PEOPLE, HEIGHTS
+from dataset_info import ACTIVITIES, ACTIVITY_NAMES, PEOPLE, HEIGHTS
 
 tf.get_logger().setLevel("ERROR")
 

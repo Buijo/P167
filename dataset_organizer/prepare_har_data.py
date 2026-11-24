@@ -20,32 +20,28 @@ Per recording:
 
 Output: cache/ehunam_har.npz  (object array of recordings + metadata arrays)
 
-Run:
-    python prepare_har_data.py --zip "C:\\Users\\jbui1\\Downloads\\28541225.zip"
-    python prepare_har_data.py --empty     # empty-room recordings -> cache/ehunam_empty.npz
+Run (from the project folder):
+    python dataset_organizer/prepare_har_data.py --zip "<path to 28541225.zip>"
+    python dataset_organizer/prepare_har_data.py --empty     # empty-room recordings -> cache/ehunam_empty.npz
 """
 
 import argparse
 import io
+import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent  # project folder
+sys.path.insert(0, str(ROOT / "src"))
 
 import numpy as np
 from scipy.io import loadmat
 
 from ehunam_zip import EhunamZip
 from ehunam_data import find_zip
+from dataset_info import ACTIVITIES  # labels shared with the model (src/dataset_info.py)
 
 CONFIGS = ["05", "06"]
-ACTIVITIES = ["W", "J", "S", "F", "G", "T"]
-ACTIVITY_NAMES = {
-    "W": "walk", "J": "jump", "S": "stand",
-    "F": "lie down", "G": "sit/stand up", "T": "seated",
-}
-PEOPLE = ["a", "b", "c", "d", "e", "f", "g"]
-HEIGHTS = {"a": 1.73, "b": 1.71, "c": 1.58, "d": 1.80, "e": 1.88, "f": 1.68, "g": 1.66}
 
 FS_HZ = 100          # uniform resampling rate
 SC_GROUP = 4         # 241 subcarriers -> 60 groups

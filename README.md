@@ -80,7 +80,7 @@ EHUNAM Wi-Fi CSI dataset (*Scientific Data*, 2025; Figshare item 28541225), sets
 and MC1-06: 802.11ac, 80 MHz, 4 Raspberry Pi receivers. Only single-person activity recordings are used:
 people a–f (MC1-05) and a, b, c, e, f, g (MC1-06), activities walk, jump, stand, lie down, sit/stand up, seated.
 
-`src/prepare_har_data.py` turns 287 recordings into `data/cache/ehunam_har.npz` (276 kept; 11 receiver-4
+`dataset_organizer/prepare_har_data.py` turns 287 recordings into `data/cache/ehunam_har.npz` (276 kept; 11 receiver-4
 recordings with under 50 % packet coverage are skipped): amplitude in dB, 15 unused subcarriers dropped,
 resampled to an even 100 Hz, neighbouring subcarriers averaged in groups of 4 (241 → 60). Heights come from the
 EHUNAM paper. The data is not on GitHub; see `data/README.md`.
@@ -100,8 +100,10 @@ EHUNAM paper. The data is not on GitHub; see `data/README.md`.
 |---|---|
 | `src/anon_sanitizer.py` | **Method E**, the model. Not run on its own; `privacy_har.py` uses it for `--methods anon:<λ>` |
 | `src/privacy_har.py` | Test harness: loads the data, cuts windows, trains Method E (and baselines), then trains fresh activity / identity / height / gait models on the output and writes `results.csv`, `results.json`, `summary.md`, `tradeoff.png` |
-| `src/prepare_har_data.py` | Builds `data/cache/*.npz` from the EHUNAM zip; also defines the people, activities and heights |
-| `src/ehunam_zip.py`, `src/ehunam_data.py` | Read `.mat` files straight out of the 72 GB EHUNAM zip (needs `inflate64`) |
+| `src/dataset_info.py` | The labels: activities, people and their heights (from the EHUNAM paper) |
 | `src/aggregate_seeds.py` | Mean ± std across the repeat-seed runs |
+| **`dataset_organizer/`** | **Builds the input data; not part of training or testing.** Only needed to recreate `data/cache/` |
+| `dataset_organizer/prepare_har_data.py` | Builds `data/cache/*.npz` from the EHUNAM download |
+| `dataset_organizer/ehunam_zip.py`, `ehunam_data.py` | Read `.mat` files straight out of the 72 GB EHUNAM zip (needs `inflate64`) |
 | `notebooks/E_bottleneck_anonymizer.ipynb` | Runs the Method E sweep and ablations, then plots them |
 | `results/dataset2_anon/` | Method E results: main sweep, `seeds/`, `dev_check_v3/` |

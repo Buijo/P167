@@ -19,8 +19,8 @@ Earlier methods are kept in [`past_methods/`](past_methods/README.md).
    `data/cache/ehunam_har.npz` (188 MB).
 
 > Rebuilding `data/cache/` is only needed if it is missing. It needs the original EHUNAM zip:
-> `python src/prepare_har_data.py --zip "<path to 28541225.zip>"`, then the same again with `--empty`
-> added (about 6 minutes each).
+> `python dataset_organizer/prepare_har_data.py --zip "<path to 28541225.zip>"`, then the same again with
+> `--empty` added (about 6 minutes each). `inflate64` is only needed for this step.
 
 ---
 
@@ -55,9 +55,9 @@ Each run writes `results.csv`, `results.json`, `summary.md` and `tradeoff.png` t
 | `README.md` | Background: the dataset subset, the evaluation protocol, the obfuscation methods |
 | `src/anon_sanitizer.py` | **Method E**, the model |
 | `src/privacy_har.py` | Test harness: windows the data, trains Method E, then trains fresh activity / identity / height / gait models on its output and writes the results |
-| `src/prepare_har_data.py` | Builds `data/cache/*.npz` from the EHUNAM zip; also defines the people, activities and heights |
-| `src/ehunam_zip.py`, `src/ehunam_data.py` | Read `.mat` files straight out of the EHUNAM zip |
+| `src/dataset_info.py` | The labels: activities, people and their heights |
 | `src/aggregate_seeds.py` | Combines repeat runs (seeds) into mean +/- std |
+| `dataset_organizer/` | Builds the input data (`data/cache/*.npz`) from the EHUNAM download: `prepare_har_data.py` plus the zip readers `ehunam_zip.py`, `ehunam_data.py`. Not part of training or testing |
 | `notebooks/E_bottleneck_anonymizer.ipynb` | Runs the Method E sweep through `privacy_har.py` and plots the results |
 | `results/dataset2_anon/` | Method E results: main sweep, `dev_check_v3/`, `seeds/` |
 | `data/` | Datasets (not on GitHub): `cache/` for Method E, `mat_files/` for the past methods |
