@@ -1,8 +1,9 @@
 """
-Build the Method E input cache (data/cache/ehunam_har.npz) from EHUNAM .mat recordings.
+Build the Method E input cache (data/cache/ehunam_har.npz) from the EHUNAM .mat recordings in data/mat_files/.
 
-Same code as script_explanations/prepare_data_explained.ipynb, which walks through every
-step on a real recording and explains why each one is done.
+The functions below are copied unchanged from script_explanations/prepare_data_explained.ipynb, which walks
+through every step on a real recording and explains why each one is done. Only main() is added, so the
+script can be run from the command line.
 
 Subset: MC1-05 and MC1-06 (Classroom, 802.11ac 80 MHz, 4 Raspberry Pi Rx), single-person
 activity (HAR) recordings, 6 activities, 7 people (a-g) -> 287 recordings.
@@ -19,18 +20,13 @@ Steps per recording:
     9  float16
     10 save all recordings + labels in one .npz
 
-Input (either):
-    data/mat_files/        extracted MC1_05 / MC1_06 .mat files (default; other files are ignored)
-    --zip <28541225.zip>   read straight out of the EHUNAM download (needs ehunam_zip.py + inflate64)
-
 Run (from the project folder):
     python dataset_organizer/prepare_har_data.py                 # -> data/cache/ehunam_har.npz
     python dataset_organizer/prepare_har_data.py --empty         # -> data/cache/ehunam_empty.npz
-    python dataset_organizer/prepare_har_data.py --zip "<path to 28541225.zip>"
+    python dataset_organizer/prepare_har_data.py --mat-dir <folder with the .mat files>
 """
 
 import argparse
-import io
 import sys
 import time
 from pathlib import Path
@@ -41,25 +37,27 @@ sys.path.insert(0, str(ROOT / "src"))
 import numpy as np
 from scipy.io import loadmat
 
-from dataset_info import ACTIVITIES  # labels shared with the model (src/dataset_info.py)
+from dataset_info import ACTIVITIES  # same list as the notebook; the model reads it from src/dataset_info.py
+
+MAT_DIR = ROOT / "data" / "mat_files"      # the extracted .mat files (change with --mat-dir)
 
 # ---- settings (why each value: see script_explanations/prepare_data_explained.ipynb, section 0) ----
-CONFIGS = ["05", "06"]                     # MC1-05 and MC1-06
-FS_HZ = 100                                # even sampling rate: one value every 10 ms
-SC_GROUP = 4                               # average this many neighbouring subcarriers: 241 -> 60
-MIN_COVERAGE = 0.5                         # skip recordings where < 50 % of 10 ms slots had a real packet
-UNUSED_SC = np.r_[0:6, 127:131, 251:256]   # 0-based columns with no signal (MATLAB: 1:6, 128:131, 252:256)
-TS_MIN, TS_MAX = 0.0, 65.0                 # valid TimeStamp range in seconds (recordings are 60 s)
+CONFIGS = ["05", "06"]
+FS_HZ = 100           # uniform resampling rate (samples per second)
+SC_GROUP = 4          # average this many neighbouring subcarriers: 241 -> 60
+MIN_COVERAGE = 0.5    # skip recordings where < 50% of the 10 ms slots contain a packet
+UNUSED_SC = np.r_[0:6, 127:131, 251:256]   # 0-based columns to drop (MATLAB: 1:6, 128:131, 252:256)
+TS_MIN, TS_MAX = 0.0, 65.0                 # valid timestamp range in seconds
 
 
 # ---- 1. which files are used ----
 def parse_name(name):
-    """'MC1_05_1_HAR_a_F_#_#_01.mat' -> ['MC1', '05', '1', 'HAR', 'a', 'F', '#', '#', '01']."""
+    # Split 'MC1_05_1_HAR_a_F_#_#_01.mat' into its parts (without '.mat').
     return Path(name).stem.split("_")
 
 
 def select_files(names, empty=False):
-    """Sorted names of the single-person HAR files (or empty-room files with empty=True) of MC1_05/06."""
+    # Return the sorted file names that go into the HAR cache (empty=False) or the empty-room cache (empty=True).
     selected = []
     for n in names:
         p = parse_name(n)
@@ -74,15 +72,12 @@ def select_files(names, empty=False):
 
 
 # ---- 2. load only what is needed ----
-def load_recording(source):
-    """CSI (packets x 256, complex) and TimeStamp (s). `source` is a file path or the raw bytes of a .mat."""
-    if isinstance(source, (bytes, bytearray)):
-        source = io.BytesIO(source)
-    m = loadmat(source, variable_names=["CSI", "TimeStamp"])
+def load_recording(path):
+    m = loadmat(path, variable_names=["CSI", "TimeStamp"])
     csi = np.asarray(m["CSI"])
     if csi.shape[1] != 256 and csi.shape[0] == 256:
         csi = csi.T                                    # make it packets x subcarriers
-    ts = np.ravel(m["TimeStamp"]).astype(np.float64)
+    ts = np.ravel(m["TimeStamp"]).astype(np.float64)   # (packets,) seconds
     return csi, ts
 
 
@@ -130,8 +125,8 @@ def group_subcarriers(x, group=SC_GROUP):
 
 
 # ---- steps 2-9 for one recording ----
-def process_recording(source):
-    csi, ts = load_recording(source)                    # 2
+def process_recording(path):
+    csi, ts = load_recording(path)                      # 2
     csi, ts = clean_timestamps(csi, ts)                 # 3
     csi = remove_unused_subcarriers(csi)                # 4
     x, coverage = resample_uniform(to_db(csi), ts)      # 5, 6
@@ -140,60 +135,51 @@ def process_recording(source):
 
 
 # ---- 10. build and save the cache ----
-def build_cache(files, read, out_path, empty=False):
-    """`read(name)` returns a path or the bytes of the .mat file called `name`."""
+def build_cache(files, out_path, empty=False):
     X, meta, t0 = [], [], time.time()
     for i, name in enumerate(files, 1):
         p = parse_name(name)
+        config, rx = p[1], int(p[2])
         person, activity = ("-", "E") if empty else (p[4], p[5])
-        x, coverage, n_packets = process_recording(read(name))
-        skipped = coverage < MIN_COVERAGE                         # 7
-        print(f"[{i:3d}/{len(files)}] {name}  packets={n_packets:6d}  len={len(x) / FS_HZ:5.1f}s  "
-              f"coverage={coverage:.2f}  {'SKIPPED (low coverage)' if skipped else 'ok'}  "
-              f"({time.time() - t0:.0f}s)", flush=True)
+        x, coverage, n_packets = process_recording(MAT_DIR / name)
+        skipped = coverage < MIN_COVERAGE
+        if skipped or i % 50 == 0:
+            print(f"[{i:3d}/{len(files)}] {name} coverage={coverage:.2f} {'SKIPPED (low coverage)' if skipped else ''}"
+                  f" ({time.time() - t0:.0f}s)")
         if skipped:
             continue
         X.append(x)
-        meta.append((name, p[1], int(p[2]), person, activity, coverage))
-
-    out_path = Path(out_path)
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    recordings = np.empty(len(X), dtype=object)                   # recordings differ in length
+        meta.append((name, config, rx, person, activity, coverage))
+    recordings = np.empty(len(X), dtype=object)       # list of arrays with different lengths
     recordings[:] = X
     np.savez(out_path, recordings=recordings,
              name=np.array([m[0] for m in meta]), config=np.array([m[1] for m in meta]),
              rx=np.array([m[2] for m in meta]), person=np.array([m[3] for m in meta]),
              activity=np.array([m[4] for m in meta]), coverage=np.array([m[5] for m in meta]), fs=FS_HZ)
-    print(f"\nSaved {len(X)} of {len(files)} recordings to {out_path}")
+    print(f"saved {len(X)} of {len(files)} recordings to {out_path.as_posix()} ({out_path.stat().st_size / 1e6:.0f} MB, "
+          f"{time.time() - t0:.0f}s)")
 
 
+# ---- command line (not in the notebook) ----
 def main():
+    global MAT_DIR
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--mat-dir", default=str(ROOT / "data" / "mat_files"),
+    ap.add_argument("--mat-dir", default=str(MAT_DIR),
                     help="folder with the extracted MC1_05 / MC1_06 .mat files (default: data/mat_files)")
-    ap.add_argument("--zip", default=None,
-                    help="read from the EHUNAM download (28541225.zip) instead of --mat-dir")
     ap.add_argument("--out", default=None)
     ap.add_argument("--empty", action="store_true",
                     help="build the empty-room cache (ehunam_empty.npz) instead of the HAR cache")
     args = ap.parse_args()
-    out = args.out or ROOT / "data" / "cache" / ("ehunam_empty.npz" if args.empty else "ehunam_har.npz")
+    MAT_DIR = Path(args.mat_dir)
+    out = Path(args.out) if args.out else ROOT / "data" / "cache" / ("ehunam_empty.npz" if args.empty else "ehunam_har.npz")
+    out.parent.mkdir(parents=True, exist_ok=True)
 
-    if args.zip:
-        from ehunam_zip import EhunamZip       # only needed for --zip (needs `pip install inflate64`)
-        z = EhunamZip(args.zip)
-        names, read = z.names(), z.read
-        source = args.zip
-    else:
-        mat_dir = Path(args.mat_dir)
-        names, read = [f.name for f in mat_dir.glob("*.mat")], (lambda n: mat_dir / n)
-        source = mat_dir
-
-    files = select_files(names, empty=args.empty)
+    all_names = sorted(f.name for f in MAT_DIR.glob("*.mat"))
+    files = select_files(all_names, empty=args.empty)
     if not files:
-        raise SystemExit(f"No {'empty-room' if args.empty else 'single-person HAR'} MC1_05/06 .mat files in {source}")
-    print(f"Selected {len(files)} recordings from {source}")
-    build_cache(files, read, out, empty=args.empty)
+        raise SystemExit(f"No {'empty-room' if args.empty else 'single-person HAR'} MC1_05/06 .mat files in {MAT_DIR}")
+    print(f"{len(all_names)} files in folder -> {len(files)} {'empty-room' if args.empty else 'single-person HAR'}")
+    build_cache(files, out, empty=args.empty)
 
 
 if __name__ == "__main__":

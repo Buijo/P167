@@ -20,8 +20,7 @@ Earlier methods are kept in [`past_methods/`](past_methods/README.md).
 
 > Rebuilding `data/cache/` is only needed if it is missing. With the MC1_05 / MC1_06 `.mat` files extracted
 > into `data/mat_files/` (see `data/README.md`): `python dataset_organizer/prepare_har_data.py` (~5 min), then
-> again with `--empty` (~2 min). Or read straight from the EHUNAM download by adding
-> `--zip "<path to 28541225.zip>"` (needs `inflate64`).
+> again with `--empty` (~2 min).
 
 ---
 
@@ -58,7 +57,7 @@ Each run writes `results.csv`, `results.json`, `summary.md` and `tradeoff.png` t
 | `src/privacy_har.py` | Test harness: windows the data, trains Method E, then trains fresh activity / identity / height / gait models on its output and writes the results |
 | `src/dataset_info.py` | The labels: activities, people and their heights |
 | `src/aggregate_seeds.py` | Combines repeat runs (seeds) into mean +/- std |
-| `dataset_organizer/` | Builds the input data (`data/cache/*.npz`): `prepare_har_data.py` (reads `data/mat_files/`, or the zip with `--zip`) plus the zip readers `ehunam_zip.py`, `ehunam_data.py`. Not part of training or testing |
+| `dataset_organizer/` | Builds the input data (`data/cache/*.npz`): `prepare_har_data.py` (reads `data/mat_files/`) plus the zip readers `ehunam_zip.py`, `ehunam_data.py` (used only by `past_methods/`). Not part of training or testing |
 | `script_explanations/` | Explanations to read: a step-by-step notebook of `prepare_har_data.py`, the "How our inputs are created" PDF, and the data-flow diagram |
 | `notebooks/E_bottleneck_anonymizer.ipynb` | Runs the Method E sweep through `privacy_har.py` and plots the results |
 | `results/dataset2_anon/` | Method E results: main sweep, `dev_check_v3/`, `seeds/` |

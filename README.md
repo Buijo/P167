@@ -104,8 +104,8 @@ EHUNAM paper. The data is not on GitHub; see `data/README.md`. Every step and th
 | `src/dataset_info.py` | The labels: activities, people and their heights (from the EHUNAM paper) |
 | `src/aggregate_seeds.py` | Mean ± std across the repeat-seed runs |
 | **`dataset_organizer/`** | **Builds the input data; not part of training or testing.** Only needed to recreate `data/cache/` |
-| `dataset_organizer/prepare_har_data.py` | Builds `data/cache/*.npz` from the extracted `.mat` files in `data/mat_files/` (or straight from the zip with `--zip`), one function per step |
-| `dataset_organizer/ehunam_zip.py`, `ehunam_data.py` | Read `.mat` files straight out of the 72 GB EHUNAM zip (needs `inflate64`); used by `--zip` and by `past_methods/` |
+| `dataset_organizer/prepare_har_data.py` | Builds `data/cache/*.npz` from the extracted `.mat` files in `data/mat_files/`; same functions as `script_explanations/prepare_data_explained.ipynb` |
+| `dataset_organizer/ehunam_zip.py`, `ehunam_data.py` | Read `.mat` files straight out of the 72 GB EHUNAM zip (needs `inflate64`); used only by `past_methods/` |
 | `notebooks/E_bottleneck_anonymizer.ipynb` | Runs the Method E sweep and ablations, then plots them |
 | `results/dataset2_anon/` | Method E results: main sweep, `seeds/`, `dev_check_v3/` |
 | **`script_explanations/`** | **Explanations of the code, for reading.** `prepare_data_explained.ipynb` walks through `prepare_har_data.py` step by step on real recordings; `P167_How_Inputs_Are_Created.pdf` explains every step and its reasoning; `P167_Data_Flow.png` shows how data flows through the project |
