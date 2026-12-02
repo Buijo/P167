@@ -83,6 +83,8 @@ def load_recording(path):
 
 # ---- 3. remove impossible timestamps and sort ----
 def clean_timestamps(csi, ts):
+    # The 65 s cutoff allows margin around a nominal 60 s recording.
+    # Apply the same mask and sort order to the timestamps and CSI rows.
     valid = (ts >= TS_MIN) & (ts <= TS_MAX)
     csi, ts = csi[valid], ts[valid]
     order = np.argsort(ts, kind="stable")
@@ -98,12 +100,14 @@ def remove_unused_subcarriers(csi):
 
 # ---- 5. amplitude in dB ----
 def to_db(csi):
+    # Floor the magnitude before taking the log so zeros produce finite values.
     return 20.0 * np.log10(np.maximum(np.abs(csi), 1e-3)).astype(np.float32)
 
 
 # ---- 6. resample to an even 100 Hz (also returns the coverage used in step 7) ----
 def resample_uniform(amp_db, ts, fs=FS_HZ):
     bins = np.floor(ts * fs).astype(np.int64)                  # which 10 ms slot each packet falls into
+    # The grid ends at the last observed bin, so output lengths can vary.
     n_bins = int(bins[-1]) + 1
     sums = np.zeros((n_bins, amp_db.shape[1]), dtype=np.float64)
     np.add.at(sums, bins, amp_db)                              # add up the packets in each slot
@@ -115,12 +119,14 @@ def resample_uniform(amp_db, ts, fs=FS_HZ):
         t = np.arange(n_bins)
         for k in range(out.shape[1]):
             out[~filled, k] = np.interp(t[~filled], t[filled], out[filled, k])
+    # Coverage counts measured bins before interpolation.
     return out.astype(np.float32), filled.mean()
 
 
 # ---- 8. average groups of 4 subcarriers ----
 def group_subcarriers(x, group=SC_GROUP):
     n_groups = x.shape[1] // group                             # 241 // 4 = 60
+    # Keep complete groups so every output channel averages the same number of subcarriers.
     return x[:, :n_groups * group].reshape(len(x), n_groups, group).mean(axis=2)
 
 
@@ -150,7 +156,9 @@ def build_cache(files, out_path, empty=False):
             continue
         X.append(x)
         meta.append((name, config, rx, person, activity, coverage))
-    recordings = np.empty(len(X), dtype=object)       # list of arrays with different lengths
+    # Store each receiver's CSI matrix separately. Entry i shares its index
+    # with entry i in each metadata array saved alongside the recordings.
+    recordings = np.empty(len(X), dtype=object)
     recordings[:] = X
     np.savez(out_path, recordings=recordings,
              name=np.array([m[0] for m in meta]), config=np.array([m[1] for m in meta]),

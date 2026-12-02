@@ -88,7 +88,7 @@ SEED = 42              # overridden by --seed (model init / training order only;
 WIN = 200              # 2 s at 100 Hz
 TRAIN_STRIDE = 100     # 50 % overlap inside the train segment
 EVAL_STRIDE = 100
-SPLIT = (0.6, 0.2, 0.2)
+SPLIT = (0.6, 0.2, 0.2)      # train, validation, test within each recording
 XACT_HOLDOUT = ["J", "T"]   # held-out activities for the cross-activity ID test
 
 DEFAULT_METHODS = (
@@ -110,6 +110,8 @@ def load_windows(cache_path, win=WIN):
 
     Windows never cross split boundaries, so train/val/test do not overlap.
     """
+    # The project cache uses an object array so receiver recordings can have
+    # different lengths. Labels and receiver IDs share the same array index.
     d = np.load(cache_path, allow_pickle=True)
     splits = {s: {"X": [], "act": [], "pid": [], "height": [], "rec": [],
                   "cfg": [], "rx": []}
@@ -118,6 +120,8 @@ def load_windows(cache_path, win=WIN):
     for r, x in enumerate(d["recordings"]):
         x = x.astype(np.float32)
         n = len(x)
+        # Samples are already on a 100 Hz grid, so sample indices are time cuts.
+        # For 6,000 samples, the 60% and 80% cuts are at 3,600 and 4,800 samples.
         a = int(n * SPLIT[0])
         b = int(n * (SPLIT[0] + SPLIT[1]))
         segments = {"train": x[:a], "val": x[a:b], "test": x[b:]}
@@ -128,12 +132,15 @@ def load_windows(cache_path, win=WIN):
 
         for s, seg in segments.items():
             stride = TRAIN_STRIDE if s == "train" else EVAL_STRIDE
+            # Take only complete windows inside this segment. At the default
+            # length and stride, neighboring windows share 100 samples (1 s).
             starts = range(0, len(seg) - win + 1, stride)
             if len(starts) == 0:
                 continue
             w = np.stack([seg[i:i + win] for i in starts])
             out = splits[s]
             out["X"].append(w)
+            # Every window inherits the labels and metadata of its source recording.
             out["act"].append(np.full(len(w), act))
             out["pid"].append(np.full(len(w), pid))
             out["height"].append(np.full(len(w), HEIGHTS[person], dtype=np.float32))
@@ -141,11 +148,13 @@ def load_windows(cache_path, win=WIN):
             out["cfg"].append(np.full(len(w), str(d["config"][r])))   # session: "05" / "06"
             out["rx"].append(np.full(len(w), int(d["rx"][r])))
 
+    # Pool windows from all recordings along the example axis of each split.
     for s in splits:
         for k in splits[s]:
             splits[s][k] = np.concatenate(splits[s][k])
 
-    # Standardize per subcarrier group with train statistics.
+    # Pool training windows and time samples to get one mean and standard
+    # deviation per subcarrier group. Reuse both statistics for every split.
     mu = splits["train"]["X"].mean(axis=(0, 1), keepdims=True)
     sd = splits["train"]["X"].std(axis=(0, 1), keepdims=True) + 1e-6
     for s in splits:
@@ -162,6 +171,8 @@ def build_cnn(input_shape, n_out, name):
     """1-D temporal CNN: subcarrier groups are input channels."""
     inp = layers.Input(input_shape)
     x = inp
+    # Kernel widths are measured in time samples. Each filter spans all input
+    # channels of its layer. Pooling halves the time axis after each block.
     for filters, k in ((64, 7), (96, 5), (128, 5)):
         x = layers.Conv1D(filters, k, padding="same", use_bias=False)(x)
         x = layers.BatchNormalization()(x)
@@ -170,6 +181,7 @@ def build_cnn(input_shape, n_out, name):
     x = layers.Conv1D(128, 3, padding="same", use_bias=False)(x)
     x = layers.BatchNormalization()(x)
     x = layers.ReLU()(x)
+    # Average each feature map over time so the dense head gets one vector per window.
     x = layers.GlobalAveragePooling1D()(x)
     x = layers.Dropout(0.3)(x)
     out = layers.Dense(n_out)(x)
@@ -180,7 +192,8 @@ def fit_model(task, X_tr, y_tr, X_va, y_va, epochs, batch_size, verbose=0):
     """task in {'activity', 'identity', 'height'}; returns (model, scaler)."""
     tf.keras.utils.set_random_seed(SEED)
 
-    # Re-standardize on the (possibly obfuscated) training data.
+    # Obfuscation can change the input scale. Fit a new scaler on the data
+    # used to train this model and carry it with the model for prediction.
     mu = X_tr.mean(axis=(0, 1), keepdims=True)
     sd = X_tr.std(axis=(0, 1), keepdims=True) + 1e-6
     scale = (mu, sd)
@@ -395,7 +408,10 @@ def make_obfuscator(spec, data, args):
             kw = dict(n_codes=args.anon_codes, static_k=args.anon_static_k,
                       n_static_codes=args.anon_static_codes,
                       tempo=args.anon_tempo, alpha=args.anon_alpha)
+            # Options on this method override the CLI defaults for this run.
             kw.update(parse_options(opts))
+            # If this method is chained, fit on the training windows after the
+            # preceding transforms so the fitted model sees the same input at release.
             X_fit = data["train"]["X"]
             for prev in steps:
                 X_fit = prev(X_fit)
@@ -422,6 +438,8 @@ def evaluate(spec, data, args, raw_models):
     t0 = time.time()
     reset_gpu_peak()
     obf = make_obfuscator(spec, data, args)
+    # Apply the same transform to all three splits. The evaluation models below
+    # train on the transformed windows with their own weights.
     O = {s: obf(data[s]["X"]) for s in ("train", "val", "test")}
     tr, va, te = data["train"], data["val"], data["test"]
 
@@ -495,7 +513,8 @@ def evaluate(spec, data, args, raw_models):
           f"hgb={res['feat_id_acc_hgb']:.3f} | height ridge={res['feat_height_mae_ridge_cm']:.1f} "
           f"hgb={res['feat_height_mae_hgb_cm']:.1f} cm")
 
-    # ---------- headline: worst case over all attackers ----------
+    # Compare attacks evaluated on the same chronological test set. Walking-only,
+    # cross-activity, and cross-session scores are reported separately.
     res["id_acc_best"] = max(res["id_acc"], res["feat_id_acc_logreg"], res["feat_id_acc_hgb"])
     res["height_mae_best_cm"] = min(res["height_mae_cm"], res["height_via_id_mae_cm"],
                                     res["feat_height_mae_ridge_cm"], res["feat_height_mae_hgb_cm"])

@@ -144,13 +144,18 @@ class VectorQuantizer(layers.Layer):
 
     def call(self, z):
         flat = tf.reshape(z, [-1, self.dim])
+        # Select the nearest code using squared Euclidean distance without
+        # allocating a separate difference vector for every input/code pair.
         dist = (tf.reduce_sum(flat ** 2, axis=1, keepdims=True)
                 - 2.0 * tf.matmul(flat, self.codebook, transpose_b=True)
                 + tf.reduce_sum(self.codebook ** 2, axis=1)[None, :])
         idx = tf.argmin(dist, axis=1)
         q = tf.reshape(tf.gather(self.codebook, idx), tf.shape(z))
+        # The first loss moves codebook entries toward encoder outputs. The
+        # second keeps encoder outputs near their assigned entries.
         loss = (tf.reduce_mean(tf.square(q - tf.stop_gradient(z)))
                 + self.beta * tf.reduce_mean(tf.square(tf.stop_gradient(q) - z)))
+        # The forward pass uses the selected code. Backpropagation treats it as z.
         q_st = z + tf.stop_gradient(q - z)
         return q_st, loss, tf.reshape(idx, tf.shape(z)[:-1])
 
@@ -358,6 +363,7 @@ class BottleneckAnonymizer:
         return static, vq_loss, fid, idx
 
     def _forward(self, x, training):
+        # Separate the mean of each subcarrier group from its changes over time.
         s = tf.reduce_mean(x, axis=1, keepdims=True)
         d = x - s
         z = self.enc(d, training=training)
@@ -365,10 +371,11 @@ class BottleneckAnonymizer:
             q, vq_loss, idx = self.vq(z)
         else:
             q, vq_loss, idx = z, tf.constant(0.0), tf.zeros(tf.shape(z)[:-1], tf.int64)
+        # Apply tempo jitter during both training and release when enabled.
         if self.tempo > 0:
             q = tempo_jitter(q, self.tempo, self.rng)
         d_hat = self.dec(q, training=training)
-        # Zero temporal mean: the ONLY static content released is the coarse one.
+        # The static path sets the released temporal mean, including in ablations.
         d_hat = d_hat - tf.reduce_mean(d_hat, axis=1, keepdims=True)
         # Match each window's overall motion energy (one scalar per window:
         # jump vs stand intensity) so the release stays on the CSI scale.
@@ -380,6 +387,7 @@ class BottleneckAnonymizer:
                 "d_hat": d_hat, "idx": idx, "s_fid": s_fid, "s_idx": s_idx}
 
     def _adv_step_impl(self, x, y_id, y_h):
+        # Stop gradients at the release so this step only trains the adversaries.
         x_s = tf.stop_gradient(self._forward(x, training=False)["x"])
         accs = []
         for i in range(self.N_ID_ADV):
@@ -403,11 +411,14 @@ class BottleneckAnonymizer:
             out = self._forward(x, training=True)
             x_s, vq_loss, d, d_hat = out["x"], out["vq_loss"], out["d"], out["d_hat"]
             l_act = self.ce(y_act, self.act_head(x_s, training=True))
+            # Pass gradients through the adversaries while holding their weights
+            # fixed. This term favors uniform identity predictions.
             l_conf = tf.add_n([
                 -tf.reduce_mean(tf.nn.log_softmax(self.advs[i](x_s, training=False)))
                 - self.log_k for i in range(self.N_ID_ADV)]) / self.N_ID_ADV
             h = self.advs[self.N_ID_ADV](x_s, training=False)[:, 0]
             l_hconf = tf.reduce_mean(tf.square(h))          # push to mean height
+            # Compare band averages to preserve coarse motion patterns.
             l_fid = tf.reduce_mean(tf.square(
                 tf_freq_pool(d_hat, 4, repeat=False) - tf_freq_pool(d, 4, repeat=False)))
             loss = (l_act + lam * (l_conf + l_hconf)
@@ -455,12 +466,14 @@ class BottleneckAnonymizer:
     # ---------- public API ----------
 
     def fit(self, X, y_act, y_id, height, epochs, batch_size):
+        # A zero prediction in standardized units corresponds to mean height.
         y_h = ((height - H_MEAN) / H_STD).astype(np.float32)
         ds = (tf.data.Dataset.from_tensor_slices(
                 (X.astype(np.float32), y_act.astype(np.int32),
                  y_id.astype(np.int32), y_h))
               .shuffle(len(X), seed=self.seed).batch(batch_size, drop_remainder=True)
               .prefetch(2))
+        # Give adversaries a head start before the alternating updates.
         self._warm(ds, self.warm_steps)
         warmup = max(1, epochs // 4)
         for epoch in range(epochs):
@@ -471,6 +484,7 @@ class BottleneckAnonymizer:
                 reset = self._reset_adversary(k)
                 self._warm(ds, self.warm_steps)
                 note = f" reset adv {reset}"
+            # Ramp up the privacy penalty during the first quarter of training.
             lam = tf.constant(self.lam * min(1.0, (epoch + 1) / warmup), tf.float32)
             stats, accs = [], []
             counts = np.zeros(self.n_codes, dtype=np.int64)
